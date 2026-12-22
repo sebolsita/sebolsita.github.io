@@ -1,292 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Star-Sky Productions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body class="day-mode">
-    <!-- Navbar -->
-    <nav class="navbar">
-        <!-- Navbar Top -->
-        <nav class="navbar-top">
-            <img src="logo.png" alt="Logo" class="logo">
-            <div class="navbar-title">
-                <span class="title-main">Star-Sky</span><br>
-                <span class="title-sub">P r o d u c t i o n s</span>
-            </div>
-            <label class="switch">
-                <input type="checkbox" id="mode-toggle">
-                <span class="slider round"></span>
-            </label>
-        </nav>
-        <!-- Navbar Bottom -->
-        <nav class="navbar-bottom">
-            <a href="#about" class="nav-item">
-                <img src="ICONS/ICONS_NAVBARS/icons8-info-popup-96.png" alt="" class="nav-icon">
-                <span>About</span>
-            </a>
-            <a href="#my-work" class="nav-item" id="nav-my-work">
-                <img src="ICONS/ICONS_NAVBARS/icons8-internship-96.png" alt="" class="nav-icon">
-                <span>My Work</span>
-            </a>
-            <a href="#contact" class="nav-item">
-                <img src="ICONS/ICONS_NAVBARS/icons8-web-design-96.png" alt="" class="nav-icon">
-                <span>Contact</span>
-            </a>
-        </nav>
-    </nav>
-    <!-- Main Content -->
-    <header class="hero">
-        <h1>
-            <span class="hero-main">Star-Sky</span><br>
-            <span class="hero-sub">P r o d u c t i o n s</span>
-        </h1>
-    </header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StarSky Productions | Sebastian Sitarski</title>
+<meta name="description" content="Sebastian Sitarski, XR developer. Explore PresenceLab, a standalone virtual reality research prototype, and selected work.">
+<link rel="stylesheet" href="style.css">
+<svg style="position:absolute;width:0;height:0"><symbol id="mark" viewBox="-50 -50 100 100"><path id="arc" d="M-9 5C-72 0 -43 -45 32 -33C-10 -34 -50 -6 -9 5"/><use href="#arc" transform="rotate(180)"/><path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16"/></symbol></svg>
+<div id="world"><canvas></canvas></div>
+<header><a href="#home" aria-label="StarSky home"><svg><use href="#mark"/></svg></a>
+<nav class="glass" aria-label="Portfolio"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="tools"><button id="theme" class="glass" aria-label="Night mode"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3A9.2 9.2 0 1 0 21 14"/></svg></button><button class="glass" id="sound" aria-label="Ambient sound" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="white" stroke-width="1.7" stroke-linecap="round"><path d="M2 11v2m4-6v10M10 3v18m4-15v12m4-10v8m4-6v4"/></svg></button></div></header>
+<main id="home"><div><h1>StarSky<br>Productions</h1><p>Sebastian Sitarski <span>/</span> XR Developer</p><a class="glass cta" href="#work">Selected work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<button id="orb" aria-label="Rotate StarSky emblem" title="Drag to rotate"><svg viewBox="-50 -50 100 100"><defs><linearGradient id="titanium" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".09" stop-color="#7191aa"/><stop offset=".31" stop-color="#101827"/><stop offset=".45" stop-color="#ffcd9d"/><stop offset=".53" stop-color="#fff"/><stop offset=".78" stop-color="#18222e"/><stop offset="1" stop-color="#ffa955"/></linearGradient></defs><g stroke="#fff9" stroke-width=".35" fill="url(#titanium)"><use href="#arc"/><use href="#arc" transform="rotate(180)"/></g><path fill="#85dfff" stroke="white" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12"/></svg></button></main>
 
-    <main>
-        <!-- Content sections will go here -->
-        <!-- About Section -->
-        <section id="about" class="content-section">
-            <div class="about-container">
-                <h2>About Us</h2>
-                <div class="about-content">
-                    <p>
-                        Details about Star-Sky Productions...What is Lorem Ipsum?
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-
-                        Why do we use it?
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-
-
-                        Where does it come from?
-                        Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
-
-                        The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
-
-                        Where can I get some?
-                        There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                        What is Lorem Ipsum?
-                        believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                    </p>
-                    <!-- Additional paragraphs as needed -->
-                </div>
-            </div>
-        </section>
-
-        <section class="my-work" id="my-work">
-            <a href="#code" class="work-item">
-                <img src="path-to-your-image.jpg" alt="Code Projects">
-                <div class="work-info">
-                    <h3>Lorem</h3>
-                    <p>
-                        Why do we use it?
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-                    </p>
-                </div>
-            </a>
-            <a href="#web" class="work-item">
-                <img src="path-to-your-image.jpg" alt="Web Projects">
-                <div class="work-info">
-                    <h3>Lorem</h3>
-                    <p>
-                        Why do we use it?
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-                    </p>
-                </div>
-            </a>
-            <a href="#graphics" class="work-item">
-                <img src="path-to-your-image.jpg" alt="Graphics Projects">
-                <div class="work-info">
-                    <h3>Lorem</h3>
-                    <p>
-                        Why do we use it?
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-                    </p>
-                </div>
-            </a>
-            <!-- Work item for PC Shop -->
-            <a href="#pc-shop" class="work-item" id="pc-shop-trigger">
-                <img src="path-to-your-image.jpg" alt="PC Shop">
-                <div class="work-info">
-                    <h3>PC Shop</h3>
-                    <p>Short description of PC Shop...</p>
-                </div>
-            </a>
-            <!-- Code Section (hidden initially) -->
-            <section id="code-panel" class="content-section" style="display:none;">
-                <div class="container">
-                    <h2>Code Projects</h2>
-                    <p>Information about Code Projects...</p>
-                    <!-- Content for Code Projects -->
-                </div>
-            </section>
-
-            <!-- Web Section (hidden initially) -->
-            <section id="web-panel" class="content-section" style="display:none;">
-                <div class="container">
-                    <h2>Web Projects</h2>
-                    <p>Information about Web Projects...</p>
-                    <!-- Content for Web Projects -->
-                </div>
-            </section>
-
-            <!-- Graphics Section (hidden initially) -->
-            <section id="graphics-panel" class="content-section" style="display:none;">
-                <div class="container">
-                    <h2>Graphics Projects</h2>
-                    <p>Information about Graphics Projects...</p>
-                    <!-- Content for Graphics Projects -->
-                </div>
-            </section>
-            <!-- PC Shop Section (hidden initially) -->
-            <section id="pc-shop-panel" class="content-section" style="display:none;">
-                <div class="container">
-                    <h2>PC Shop</h2>
-                    <p>Information about PC Shop...</p>
-                    Where can I get some?
-                    There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                    What is Lorem Ipsum?
-                    believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                </div>
-            </section>
-            <!-- Mobile Technology Panel (hidden initially) -->
-            <!-- Mobile Technology Panel (hidden initially) -->
-            <section id="mobile-technology-panel" class="content-section" style="display:none;">
-                <!-- Container for Video 1 -->
-                <div class="container">
-                    <h2>Vlog - About Me</h2>
-                    <p>Welcome to my online portfolio! </p>
-                    <p>Crafted with care and attention to detail, this website is a reflection of my journey and expertise as a practitioner in digital media.</p>
-                    <p>Through custom code and design, I invite you to explore the authentic representation of my skills, qualifications, and accomplishments. </p>
-                    <p>From my educational background to my noteworthy projects, each section offers a glimpse into my dedication to excellence and innovation.</p>
-                    <p>Join me on this digital journey as we delve into the world of digital media together!</p>
-
-                    <div class="video-container">
-                        <h3>Introduction speech</h3>
-                        <video controls>
-                            <source src="videos/video1.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                </div>
-
-                <!-- Container for Video 2 -->
-                <div class="container">
-                    <h2>Interview - Zoom talk with professional</h2>
-                    <p>Join us for an insightful discussion with Oskar Lipienski, a programmer at Legal and General, as we explore the realm of XR technology and its societal impacts.</p>
-                    <p>Oskar's expertise and passion for VR technology offer a unique perspective on this rapidly evolving field. </p>
-                    <p>We'll delve into topics ranging from XR's applications across industries to its influence on our daily lives.
-                        <br/>Discover how XR is not just a technological evolution, but a cultural shift that redefines human interaction, privacy, and reality itself.</p>
-                    <div class="video-container">
-                        <h3>XR technology and its impact on the society [1] - Interview with Oskar</h3>
-                        <video controls>
-                            <source src="videos/video2.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                </div>
-                <!-- Container for Audio -->
-                <div class="container">
-                    <h2>Audio Podcast</h2>
-                    <p>Due to limited time for the interview with Oskar I decided to go a little bit further with the topic</p>
-                    <p>With focus on the social impact of the technology</p>
-                    
-                    <div class="audio-container">
-                        <h3>XR technology and its impact on the society [2] - Solo podcast </h3>
-                        <img src="podcast.png" alt="picture">
-                        <audio controls>
-                            <source src="audio/audio1.mp3" type="audio/mpeg">
-                            Your browser does not support the audio tag.
-                        </audio>
-                    </div>
-                </div>
-            </section>
-
-
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="content-section">
-            <div class="container">
-                <h2>Contact Us</h2>
-                <p>Contact details and form...</p>Details about Star-Sky Productions...What is Lorem Ipsum?
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-
-                Why do we use it?
-                It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-
-
-                Where does it come from?
-                Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
-
-                The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
-
-                Where can I get some?
-                There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                What is Lorem Ipsum?
-                believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                Details about Star-Sky Productions...What is Lorem Ipsum?
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-
-                Why do we use it?
-                It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
-
-
-                Where does it come from?
-                Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
-
-                The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
-
-                Where can I get some?
-                There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-                What is Lorem Ipsum?
-                believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer Navigation -->
-    <footer class="navigation">
-        <div class="icon-container">
-            <!-- Footer icons and links -->
-            <a href="#code" class="icon">
-                <div class="icon-imgs">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-console-96.png" alt="api"> <!-- Replace with your icon path -->
-                    <img src="ICONS/ICONS_NAVBARS/icons8-game-96.png" alt="games">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-virtual-reality-96.png" alt="ar/vr">
-                </div>
-                <span>Code</span>
-            </a>
-            <a href="#web" class="icon">
-                <div class="icon-imgs">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-web-design-96.png" alt="ux/ui">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-web-96.png" alt="web">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-shopping-96.png" alt="shops">
-                </div>
-                <span>Web</span>
-            </a>
-            <a href="#graphics" class="icon">
-                <div class="icon-imgs">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-image-gallery-96.png" alt="2d">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-3d-model-96.png" alt="3d">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-movie-projector-24.png" alt="video">
-                </div>
-                <span>Graphics</span>
-            </a>
-            <a href="#pc-shop" class="icon">
-                <div class="icon-imgs">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-computer-support-96.png" alt="fixpc">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-support-96.png" alt="support">
-                    <img src="ICONS/ICONS_NAVBARS/icons8-design-96.png" alt="customs">
-                </div>
-                <span>PC Shop</span>
-            </a>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<section id="work" aria-labelledby="work-heading"><article class="glass">
+<h2 id="work-heading">Selected work</h2>
+<div class="projects" role="tablist" aria-label="Projects">
+<button role="tab" id="lab" aria-controls="lab-panel" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 48 36"><path d="M4 12Q5 6 12 6H36Q43 6 44 12L46 24Q46 30 39 30H33Q29 30 26 25Q24 22 22 25Q19 30 15 30H9Q2 30 2 24Z"/><path d="M10 14h10m-5-5v10"/><circle cx="33" cy="15" r="3"/></svg>PresenceLab</button>
+<button role="tab" id="mods" aria-controls="mods-panel" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 48 36"><path d="m3 11 21-9 21 9-21 9zM3 18l21 9 21-9M3 25l21 9 21-9"/></svg>Workshop</button>
+<button role="tab" id="build" aria-controls="build-panel" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 48 36"><rect x="10" y="2" width="28" height="32" rx="4"/><circle cx="24" cy="21" r="8"/><path d="M16 8h10m5 0h1m-8 9v8m-4-4h8"/></svg>Project VII</button>
+</div>
+<div role="tabpanel" id="lab-panel" aria-labelledby="lab" tabindex="0">
+<small>Featured project &nbsp; / &nbsp; MSc research</small>
+<h3>From Swipe to Presence</h3>
+<p>A standalone Meta Quest experience exploring authentic connection in immersive social environments. I built a virtual caf&eacute; where participants could speak naturally with an AI-driven avatar.</p>
+<div class="project-tech"><span>Unity</span><span>C#</span><span>OpenXR</span><span>Meta Quest</span><span>Conversational AI</span></div>
+<div class="project-actions"><a class="glass cta" href="presence-lab.html">Explore PresenceLab</a><a href="https://youtu.be/Wj0YmTxDG6o" target="_blank" rel="noopener noreferrer">Watch presentation</a></div>
+</div>
+<div role="tabpanel" id="mods-panel" aria-labelledby="mods" tabindex="0" hidden>
+<small>Multiplayer &nbsp; / &nbsp; Mod collections</small>
+<h3>Steam Workshop</h3>
+<p>I put together mod collections for three multiplayer games. Open a collection on Steam to see what&rsquo;s included.</p><div class="links"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2763846160">Duck Game</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3053254100">Project Zomboid</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=321754109">Garry's Mod</a></div>
+</div>
+<div role="tabpanel" id="build-panel" aria-labelledby="build" tabindex="0" hidden>
+<small>Hardware &nbsp; / &nbsp; Small form factor</small>
+<h3>Project VII</h3>
+<p>I built a compact workstation around a Ryzen 9 7950X, an RTX 4080 Super and a 240 mm liquid cooler.</p>
+<p>I tuned the processor to run at 4.8 GHz at 1.05 V.</p>
+</div>
+<footer><button id="previous" aria-label="Previous project">&#8592;</button><output aria-live="polite">01 / 03</output><button id="next" aria-label="Next project">&#8594;</button><a href="#about">About me &#8594;</a></footer>
+</article></section>
+<section id="about" aria-labelledby="bio"><article class="glass">
+<small>XR Developer &nbsp; / &nbsp; Berlin, Germany</small>
+<h2 id="bio">Sebastian Sitarski</h2>
+<p>I build interactive environments and explore how people communicate inside them. My latest VR project, <a href="#work" id="lab-link">PresenceLab</a>, started with a question about human connection.</p>
+<dl><dt>MSc Virtual Reality</dt><dd>Swansea University</dd><dt>BSc Computer Graphics and Games</dt><dd>Aberystwyth University</dd></dl>
+<p>Away from the headset, I design parts for 3D printing and build compact PCs.</p>
+<a class="glass cta" href="#contact">Get in touch &#8594;</a></article></section>
+<section id="contact" aria-labelledby="reach"><article class="glass">
+<small>StarSky Productions &nbsp; / &nbsp; Berlin</small>
+<h2 id="reach">Get in touch</h2>
+<div class="address"><a id="email" href="mailto:starsky.productions@protonmail.com">starsky.productions@protonmail.com</a><button type="button" id="copy" aria-live="polite">Copy</button></div>
+<form><label for="message">Your message</label><textarea id="message" required maxlength="1600" placeholder="What are you working on?"></textarea>
+<button class="glass cta">Open email draft &#8599;</button><p class="hint">Review and send the draft in your email app.</p></form></article></section>
+<script src="app.js"></script></html>

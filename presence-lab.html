@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PresenceLab: a standalone VR research prototype exploring conversational AI and authentic connection in an immersive social environment.">
+<title>From Swipe to Presence | StarSky Productions</title>
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="top">
+<a class="brand" href="index.html"><svg aria-hidden="true" viewBox="-50 -50 100 100"><path d="M-9 5C-72 0 -43 -45 32 -33C-10 -34 -50 -6 -9 5"/><path transform="rotate(180)" d="M-9 5C-72 0 -43 -45 32 -33C-10 -34 -50 -6 -9 5"/><path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16"/></svg>StarSky Productions</a>
+<a class="back" href="index.html#work">Back to work</a>
+</header>
+<main>
+<article class="glass hero">
+<p class="eyebrow">PresenceLab / MSc Virtual Reality, 2026</p>
+<h1>From Swipe<br>to Presence</h1>
+<p class="subtitle">Exploring Authentic Connection in Immersive Social Platforms</p>
+<p class="lead">A standalone Meta Quest research prototype that investigates whether conversational interaction in an immersive environment can feel comfortable, responsive and socially present.</p>
+<div class="actions"><a class="primary" href="https://youtu.be/Wj0YmTxDG6o" target="_blank" rel="noopener noreferrer">Watch project presentation <span aria-hidden="true">&#9654;</span></a></div>
+<dl class="meta"><div><dt>Developer</dt><dd>Sebastian Sitarski</dd></div><div><dt>Research</dt><dd>Swansea University</dd></div><div><dt>Platform</dt><dd>Meta Quest</dd></div><div><dt>Engine</dt><dd>Unity 2022.3 LTS</dd></div></dl>
+</article>
+<div class="columns">
+<section class="glass"><p class="eyebrow">Experience design</p><h2>A conversation in a virtual caf&eacute;</h2><p>Participants selected one of three avatars and joined a seated conversation lasting up to 4 minutes 30 seconds. The experience was designed around natural speech, ambient audio, a visible timer and clear conversation-state feedback.</p><ul><li>English and Polish onboarding</li><li>Three selectable avatars with individual voices and greetings</li><li>Controller interaction used in the study, with hand tracking also implemented</li><li>Early exit and session reset</li></ul></section>
+<section class="glass"><p class="eyebrow">Implementation</p><h2>Built for standalone VR</h2><p>I developed the prototype in C# using Unity, OpenXR and selected Meta XR SDK components. The final Android APK ran on Meta Quest without PC streaming.</p><ul><li>Short-term conversational context, reset between sessions</li><li>Real-time avatar speech and lip synchronisation</li><li>Fixed render scale after dynamic resolution caused visual instability during head movement</li></ul></section>
+</div>
+<section class="glass"><p class="eyebrow">Technical architecture</p><h2>The voice interaction pipeline</h2><ol class="pipeline"><li><strong>Capture</strong><span>Quest microphone / custom VAD</span></li><li><strong>Transcribe</strong><span>Whisper</span></li><li><strong>Respond</strong><span>GPT-4o-mini</span></li><li><strong>Synthesise</strong><span>gpt-4o-mini-tts</span></li><li><strong>Animate</strong><span>Avatar audio / OVR LipSync</span></li></ol><p>Microphone capture is blocked while the avatar speaks. Listening, Processing and Speaking feedback communicates the current system state.</p></section>
+<section class="glass"><p class="eyebrow">Exploratory evaluation</p><h2>What did the prototype reveal?</h2><p>The research included two separate, anonymous questionnaires: a general survey (19 respondents) and a post-session VR questionnaire (5 participants). They were not matched samples.</p><div class="results"><div><strong>4/5</strong><span>Felt the interaction was mutually responsive</span></div><div><strong>4/5</strong><span>Agreed it felt natural and emotionally genuine</span></div><div><strong>3/5</strong><span>Reported a sense of genuine presence</span></div><div><strong>5/5</strong><span>Expected a stronger connection with a real human</span></div></div><p class="note">These are exploratory, self-reported findings from a small sample. They do not establish superiority over existing platforms or demonstrate human-to-human interaction outcomes.</p></section>
+<section class="glass"><p class="eyebrow">Project scope</p><h2>Research through prototyping</h2><p>PresenceLab was an MSc proof of concept rather than a finished social platform. The implementation uses third-party avatar, animation and environment assets alongside the project's own interaction and voice systems.</p><p>Stack: Unity, C#, OpenXR, Meta XR SDK, Ready Player Me, Whisper, GPT-4o-mini, OpenAI TTS and OVR LipSync.</p><a class="back" href="index.html#contact">Get in touch</a></section>
+</main>
+<footer>&copy; StarSky Productions / Sebastian Sitarski</footer>
+</body>
+</html>
