@@ -188,6 +188,7 @@ function compose(){
 form.onsubmit=e=>{
  e.preventDefault()
  const result=compose()
+ if(result)window.starSkyEvent?.('Email draft requested')
  if(result)location.href='mailto:starsky.productions@protonmail.com?subject='+encodeURIComponent(result.subject)+'&body='+encodeURIComponent(result.body)
 }
 $('#copy-enquiry').onclick=async()=>{
@@ -196,6 +197,7 @@ $('#copy-enquiry').onclick=async()=>{
  const brief=result.subject+'\n\n'+result.body
  try{
   await navigator.clipboard.writeText(brief)
+  window.starSkyEvent?.('Enquiry copied')
   statusLine.textContent=window.tr('Copied')
  }catch{
   const area=$('#manual-copy')
@@ -210,8 +212,9 @@ document.querySelector('.language').addEventListener('change',()=>{updateFields(
 // Project navigation stays inside Work and never captures page scroll.
 const tabs=[...document.querySelectorAll('[role=tab]')]
 let selected=0
-function project(index,focus=false){
+function project(index,focus=false,measure=true){
  selected=(index+tabs.length)%tabs.length
+ if(measure)window.starSkyEvent?.('Project selected',['presence-lab','starsky','project-vii'][selected])
  tabs.forEach((tab,i)=>{
   const active=i===selected
   tab.setAttribute('aria-selected',active)
@@ -239,6 +242,7 @@ $('#copy').onclick=async()=>{
  const button=$('#copy'),address=$('#email')
  try{
   await navigator.clipboard.writeText(address.textContent)
+  window.starSkyEvent?.('Email copied')
   button.textContent=window.tr('Copied')
  }catch{
   const range=document.createRange()
@@ -1227,6 +1231,6 @@ document.querySelectorAll('.glass').forEach((el,i)=>{
 
 // Restore the selected project after following a case study link.
 const requested=new URLSearchParams(location.search).get('project')
-if(requested==='starsky'||requested==='project-vii')project(requested==='starsky'?1:2)
+if(requested==='starsky'||requested==='project-vii')project(requested==='starsky'?1:2,false,false)
 
 if(new URLSearchParams(location.search).get('cinema')==='1')toggleCinema()
