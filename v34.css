@@ -1,0 +1,39 @@
+.language,#mode-switch{color:#fff;color-scheme:dark;background:#0b1c2dbd;border:1px solid #c1e0f373;box-shadow:inset 0 1px 3px #fff4;border-radius:32px;height:42px;padding:0 9px;font:600 13px Arial,sans-serif;cursor:pointer}
+.language{margin-right:auto;margin-left:12px}
+#mode-switch{width:42px;font-size:21px}
+.top .language{margin-left:auto;margin-right:0}
+.cinema .language{display:none}
+.cinema .tools{margin-left:auto}
+.night :is(h1,h2,h3,.results strong){color:#ffd3a8}
+body.night :is(p,li,dd,label,.subtitle,.service-item span,.pipeline span,.results span,#home p){color:#e4d9cf}
+body.night :is(.hint,.note,.service-note,dt,footer,small,.eyebrow){color:#b8b8bf}
+body.night :is(nav a.on,.projects button[aria-selected=true],.cta,.service-item strong,.actions>a:not(.primary),.chapters a,.slide){color:#ffbd80}
+body.night .primary{background:#ffd3a8;color:#101b28}
+body.night :is(section.glass,article.glass,nav.glass){background:radial-gradient(ellipse at 90% 0%,#28736d32,transparent 58%),linear-gradient(125deg,#061428eb,#091625e6);border-color:#b9faed52}
+.night .tools button,.night .language{background-color:#071625c9}
+.slide{display:block;color:#c7e7fa;font-size:15px}
+.slide img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #c7e7fa33;margin-bottom:9px}
+.slide:hover img{border-color:currentColor}
+#pc-details:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pc-details input{display:block;width:100%;margin:8px 0 16px;padding:12px;color:#fff;background:#0b1c2dd9;border:1px solid #c5eaff50;border-radius:16px;font:16px Arial}
+#pc-details input::placeholder{color:#b8c5d1}
+.project-actions.routes{margin:0 0 20px}
+.project-actions,.hero-actions{flex-wrap:wrap}
+.service-item,.top+main,.columns>*,.top+main>*{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:680px){
+ .top{gap:7px;padding-inline:12px}
+ .top .brand{font-size:0;gap:0}
+ .top .back{padding:10px;font-size:13px;text-align:center}
+ .language{margin-left:4px;padding-inline:6px}
+ .top .language{margin-left:auto}
+ #mode-switch{flex:none}
+ #pc-details:not([hidden]){grid-template-columns:1fr;gap:0}
+ html:not([lang=en]) nav.glass a{font-size:clamp(11px,3.2vw,14px);padding-inline:1px}
+ .project-actions.routes a{font-size:14px;padding:13px}
+}
+@media(max-width:365px){.tools{gap:4px}.tools button{width:38px;height:38px}.language{padding-inline:3px}header>a{width:38px}}
+@media(min-width:741px) and (max-width:1120px) and (min-aspect-ratio:1/1){
+ header:not(.top){left:2%;right:2%}
+ nav.glass a{font-size:13px;padding:12px 8px}
+ .tools{gap:4px}.tools button{width:40px;height:40px}
+}

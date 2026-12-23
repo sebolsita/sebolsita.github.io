@@ -1,0 +1,5 @@
+@view-transition{navigation:auto}
+::view-transition-group(project){animation-duration:.48s;animation-timing-function:cubic-bezier(.22,.74,.18,1)}
+::view-transition-image-pair(project){overflow:clip;border-radius:26px}
+::view-transition-old(project),::view-transition-new(project){height:100%;object-fit:cover;object-position:top}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation-duration:0s!important}}
