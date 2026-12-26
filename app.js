@@ -11,6 +11,7 @@ function ease(t){
 }
 const cinema=$('#cinema')
 const panels=[...document.querySelectorAll('section article')]
+const edgePanels=[...panels,$('#home>div')]
 function toggleCinema(){
  const on=document.body.classList.toggle('cinema')
  cinema.setAttribute('aria-pressed',String(on))
@@ -30,22 +31,24 @@ function updateEdges(view){
  const remaining=scroller.scrollHeight-scroller.clientHeight-y
  // The mask includes the glass, border and text. Keep the scene untouched.
  const depth=Math.min(56,view.height*.115)
- const boxes=panels.map(panel=>panel.getBoundingClientRect())
+ const boxes=edgePanels.map(panel=>panel.getBoundingClientRect())
  const sphere=orb.getBoundingClientRect()
  const radius=sphere.width*.5
  const cx=sphere.left+radius,cy=sphere.top+sphere.height*.5
  boxes.forEach((box,i)=>{
-  const panel=panels[i]
-  const gap=Math.hypot(Math.max(box.left-cx,0,cx-box.right),Math.max(box.top-cy,0,cy-box.bottom))
-  const glow=radius&&!quiet.matches?1-ease((gap-radius)/(radius*1.65)):0
-  if(box.bottom>view.top&&box.top<view.top+view.height){
-   const ratio=Math.max(0,Math.min(1,(view.top+view.height-box.top)/(view.height+box.height)))
-   panel.style.setProperty('--beam-y',(ratio*110-10).toFixed(1)+'%')
+  const panel=edgePanels[i]
+  if(i<panels.length){
+   const gap=Math.hypot(Math.max(box.left-cx,0,cx-box.right),Math.max(box.top-cy,0,cy-box.bottom))
+   const glow=radius&&!quiet.matches?1-ease((gap-radius)/(radius*1.65)):0
+   if(box.bottom>view.top&&box.top<view.top+view.height){
+    const ratio=Math.max(0,Math.min(1,(view.top+view.height-box.top)/(view.height+box.height)))
+    panel.style.setProperty('--beam-y',(ratio*110-10).toFixed(1)+'%')
+   }
+   if(glow){
+    panel.style.setProperty('--orb-centre',Math.round(cx-box.left)+'px '+Math.round(cy-box.top)+'px')
+    panel.style.setProperty('--orb-light','rgba(148,221,255,'+(.105*glow).toFixed(3)+')')
+   }else if(panel.style.getPropertyValue('--orb-light'))panel.style.removeProperty('--orb-light')
   }
-  if(glow){
-   panel.style.setProperty('--orb-centre',Math.round(cx-box.left)+'px '+Math.round(cy-box.top)+'px')
-   panel.style.setProperty('--orb-light','rgba(148,221,255,'+(.105*glow).toFixed(3)+')')
-  }else if(panel.style.getPropertyValue('--orb-light'))panel.style.removeProperty('--orb-light')
   const top=view.top-box.top
   const bottom=top+view.height
   const visible=bottom>0&&top<box.height
@@ -78,7 +81,7 @@ function measureScroll(){
   compactLayout=compact
   edgeState=-1
   content.removeAttribute('data-fade')
-  for(const panel of panels){
+  for(const panel of edgePanels){
    for(const prop of ['mask-image','clip-path','--beam-y','--orb-centre','--orb-light','--reflection']){
     panel.style.removeProperty(prop)
    }
@@ -132,7 +135,7 @@ function onScroll(){
  scheduleScroll()
 }
 const panelSize=new ResizeObserver(refreshLayout)
-for(const element of [content,...sections,...panels])panelSize.observe(element)
+for(const element of [content,...sections,...edgePanels])panelSize.observe(element)
 addEventListener('scroll',onScroll,{passive:true})
 content.addEventListener('scroll',onScroll,{passive:true})
 mobile.addEventListener('change',refreshLayout)
