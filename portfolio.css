@@ -1,0 +1,31 @@
+.archive55,.jump55{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.archive55{margin:0 0 18px;gap:6px 18px}
+#work .archive55 a{display:inline-flex;min-height:44px;align-items:center;gap:7px;color:#d4e8f7;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+#work .archive55 a:first-child{margin-right:auto;font-weight:bold}
+#work .project-actions{margin-bottom:5px}
+#work .projects button{overflow-wrap:anywhere}
+.folio55,.folio55>*{min-width:0}
+.folio55{grid-template-columns:minmax(0,1fr)}
+.folio55 h1{font-size:clamp(36px,6.6vw,82px);text-wrap:balance;overflow-wrap:anywhere}
+.folio55 .subtitle{font-size:clamp(17px,2.2vw,24px);max-width:52ch}
+.tiles55{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile55{display:block;position:relative;overflow:hidden;padding:clamp(22px,3vw,40px);transition:border-color .2s}
+.tile55:hover,.tile55:focus-visible{border-color:#b3e4ff}
+.tile55 small{display:block;margin-bottom:14px;color:#a6d9fc;font-weight:600}
+.night .tile55 small{color:#ffd2aa}
+.tile55 p{margin:0;max-width:54ch}
+.tiles55 .tile55:first-child{grid-column:1/-1;background:linear-gradient(100deg,#081b2bf7 15%,#0a1f30ed 48%,#05122221 85%),url(cafe55.webp) right 46% / cover}
+.tile55:first-child p{width:53%}
+.tile55:nth-child(2){background:radial-gradient(ellipse at 100% 0%,#1f626d80,transparent 70%),#0e2031ed}
+.tile55:nth-child(3){background:radial-gradient(ellipse at 100% 0%,#84493377,transparent 70%),#101e30f5}
+.story55 p{max-width:76ch}
+.story55 p:last-child{margin-bottom:0}
+.row55{border-top:1px solid #cfefff2b;padding:20px 0;display:grid;align-items:center;grid-template-columns:minmax(130px,1fr) 2fr auto;gap:16px}
+.row55:last-child{padding-bottom:0}
+.row55 h3,.row55 p{margin:0}
+.row55 .back{font-size:14px}
+.jump55 a,.story55 .back,.row55 a{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.bar55{display:grid;grid-template-columns:1fr auto;gap:9px 18px;margin-top:22px}
+.bar55 i{grid-column:1/-1;height:9px;border-radius:8px;background:linear-gradient(90deg,#9dd9fc var(--pct),#a1ceed24 var(--pct))}
+.night .bar55 i{background:linear-gradient(90deg,#ffc88f var(--pct),#a1ceed24 var(--pct))}
+@media(max-width:720px){.tiles55,.row55{grid-template-columns:100%;gap:12px}.row55 a{justify-self:start}.tiles55 .tile55:first-child{background:linear-gradient(0deg,#0b1c2c 46%,#0b1c2cbc 70%,#09172714),url(cafe55.webp) center top / 100% auto no-repeat,#0b1c2c;padding-top:33%}.tile55:first-child p{width:100%}.folio55 .glass{padding-inline:19px;backdrop-filter:none}.folio55 h2,.story55 h2{overflow-wrap:anywhere}.jump55 a{font-size:14px;padding:10px 14px}.folio55 .jump55{gap:7px}.folio55 .feature55{padding-block:26px}.bar55{font-size:14px}.archive55{gap:4px 12px}}

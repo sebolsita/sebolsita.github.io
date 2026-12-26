@@ -177,20 +177,26 @@ void main(){
   frontUV+=vec2(.00155*wave,.00083*swell+.00023*chop)*amplitude*(1.+.22*daylight);
  }
  // Shallow rings below the orb follow the perspective of the lake.
+ vec2 pool=vec2(0.);
+ float rings=0.;
+ if(orbAlpha>0.){
  vec2 anchor=ball.xy*scale+crop.zw;
  anchor=mix(anchor,focus,travel*.215);
- vec2 pool=uv-vec2(anchor.x,max(.759,anchor.y+ball.z*scale.y*(1.-travel*.215)+.042));
+ pool=uv-vec2(anchor.x,max(.759,anchor.y+ball.z*scale.y*(1.-travel*.215)+.042));
  float radius=length(pool*vec2(1.77577,4.7));
- float rings=orbAlpha*sin(radius*102.-clock*2.9+.32*wave)*water*(1.-smoothstep(.04,.24,radius))*smoothstep(.0,.045,radius);
+ rings=orbAlpha*sin(radius*102.-clock*2.9+.32*wave)*water*(1.-smoothstep(.04,.24,radius))*smoothstep(.0,.045,radius);
  frontUV.y+=rings*.0015;
+ }
  vec4 stone=texture2D(architecture,frontUV);
  bg=mix(bg,grade(stone.rgb/max(stone.a,.001),frontUV.y),stone.a);
  bg+=water*vec3(.06,.051,.041)*pow(max(0.,wave*.58),5.);
+ if(orbAlpha>0.){
  bg+=vec3(.39,.75,1.)*max(0.,rings)*.095;
  vec2 footprint=pool*vec2(15.,87.);
  float focusLight=orbAlpha*exp(-dot(footprint,footprint))*water;
  float facets=sin(pool.y*823.+wave*3.+clock*.82+sin(pool.x*117.));
  bg+=vec3(.23,.71,1.)*focusLight*(.12+.19*spark)*(.86+.6*facets);
+ }
  // Keep warm stone highlights under the blue night grade.
  float cloudShade=density(vec2(cloudUV.x+.12*(uv.y-.6),.96+(uv.y-.61)*.73));
  float shadowBand=smoothstep(.48,.66,uv.y)*weather.z*cloudShade;
@@ -261,6 +267,7 @@ void main(){
   float light=(.42+.68*exposure)*(1.-.55*shadowBand)*(.96-.79*shade.x);
   bg+=water*light*(sun*rim*.22+vec3(1.,.77,.51)*glitter*(.14+2.35*facets*sparkle*sparkle));
  }
+ if(orbAlpha>0.){
  vec2 p=(st-ball.xy)*vec2(ar,-1.)/ball.z;
  float d=length(p);
  vec3 gold=mix(vec3(1.,.56,.23),vec3(.42,.7,1.),shade.x);
@@ -327,6 +334,7 @@ void main(){
  glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
  glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
  bg=mix(bg,glass,orbAlpha*smoothstep(0.,.009,1.-d));
+ }
  }
  // Keep both wisps inside the visible crop, including ultrawide displays.
  if(st.y>.69){

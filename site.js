@@ -450,10 +450,10 @@ const strings={
   "Angebot ansehen",
   "Переглянути послуги"
  ],
- "StarSky Productions / EU & UK": [
-  "StarSky Productions / UE i Wielka Brytania",
-  "StarSky Productions / EU und UK",
-  "StarSky Productions / ЄС і Велика Британія"
+ "StarSky Works / EU & UK": [
+  "StarSky Works / UE i Wielka Brytania",
+  "StarSky Works / EU und UK",
+  "StarSky Works / ЄС і Велика Британія"
  ],
  "Get in touch": [
   "Napisz do mnie",
@@ -840,6 +840,11 @@ const strings={
   "Digitale Projekte und 3D-Druck",
   "Цифрові та 3D-проєкти"
  ],
+ "Download CV (EN, PDF)": [
+  "Pobierz CV (EN, PDF)",
+  "Lebenslauf (EN, PDF)",
+  "Завантажити резюме (EN, PDF)"
+ ],
  "Budget (optional)": [
   "Budżet (opcjonalnie)",
   "Budget (optional)",
@@ -995,30 +1000,30 @@ const strings={
   "Seitlich drehen, vertikal scrollen",
   "Проведіть убік, щоб обертати, або вгору чи вниз, щоб прокручувати"
  ],
- "PC workshop | StarSky Productions": [
-  "Pracownia PC | StarSky Productions",
-  "PC-Werkstatt | StarSky Productions",
-  "Майстерня ПК | StarSky Productions"
+ "PC workshop | StarSky Works": [
+  "Pracownia PC | StarSky Works",
+  "PC-Werkstatt | StarSky Works",
+  "Майстерня ПК | StarSky Works"
  ],
- "Digital & 3D projects | StarSky Productions": [
-  "Projekty cyfrowe i druk 3D | StarSky Productions",
-  "Digitale Projekte und 3D-Druck | StarSky Productions",
-  "Цифрові та 3D-проєкти | StarSky Productions"
+ "Digital & 3D projects | StarSky Works": [
+  "Projekty cyfrowe i druk 3D | StarSky Works",
+  "Digitale Projekte und 3D-Druck | StarSky Works",
+  "Цифрові та 3D-проєкти | StarSky Works"
  ],
- "University Work | StarSky Productions": [
-  "Projekty ze studiów | StarSky Productions",
-  "Studienprojekte | StarSky Productions",
-  "Навчальні роботи | StarSky Productions"
+ "University Work | StarSky Works": [
+  "Projekty ze studiów | StarSky Works",
+  "Studienprojekte | StarSky Works",
+  "Навчальні роботи | StarSky Works"
  ],
  "Portfolio": [
   "Portfolio",
   "Portfolio",
   "Портфоліо"
  ],
- "Building StarSky | StarSky Productions": [
-  "Jak powstało StarSky | StarSky Productions",
-  "Wie StarSky entstand | StarSky Productions",
-  "Як створено StarSky | StarSky Productions"
+ "Building StarSky | StarSky Works": [
+  "Jak powstało StarSky | StarSky Works",
+  "Wie StarSky entstand | StarSky Works",
+  "Як створено StarSky | StarSky Works"
  ],
  "MSc Virtual Reality": [
   "MSc Virtual Reality",
@@ -1165,6 +1170,11 @@ const strings={
   "Markiere und kopiere den Text unten.",
   "Виділіть і скопіюйте текст нижче."
  ],
+ "Preview CV": [
+  "Zobacz CV",
+  "Lebenslauf ansehen",
+  "Переглянути резюме"
+ ],
  "Explore the VR café": [
   "Zobacz kawiarnię VR",
   "VR-Café entdecken",
@@ -1210,10 +1220,15 @@ const strings={
   "Link kopieren",
   "Скопіювати посилання"
  ],
- "Page not found | StarSky Productions": [
-  "Nie znaleziono strony | StarSky Productions",
-  "Seite nicht gefunden | StarSky Productions",
-  "Сторінку не знайдено | StarSky Productions"
+ "Preview CV | StarSky Works": [
+  "Zobacz CV | StarSky Works",
+  "Lebenslauf ansehen | StarSky Works",
+  "Переглянути резюме | StarSky Works"
+ ],
+ "Page not found | StarSky Works": [
+  "Nie znaleziono strony | StarSky Works",
+  "Seite nicht gefunden | StarSky Works",
+  "Сторінку не знайдено | StarSky Works"
  ],
  "Web": [
   "Strony",
@@ -1234,8 +1249,872 @@ const strings={
   "Tłem mojego portfolio jest interaktywny krajobraz. Przełącz dzień na noc i zobacz, jak zmieniają się odbicia na wodzie. Przeciągnij szklaną kulę, żeby ją obrócić.",
   "Für mein Portfolio habe ich eine interaktive Landschaft gestaltet. Wechsle vom Tag zur Nacht und beobachte die Spiegelungen auf dem Wasser. Ziehe die Glaskugel, um sie zu drehen.",
   "Я створив це портфоліо навколо інтерактивного пейзажу. Перемкніть день на ніч і подивіться, як змінюються відблиски на воді. Потягніть скляну кулю, щоб обернути її."
+ ],
+ "StarSky Lab | StarSky Works": [
+  "StarSky Lab | StarSky Works",
+  "StarSky Lab | StarSky Works",
+  "StarSky Lab | StarSky Works"
+ ],
+ "Explore physics and real-time graphics. Everything runs in your browser.": [
+  "Eksperymentuj z fizyką i grafiką czasu rzeczywistego. Wszystko działa w Twojej przeglądarce.",
+  "Experimentiere mit Physik und Echtzeitgrafik direkt im Browser.",
+  "Досліджуйте фізику та графіку в реальному часі. Усе працює у вашому браузері."
+ ],
+ "Interactive experiments": [
+  "Interaktywne eksperymenty",
+  "Interaktive Experimente",
+  "Інтерактивні експерименти"
+ ],
+ "Experiments": [
+  "Eksperymenty",
+  "Experimente",
+  "Експерименти"
+ ],
+ "Gravity": [
+  "Grawitacja",
+  "Gravitation",
+  "Гравітація"
+ ],
+ "Water": [
+  "Woda",
+  "Wasser",
+  "Вода"
+ ],
+ "Materials": [
+  "Materiały",
+  "Materialien",
+  "Матеріали"
+ ],
+ "Gravity chamber": [
+  "Komora grawitacyjna",
+  "Gravitationskammer",
+  "Гравітаційна камера"
+ ],
+ "Drag through the chamber to push the spheres.": [
+  "Przeciągnij palcem po komorze, aby wprawić kule w ruch.",
+  "Ziehe durch die Kammer, um die Kugeln anzustoßen.",
+  "Проведіть по камері, щоб штовхнути кулі."
+ ],
+ "Bodies": [
+  "Obiekty",
+  "Körper",
+  "Тіла"
+ ],
+ "Gravity chamber. Press Space to add an impulse.": [
+  "Komora grawitacyjna. Naciśnij spację, aby dodać impuls.",
+  "Gravitationskammer. Leertaste für einen Impuls.",
+  "Гравітаційна камера. Натисніть пробіл, щоб додати імпульс."
+ ],
+ "2D / Collision solver": [
+  "2D / Kolizje",
+  "2D / Kollisionen",
+  "2D / Зіткнення"
+ ],
+ "Elasticity": [
+  "Sprężystość",
+  "Elastizität",
+  "Пружність"
+ ],
+ "Pause": [
+  "Pauza",
+  "Pause",
+  "Пауза"
+ ],
+ "Resume": [
+  "Wznów",
+  "Fortsetzen",
+  "Продовжити"
+ ],
+ "Add spheres": [
+  "Dodaj kule",
+  "Kugeln hinzufügen",
+  "Додати кулі"
+ ],
+ "Impulse": [
+  "Impuls",
+  "Impuls",
+  "Імпульс"
+ ],
+ "Reset": [
+  "Resetuj",
+  "Zurücksetzen",
+  "Скинути"
+ ],
+ "How it works": [
+  "Jak to działa",
+  "So funktioniert es",
+  "Як це працює"
+ ],
+ "Fixed time steps integrate gravity and movement. When spheres collide, their overlap is corrected and impulses transfer momentum. Elasticity controls how much relative speed remains after a collision.": [
+  "Stały krok czasowy aktualizuje grawitację i ruch. Podczas zderzenia korygowane jest nakładanie się kul, a impulsy przekazują pęd. Sprężystość określa, ile prędkości względnej pozostaje po zderzeniu.",
+  "Feste Zeitschritte berechnen Gravitation und Bewegung. Bei Kollisionen wird die Überlappung korrigiert und Impulse übertragen den Bewegungsimpuls. Die Elastizität bestimmt die verbleibende Relativgeschwindigkeit.",
+  "Фіксований крок часу оновлює гравітацію та рух. При зіткненні перекриття куль коригується, а імпульси передають кількість руху. Пружність визначає залишкову відносну швидкість."
+ ],
+ "Wave tank": [
+  "Zbiornik falowy",
+  "Wellenbecken",
+  "Хвильовий басейн"
+ ],
+ "Touch or drag across the surface to generate waves.": [
+  "Dotknij powierzchni lub przeciągnij palcem, aby wzbudzić fale.",
+  "Berühre die Oberfläche oder ziehe darüber, um Wellen zu erzeugen.",
+  "Торкніться поверхні або проведіть по ній, щоб створити хвилі."
+ ],
+ "Grid": [
+  "Siatka",
+  "Raster",
+  "Сітка"
+ ],
+ "Wave tank. Press Space to generate a ripple.": [
+  "Zbiornik falowy. Naciśnij spację, aby wzbudzić falę.",
+  "Wellenbecken. Leertaste für eine Welle.",
+  "Хвильовий басейн. Натисніть пробіл, щоб створити хвилю."
+ ],
+ "2D / Wave equation": [
+  "2D / Równanie falowe",
+  "2D / Wellengleichung",
+  "2D / Хвильове рівняння"
+ ],
+ "Wave speed": [
+  "Prędkość fal",
+  "Wellengeschwindigkeit",
+  "Швидкість хвиль"
+ ],
+ "Damping": [
+  "Tłumienie",
+  "Dämpfung",
+  "Затухання"
+ ],
+ "Ripple": [
+  "Wzbudź falę",
+  "Welle erzeugen",
+  "Створити хвилю"
+ ],
+ "A finite difference solver updates the height of each cell from its neighbours. Surface gradients approximate normals and drive a real-time lighting calculation. The walls reflect the waves back into the tank.": [
+  "Metoda różnic skończonych aktualizuje wysokość komórek na podstawie ich sąsiadów. Nachylenie powierzchni pozwala obliczyć przybliżone normalne i oświetlenie w czasie rzeczywistym. Ściany odbijają fale do wnętrza zbiornika.",
+  "Ein Differenzenverfahren aktualisiert die Höhe jeder Zelle anhand ihrer Nachbarn. Oberflächengradienten liefern angenäherte Normalen für die Echtzeitbeleuchtung. Die Beckenwände reflektieren die Wellen.",
+  "Метод скінченних різниць оновлює висоту кожної комірки за сусідніми. Градієнти поверхні наближено визначають нормалі для освітлення в реальному часі. Стінки відбивають хвилі назад у басейн."
+ ],
+ "Material studio": [
+  "Studio materiałów",
+  "Materialstudio",
+  "Студія матеріалів"
+ ],
+ "Drag to orbit. Change the surface and move the light.": [
+  "Przeciągnij, aby obracać kamerę. Wybierz powierzchnię i ustaw światło.",
+  "Ziehe, um die Kamera zu drehen. Ändere die Oberfläche und bewege das Licht.",
+  "Проведіть, щоб обертати камеру. Змініть поверхню та положення світла."
+ ],
+ "Renderer": [
+  "Renderer",
+  "Renderer",
+  "Рендерер"
+ ],
+ "3D material studio. Use arrow keys to orbit.": [
+  "Studio materiałów 3D. Użyj klawiszy strzałek, aby obracać kamerę.",
+  "3D-Materialstudio. Pfeiltasten zum Drehen.",
+  "Студія матеріалів 3D. Використовуйте клавіші зі стрілками для обертання."
+ ],
+ "WebGL is unavailable on this device. The other experiments still work.": [
+  "WebGL jest niedostępny na tym urządzeniu. Pozostałe eksperymenty nadal działają.",
+  "WebGL ist auf diesem Gerät nicht verfügbar. Die anderen Experimente funktionieren weiterhin.",
+  "WebGL недоступний на цьому пристрої. Інші експерименти працюють."
+ ],
+ "Unavailable": [
+  "Niedostępny",
+  "Nicht verfügbar",
+  "Недоступно"
+ ],
+ "3D / Ray tracing": [
+  "3D / Śledzenie promieni",
+  "3D / Raytracing",
+  "3D / Трасування променів"
+ ],
+ "Surface": [
+  "Powierzchnia",
+  "Oberfläche",
+  "Поверхня"
+ ],
+ "Polished metal": [
+  "Polerowany metal",
+  "Poliertes Metall",
+  "Полірований метал"
+ ],
+ "Ceramic": [
+  "Ceramika",
+  "Keramik",
+  "Кераміка"
+ ],
+ "Glass": [
+  "Szkło",
+  "Glas",
+  "Скло"
+ ],
+ "Roughness": [
+  "Chropowatość",
+  "Rauheit",
+  "Шорсткість"
+ ],
+ "Light angle": [
+  "Kąt światła",
+  "Lichtwinkel",
+  "Кут світла"
+ ],
+ "Orbit left": [
+  "Obróć w lewo",
+  "Nach links drehen",
+  "Обертати ліворуч"
+ ],
+ "Orbit right": [
+  "Obróć w prawo",
+  "Nach rechts drehen",
+  "Обертати праворуч"
+ ],
+ "A fragment shader traces camera rays through an analytic sphere and ground plane. Reflections, refraction and a roughness-dependent lighting model give the three surfaces distinct appearances. The shader updates only when the view changes.": [
+  "Shader fragmentów śledzi promienie kamery względem kuli i płaszczyzny podłoża. Odbicia, załamanie światła i model oświetlenia zależny od chropowatości nadają powierzchniom różny wygląd. Obraz odświeża się po zmianie widoku.",
+  "Ein Fragment-Shader verfolgt Kamerastrahlen an einer analytischen Kugel und Bodenebene. Reflexion, Brechung und rauheitsabhängige Beleuchtung unterscheiden die Oberflächen. Der Shader aktualisiert nur bei Änderungen.",
+  "Фрагментний шейдер простежує промені камери відносно аналітичної сфери та площини підлоги. Відбиття, заломлення та освітлення залежно від шорсткості розрізняють поверхні. Зображення оновлюється при зміні вигляду."
+ ],
+ "Discuss a simulation": [
+  "Omów projekt symulacji",
+  "Simulation besprechen",
+  "Обговорити симуляцію"
+ ],
+ "Try StarSky Lab": [
+  "Wypróbuj StarSky Lab",
+  "StarSky Lab ausprobieren",
+  "Спробувати StarSky Lab"
  ]
 }
+Object.assign(strings,{
+ "MSc research · Distinction": [
+  "Praca magisterska · Distinction",
+  "Masterarbeit · Distinction",
+  "Магістерська робота · Distinction"
+ ],
+ "Team project · Swansea University": [
+  "Projekt zespołowy · Swansea University",
+  "Teamprojekt · Swansea University",
+  "Командний проєкт · Swansea University"
+ ],
+ "Explore CSAR": [
+  "Zobacz CSAR",
+  "CSAR ansehen",
+  "Переглянути CSAR"
+ ],
+ "Internship challenge · Academic prototype": [
+  "Zadanie z praktyk · Prototyp akademicki",
+  "Praktikumsaufgabe · Hochschulprototyp",
+  "Завдання з практики · Навчальний прототип"
+ ],
+ "Explore Basketball XR": [
+  "Zobacz Basketball XR",
+  "Basketball XR ansehen",
+  "Переглянути Basketball XR"
+ ],
+ "All projects": [
+  "Wszystkie projekty",
+  "Alle Projekte",
+  "Усі проєкти"
+ ],
+ "During a three-week placement at Imersifi, I worked on XR prototypes. I also demonstrated VR at Swansea University’s stand at Eisteddfod yr Urdd.": [
+  "Podczas trzytygodniowych praktyk w Imersifi pracowałem nad prototypami XR. Prezentowałem też VR na stoisku Swansea University podczas Eisteddfod yr Urdd.",
+  "Während meines dreiwöchigen Praktikums bei Imersifi arbeitete ich an XR-Prototypen. Beim Eisteddfod yr Urdd führte ich VR am Stand der Swansea University vor.",
+  "Під час тритижневої практики в Imersifi я працював над XR-прототипами. Також демонстрував VR на стенді Swansea University на Eisteddfod yr Urdd."
+ ],
+ "Watch demo": [
+  "Zobacz nagranie",
+  "Demo ansehen",
+  "Дивитися демо"
+ ],
+ "XR research, training simulations and interaction design in Unity.": [
+  "Badania XR, symulacje szkoleniowe i projektowanie interakcji w Unity.",
+  "XR-Forschung, Trainingssimulationen und Interaktionsdesign in Unity.",
+  "Дослідження XR, навчальні симуляції та проєктування взаємодії в Unity."
+ ],
+ "Imersifi · XR internship": [
+  "Imersifi · Praktyki XR",
+  "Imersifi · XR-Praktikum",
+  "Imersifi · Практика XR"
+ ],
+ "Academic demos": [
+  "Projekty akademickie",
+  "Studienprojekte",
+  "Навчальні проєкти"
+ ],
+ "Personal projects": [
+  "Projekty własne",
+  "Eigene Projekte",
+  "Особисті проєкти"
+ ],
+ "Text": [
+  "Tekst",
+  "Text",
+  "Текст"
+ ],
+ "From Empathy Machine to CSAR": [
+  "Od Empathy Machine do CSAR",
+  "Von Empathy Machine zu CSAR",
+  "Від Empathy Machine до CSAR"
+ ],
+ "Study design": [
+  "Metoda badania",
+  "Studiendesign",
+  "Дизайн дослідження"
+ ],
+ "Felt pressure to keep checking or swiping": [
+  "Czuło presję ciągłego sprawdzania lub przesuwania profili",
+  "Spürten Druck, ständig nachzusehen oder zu swipen",
+  "Відчували тиск постійно перевіряти застосунок або гортати профілі"
+ ],
+ "Felt in control of their time": [
+  "Miało poczucie kontroli nad swoim czasem",
+  "Hatten das Gefühl, ihre Zeit im Griff zu haben",
+  "Відчували контроль над своїм часом"
+ ],
+ "Selected real-time cues such as voice, gaze or gestures": [
+  "Wybrało sygnały na żywo, np. głos, spojrzenie lub gesty",
+  "Wählten Echtzeitsignale wie Stimme, Blick oder Gesten",
+  "Обрали сигнали в реальному часі, як-от голос, погляд або жести"
+ ],
+ "Life on dating and social apps": [
+  "Korzystanie z aplikacji randkowych i społecznościowych",
+  "Erfahrungen mit Dating-Apps und sozialen Medien",
+  "Досвід користування застосунками для знайомств і спілкування"
+ ],
+ "General survey · 18 valid answers per item. The first two items measure agreement. The third allowed respondents to select several preferred features.": [
+  "Ankieta ogólna · 18 ważnych odpowiedzi na każde pytanie. Pierwsze dwa wyniki pokazują zgodę ze stwierdzeniem. W trzecim pytaniu można było wybrać kilka funkcji.",
+  "Allgemeine Umfrage · 18 gültige Antworten pro Frage. Die ersten beiden Werte zeigen Zustimmung. Bei der dritten Frage waren mehrere Funktionen wählbar.",
+  "Загальне опитування · 18 дійсних відповідей на кожне запитання. Перші два показники відображають згоду. У третьому запитанні можна було вибрати кілька функцій."
+ ]
+})
+Object.assign(strings,{
+ "Basketball XR began as an augmented reality challenge during my placement at Imersifi. I developed the idea further at university, building AR and VR versions in Unity.": [
+  "Koszykówka w AR była zadaniem na praktykach w Imersifi. Na studiach rozwinąłem pomysł w Unity, tworząc wersje AR i VR.",
+  "Basketball XR begann als AR-Aufgabe während meines Praktikums bei Imersifi. An der Universität entwickelte ich daraus in Unity eine AR- und eine VR-Version.",
+  "На практиці в Imersifi я отримав завдання створити баскетбол у доповненій реальності. В університеті я розвинув ідею, створивши версії для AR і VR в Unity."
+ ],
+ "My role": [
+  "Moja rola",
+  "Meine Rolle",
+  "Моя роль"
+ ],
+ "Gameplay programming": [
+  "Programowanie rozgrywki",
+  "Gameplay-Programmierung",
+  "Програмування ігрової механіки"
+ ],
+ "Tools": [
+  "Narzędzia",
+  "Werkzeuge",
+  "Інструменти"
+ ],
+ "Focus": [
+  "Zakres prac",
+  "Schwerpunkt",
+  "Основні завдання"
+ ],
+ "Hoop adjustment, scoring and streaks": [
+  "Regulacja kosza, punktacja i serie trafień",
+  "Korbhöhe, Punkte und Trefferserien",
+  "Висота кошика, очки й серії влучань"
+ ],
+ "Adjusting the hoop": [
+  "Regulacja wysokości kosza",
+  "Korbhöhe einstellen",
+  "Регулювання висоти кошика"
+ ],
+ "Players can raise or lower the hoop and see its height as it moves. I added automatic ball respawning so players can take consecutive shots and track their streak.": [
+  "Gracze mogą podnosić i opuszczać kosz, na bieżąco widząc jego wysokość. Po rzucie automatycznie pojawia się kolejna piłka, więc można ćwiczyć bez przerw i śledzić serie trafień.",
+  "Beim Verstellen des Korbs sehen die Spielenden die aktuelle Höhe. Nach jedem Wurf erscheint automatisch ein neuer Ball, sodass sie ohne Pause werfen und ihre Trefferserie verfolgen können.",
+  "Гравці можуть піднімати й опускати кошик і одразу бачити його висоту. Після кидка автоматично з’являється новий м’яч, тож можна кидати без пауз і стежити за серією влучань."
+ ],
+ "Scoring a shot": [
+  "Jak naliczam punkty",
+  "Punkte für einen Treffer",
+  "Підрахунок очок"
+ ],
+ "I used two trigger zones to detect the direction of the ball as it passes through the hoop. A successful shot earns points based on the player’s position on the court.": [
+  "Dwie strefy wykrywają kierunek przelotu piłki przez obręcz. Liczba punktów za trafienie zależy od miejsca rzutu.",
+  "Zwei Triggerzonen erkennen, in welche Richtung der Ball den Ring passiert. Der Standort beim Wurf bestimmt die Punktzahl.",
+  "Дві тригерні зони визначають напрямок руху м’яча крізь кільце. Кількість очок залежить від позиції гравця під час кидка."
+ ],
+ "Our team built a VR training environment for Swansea University’s Centre for Sustainable Aquatic Research. Students can explore a recirculating aquaculture system and practise tasks such as replacing a pump.": [
+  "Dla Centre for Sustainable Aquatic Research na Swansea University stworzyliśmy symulację VR. Studenci poznają w niej obieg wody w systemie akwakultury i ćwiczą m.in. wymianę pompy.",
+  "Für das Centre for Sustainable Aquatic Research der Swansea University entwickelten wir ein VR-Training. Studierende erkunden eine Kreislaufanlage für Aquakultur und üben etwa den Austausch einer Pumpe.",
+  "Для Centre for Sustainable Aquatic Research при Swansea University ми створили VR-тренажер. Студенти досліджують систему рециркуляції води в аквакультурі й тренуються замінювати насос."
+ ],
+ "Dialogue and captions": [
+  "Dialogi i napisy",
+  "Dialoge und Untertitel",
+  "Діалоги й субтитри"
+ ],
+ "Guided practice in a VR training simulation": [
+  "Ćwiczenia z instruktorem w VR",
+  "Angeleitetes Training in VR",
+  "Навчання з інструктором у VR"
+ ],
+ "Guided practice": [
+  "Ćwiczenia z instruktorem",
+  "Angeleitete Übungen",
+  "Вправи з інструктором"
+ ],
+ "I built the system that presents the instructor’s spoken instructions and captions. The text follows the speaker and faces the student, so they can read it as they move around the equipment.": [
+  "Stworzyłem system odtwarzający głos instruktora i wyświetlający napisy. Tekst podąża za mówiącym i obraca się w stronę studenta, więc można go czytać, chodząc wokół urządzeń.",
+  "Ich entwickelte das System für die gesprochenen Anweisungen und Untertitel. Der Text folgt der sprechenden Person und richtet sich zur lernenden Person aus. So bleibt er beim Rundgang um die Anlage lesbar.",
+  "Я створив систему голосових інструкцій і субтитрів. Текст рухається разом з інструктором і повертається до студента, тому його можна читати, обходячи обладнання."
+ ],
+ "I first developed the dialogue system for Empathy Machine, a VR project about communication in healthcare. For CSAR, I adapted it to pace each caption to the recording and advance once both have finished.": [
+  "Pierwszą wersję stworzyłem dla Empathy Machine, projektu VR o komunikacji w ochronie zdrowia. W CSAR dopasowałem tempo napisów do nagrania. Kolejna kwestia zaczyna się po zakończeniu obu.",
+  "Die erste Version entstand für Empathy Machine, ein VR-Projekt zur Kommunikation im Gesundheitswesen. Für CSAR passte ich die Untertitel an das Sprechtempo an. Erst wenn Ton und Text zu Ende sind, beginnt die nächste Passage.",
+  "Першу версію я створив для Empathy Machine, VR-проєкту про спілкування в медицині. У CSAR я узгодив темп субтитрів із записом. Наступна репліка починається після завершення обох."
+ ],
+ "Request a quote →": [
+  "Zapytaj o wycenę →",
+  "Angebot anfragen →",
+  "Запитати вартість →"
+ ],
+ "Skip to projects": [
+  "Przejdź do projektów",
+  "Zu den Projekten springen",
+  "Перейти до проєктів"
+ ],
+ "View projects": [
+  "Zobacz projekty",
+  "Projekte ansehen",
+  "Переглянути проєкти"
+ ],
+ "For my MSc research, I built a virtual café on Meta Quest to explore what makes a conversation with an AI avatar feel personal.": [
+  "W ramach pracy magisterskiej stworzyłem wirtualną kawiarnię na Meta Quest, by sprawdzić, co nadaje rozmowie z awatarem AI osobisty charakter.",
+  "Für meine Masterarbeit entwickelte ich ein virtuelles Café auf Meta Quest. Ich untersuchte, was ein Gespräch mit einem KI-Avatar persönlich wirken lässt.",
+  "Для магістерської роботи я створив віртуальну кав’ярню на Meta Quest, щоб дослідити, що робить розмову з ШІ-аватаром особистою."
+ ],
+ "I built the virtual instructor’s dialogue and caption system for a VR training simulation at Swansea University.": [
+  "Na Swansea University stworzyłem system dialogów i napisów dla wirtualnego instruktora w symulacji szkoleniowej VR.",
+  "Für eine VR-Schulung der Swansea University entwickelte ich das Dialog- und Untertitelsystem des virtuellen Trainers.",
+  "Для навчальної VR-симуляції Swansea University я створив систему діалогів і субтитрів віртуального інструктора."
+ ],
+ "I turned an AR basketball challenge from my Imersifi placement into a university project with an adjustable hoop, scoring and shot statistics.": [
+  "Zadanie z koszykówki AR z praktyk w Imersifi rozwinąłem na studiach o regulację wysokości kosza, punktację i statystyki rzutów.",
+  "Aus einer AR-Basketballaufgabe bei Imersifi entstand mein Uniprojekt mit verstellbarem Korb, Punktesystem und Wurfstatistik.",
+  "У межах університетського проєкту я додав до баскетболу в AR з практики в Imersifi регулювання висоти кошика, підрахунок очок і статистику кидків."
+ ],
+ "Enquire": [
+  "Zapytaj o usługę",
+  "Anfragen",
+  "Залишити запит"
+ ],
+ "Service details": [
+  "Szczegóły usługi",
+  "Leistungsdetails",
+  "Деталі послуги"
+ ],
+ "I build VR and AR experiences in Unity and C#, from training simulations to": [
+  "W Unity i C# tworzę aplikacje VR i AR, od symulacji szkoleniowych po",
+  "Mit Unity und C# entwickle ich VR- und AR-Anwendungen, von Trainingssimulationen bis hin zu",
+  "В Unity та C# я створюю VR- і AR-застосунки, від навчальних симуляцій до"
+ ],
+ ", my MSc research project on social interaction in VR.": [
+  ", mój projekt magisterski o interakcjach społecznych w VR.",
+  ", meinem Masterprojekt über soziale Interaktion in VR.",
+  ", мого магістерського дослідження соціальної взаємодії у VR."
+ ],
+ "PresenceLab / MSc Virtual Reality, 2026 · Distinction": [
+  "PresenceLab / MSc Virtual Reality, 2026 · Wyróżnienie",
+  "PresenceLab / MSc Virtual Reality, 2026 · Mit Auszeichnung",
+  "PresenceLab / MSc Virtual Reality, 2026 · З відзнакою"
+ ],
+ "What makes someone feel present across a virtual table? I built a voice-driven café on Meta Quest and studied how five people experienced a conversation with an AI avatar.": [
+  "Co sprawia, że czujemy czyjąś obecność po drugiej stronie wirtualnego stolika? Na Meta Quest stworzyłem kawiarnię, w której pięć osób rozmawiało głosowo z awatarem AI. Zbadałem, jak odebrały tę rozmowę.",
+  "Wann spüren wir ein Gegenüber am virtuellen Tisch? Ich entwickelte ein Café auf Meta Quest und untersuchte, wie fünf Personen ein Gespräch mit einem KI-Avatar erlebten.",
+  "Що дає відчуття, що за віртуальним столиком хтось є? Я створив кав’ярню на Meta Quest і дослідив, як п’ятеро людей сприйняли голосову розмову з ШІ-аватаром."
+ ],
+ "Watch presentation ▶": [
+  "Obejrzyj prezentację ▶",
+  "Präsentation ansehen ▶",
+  "Переглянути презентацію ▶"
+ ],
+ "See findings ↓": [
+  "Zobacz wyniki ↓",
+  "Ergebnisse ansehen ↓",
+  "До результатів ↓"
+ ],
+ "Four of five participants described the exchange as mutual and responsive. Three felt someone was genuinely there.": [
+  "Cztery z pięciu osób czuły, że obie strony reagowały na siebie. Trzy miały poczucie, że ktoś naprawdę przy nich jest.",
+  "Vier von fünf Personen empfanden das Gespräch als wechselseitig. Drei hatten das Gefühl, dass wirklich jemand da war.",
+  "Четверо з п’яти відчули взаємність у розмові. Троє відчували, що поруч справді хтось є."
+ ],
+ "VR developer and researcher": [
+  "Programista VR i badacz",
+  "VR-Entwickler und Forscher",
+  "VR-розробник і дослідник"
+ ],
+ "Research / Swansea University": [
+  "Badania / Swansea University",
+  "Forschung / Swansea University",
+  "Дослідження / Swansea University"
+ ],
+ "From browsing profiles to sharing a table": [
+  "Od przeglądania profili do wspólnego stolika",
+  "Vom Profil zum gemeinsamen Tisch",
+  "Від перегляду профілів до спільного столика"
+ ],
+ "My dissertation,": [
+  "Punktem wyjścia mojej pracy",
+  "Ausgangspunkt meiner Masterarbeit",
+  "У магістерській роботі"
+ ],
+ ", started with a question about dating apps. Once two people have matched, what might help them feel connected?": [
+  "było pytanie o aplikacje randkowe. Co po dopasowaniu pary pomaga dwóm osobom poczuć więź?",
+  "war eine Frage zu Dating-Apps. Was hilft zwei Menschen nach einem Match, eine Verbindung aufzubauen?",
+  "я поставив запитання про застосунки для знайомств. Що допомагає двом людям відчути зв’язок після взаємної симпатії?"
+ ],
+ "I collected 19 anonymous responses, 13 in English and six in Polish. I asked how people felt about the time they spent on apps and which features they wanted. People could skip questions, so the number of answers varies by item.": [
+  "Zebrałem 19 anonimowych odpowiedzi, 13 po angielsku i 6 po polsku. Pytałem o odczucia związane z czasem spędzanym w aplikacjach i o pożądane funkcje. Pytania można było pominąć, więc liczba odpowiedzi się różni.",
+  "Ich erhielt 19 anonyme Antworten, 13 auf Englisch und sechs auf Polnisch. Ich fragte nach der Zeit in Apps und nach gewünschten Funktionen. Fragen konnten übersprungen werden, daher variiert die Zahl der Antworten.",
+  "Я отримав 19 анонімних відповідей, 13 англійською і 6 польською. Запитував про час у застосунках і бажані функції. Питання можна було пропускати, тому кількість відповідей різниться."
+ ],
+ "After the headset came off": [
+  "Po zdjęciu gogli",
+  "Nach dem Absetzen des Headsets",
+  "Після зняття гарнітури"
+ ],
+ "Five people rated the conversation immediately after their VR session. I looked at their ratings alongside written comments about comfort, control and the sense of another person being there. I analysed the two surveys separately because the responses were anonymous and unlinked.": [
+  "Pięć osób oceniło rozmowę tuż po sesji VR. Zestawiłem oceny z komentarzami o komforcie, kontroli i poczuciu czyjejś obecności. Ankiety analizowałem oddzielnie, bo anonimowe odpowiedzi nie były ze sobą powiązane.",
+  "Fünf Personen bewerteten das Gespräch direkt nach der VR-Sitzung. Ich verglich die Bewertungen mit Kommentaren zu Komfort, Kontrolle und Präsenz. Die anonymen Antworten waren nicht verknüpft, daher wertete ich beide Umfragen getrennt aus.",
+  "П’ятеро людей оцінили розмову одразу після VR-сеансу. Я зіставив оцінки з коментарями про комфорт, контроль і відчуття присутності. Анонімні відповіді не були пов’язані, тому я аналізував опитування окремо."
+ ],
+ "Fixed render scale for a stable view during head movement": [
+  "Stała skala renderowania zapewniająca stabilny obraz przy ruchach głowy",
+  "Feste Renderauflösung für ein stabiles Bild bei Kopfbewegungen",
+  "Фіксований масштаб рендерингу для стабільного зображення під час рухів голови"
+ ],
+ "One turn in the conversation": [
+  "Jedna wymiana zdań",
+  "Ein Gesprächswechsel",
+  "Обмін репліками"
+ ],
+ "The headset runs the café and the avatar. Cloud services handle speech recognition, dialogue and speech synthesis. Select a stage to see what the participant experiences.": [
+  "Gogle wyświetlają kawiarnię i awatara. Usługi w chmurze rozpoznają mowę, generują odpowiedź i zamieniają ją na dźwięk. Wybierz etap, by poznać perspektywę uczestnika.",
+  "Das Headset stellt Café und Avatar dar. Spracherkennung, Dialog und Sprachsynthese laufen in der Cloud. Wähle eine Phase aus, um sie aus Sicht der Teilnehmenden zu erleben.",
+  "Гарнітура відображає кав’ярню й аватара. Хмарні сервіси розпізнають мовлення, генерують відповідь і озвучують її. Виберіть етап, щоб побачити його очима учасника."
+ ],
+ "Quest microphone": [
+  "Mikrofon Questa",
+  "Quest-Mikrofon",
+  "Мікрофон Quest"
+ ],
+ "Listening": [
+  "Słuchanie",
+  "Zuhören",
+  "Слухаю"
+ ],
+ "My voice activity detector identifies a turn in the microphone signal. The participant can speak without pressing a button for every sentence.": [
+  "Mój detektor aktywności głosowej wykrywa wypowiedź w sygnale z mikrofonu. Nie trzeba naciskać przycisku przed każdym zdaniem.",
+  "Meine Spracherkennung erkennt am Mikrofonsignal, wann jemand spricht. Ein Tastendruck vor jedem Satz entfällt.",
+  "Мій детектор голосової активності визначає репліку за сигналом мікрофона. Не потрібно натискати кнопку перед кожним реченням."
+ ],
+ "Processing": [
+  "Przetwarzanie",
+  "Verarbeitung",
+  "Обробка"
+ ],
+ "Whisper converts the recorded speech into text. The transcript becomes the participant's turn in the conversation.": [
+  "Whisper zamienia nagranie na tekst, który staje się wypowiedzią uczestnika w dialogu.",
+  "Whisper wandelt die Aufnahme in Text um. Das Transkript bildet den Gesprächsbeitrag der Person.",
+  "Whisper перетворює запис на текст, який стає реплікою учасника в діалозі."
+ ],
+ "I send the new turn with recent dialogue so the avatar can follow up on what the participant just said. I clear this context when the session resets.": [
+  "Wysyłam nową wypowiedź wraz z ostatnimi kwestiami, by awatar mógł nawiązać do słów rozmówcy. Przy resecie sesji usuwam ten kontekst.",
+  "Ich sende den neuen Beitrag mit dem jüngsten Dialog, damit der Avatar daran anknüpfen kann. Beim Zurücksetzen der Sitzung lösche ich diesen Kontext.",
+  "Я надсилаю нову репліку разом із недавнім діалогом, щоб аватар міг продовжити думку співрозмовника. Під час скидання сеансу я очищаю контекст."
+ ],
+ "Text-to-speech converts the reply into audio using the voice assigned to the selected avatar. The participant hears the same voice from the greeting onwards.": [
+  "Syntezator odczytuje odpowiedź głosem przypisanym do awatara. Uczestnik słyszy ten sam głos od powitania.",
+  "Die Sprachsynthese liest die Antwort mit der Stimme des gewählten Avatars vor. Diese bleibt ab der Begrüßung gleich.",
+  "Синтезатор озвучує відповідь голосом вибраного аватара. Від привітання учасник чує той самий голос."
+ ],
+ "Speaking": [
+  "Mówienie",
+  "Sprechen",
+  "Говорю"
+ ],
+ "The avatar plays the audio while OVR LipSync drives its mouth movements. I block microphone capture during playback so the avatar cannot respond to its own voice. Listening resumes after the reply.": [
+  "OVR LipSync porusza ustami awatara w rytm nagrania. Na czas odtwarzania wyłączam przechwytywanie dźwięku, by awatar nie odpowiadał sam sobie. Po odpowiedzi mikrofon znów słucha.",
+  "OVR LipSync bewegt die Lippen passend zum Ton. Während der Wiedergabe pausiere ich die Aufnahme, damit der Avatar sich nicht selbst antwortet. Danach hört das Mikrofon wieder zu.",
+  "OVR LipSync синхронізує рухи губ зі звуком. Під час відтворення я вимикаю запис, щоб аватар не відповідав сам собі. Після репліки мікрофон знову активний."
+ ],
+ "Cloud processing leaves a pause between turns. I used three visible states, Listening, Processing and Speaking, to show when the participant could speak and when the avatar was preparing a reply.": [
+  "Chmura potrzebuje chwili na odpowiedź. Trzy stany pokazują, kiedy można mówić, kiedy system przetwarza wypowiedź i kiedy odpowiada awatar.",
+  "Die Cloud braucht Zeit für die Antwort. Drei Anzeigen zeigen, wann das System zuhört, den Beitrag verarbeitet oder spricht.",
+  "Хмарна обробка потребує часу. Три стани показують, коли система слухає, обробляє репліку або говорить."
+ ],
+ "Chose real-time cues such as voice, gaze or gestures": [
+  "Wybrali głos, spojrzenie lub gesty w czasie rzeczywistym",
+  "Wählten Echtzeitsignale wie Stimme, Blick oder Gestik",
+  "Обрали голос, погляд або жести в реальному часі"
+ ],
+ "Chose stronger safety or boundary controls": [
+  "Wybrali większą kontrolę nad bezpieczeństwem i granicami",
+  "Wünschten mehr Kontrolle über Sicherheit und Grenzen",
+  "Обрали кращий контроль безпеки й особистих меж"
+ ],
+ "Five participants rated their experience immediately after leaving the virtual café.": [
+  "Pięć osób oceniło rozmowę tuż po wyjściu z wirtualnej kawiarni.",
+  "Fünf Personen bewerteten ihr Gespräch direkt nach dem Verlassen des virtuellen Cafés.",
+  "П’ятеро учасників оцінили розмову одразу після виходу з віртуальної кав’ярні."
+ ],
+ "Agreed it felt natural and believable": [
+  "Uznali rozmowę za naturalną i wiarygodną",
+  "Fanden das Gespräch natürlich und glaubwürdig",
+  "Вважали розмову природною та переконливою"
+ ],
+ "These ratings describe the five participants’ experiences. The study did not compare VR and existing apps under controlled conditions.": [
+  "Wyniki opisują doświadczenia pięciu osób. Badanie nie porównywało VR z istniejącymi aplikacjami w kontrolowanych warunkach.",
+  "Diese Angaben beschreiben die Erfahrungen der fünf Personen. Es gab keinen kontrollierten Vergleich mit bestehenden Apps.",
+  "Оцінки описують досвід п’ятьох людей. Контрольованого порівняння VR з наявними застосунками не проводили."
+ ],
+ "What I would study next": [
+  "Co zbadałbym dalej",
+  "Was ich als Nächstes untersuchen würde",
+  "Що я дослідив би далі"
+ ],
+ "One participant strongly disagreed that another being felt present. Two wanted changes to the session length. In a follow-up study I would let participants choose when to end the conversation and ask when, if at all, they felt someone was there with them.": [
+  "Jedna osoba zdecydowanie nie czuła niczyjej obecności. Dwie chciały zmiany czasu sesji. W kolejnym badaniu dałbym uczestnikom wybór momentu zakończenia i zapytał, kiedy, jeśli w ogóle, poczuli czyjąś obecność.",
+  "Eine Person verneinte deutlich, ein Gegenüber zu spüren. Zwei wünschten sich eine andere Dauer. Künftig würde ich die Teilnehmenden selbst das Ende wählen lassen und fragen, wann sie überhaupt jemanden wahrgenommen haben.",
+  "Одна людина рішуче заперечила відчуття присутності, двоє хотіли змінити тривалість сеансу. Далі я дозволив би учасникам самим завершувати розмову й запитав би, коли вони відчули чиюсь присутність, якщо таке відчуття виникало."
+ ],
+ "All five participants expected a stronger connection with a human partner. To test that expectation, I would bring two people into the same virtual café and compare their experiences with the AI sessions.": [
+  "Cała piątka spodziewała się silniejszej więzi z człowiekiem. Sprawdziłbym to, zapraszając do kawiarni dwie osoby i porównując ich doświadczenia z sesjami z AI.",
+  "Alle fünf erwarteten eine stärkere Verbindung mit einem Menschen. Ich würde zwei Menschen ins Café einladen und ihre Erfahrungen mit den KI-Sitzungen vergleichen.",
+  "Усі п’ятеро очікували сильнішого зв’язку з людиною. Я запросив би до кав’ярні двох людей і порівняв би їхній досвід із сеансами з ШІ."
+ ],
+ "I developed the interaction and voice systems in Unity using third-party avatars, animations and environment assets.": [
+  "W Unity stworzyłem systemy interakcji i obsługi głosu, korzystając z gotowych awatarów, animacji i otoczenia.",
+  "Ich entwickelte die Interaktions- und Sprachsysteme in Unity mit Avataren, Animationen und Umgebungen von Drittanbietern.",
+  "Я створив системи взаємодії й голосу в Unity, використавши сторонні аватари, анімації та оточення."
+ ],
+ "I built Project VII to fit a 16-core Ryzen 9 7950X, an RTX 4080 Super and a 240 mm liquid cooler into a compact workstation.": [
+  "W kompaktowej stacji roboczej Project VII zmieściłem 16-rdzeniowy Ryzen 9 7950X, RTX 4080 Super i chłodzenie cieczą 240 mm.",
+  "In der kompakten Workstation Project VII brachte ich einen Ryzen 9 7950X mit 16 Kernen, eine RTX 4080 Super und eine 240-mm-Wasserkühlung unter.",
+  "У компактній робочій станції Project VII я розмістив 16-ядерний Ryzen 9 7950X, RTX 4080 Super та рідинне охолодження 240 мм."
+ ],
+ "PC design and assembly": [
+  "Projekt i montaż komputera",
+  "PC-Planung und Montage",
+  "Проєктування й складання ПК"
+ ],
+ "Cooling and tuning in a compact case": [
+  "Chłodzenie i optymalizacja w małej obudowie",
+  "Kühlung und Optimierung auf engem Raum",
+  "Охолодження й налаштування в компактному корпусі"
+ ],
+ "Related project": [
+  "Powiązany projekt",
+  "Ähnliches Projekt",
+  "Пов’язаний проєкт"
+ ],
+ "Building StarSky →": [
+  "Jak powstało StarSky →",
+  "Wie StarSky entstand →",
+  "Як створено StarSky →"
+ ],
+ "Web design and development": [
+  "Projektowanie i tworzenie stron",
+  "Webdesign und Entwicklung",
+  "Дизайн і розробка сайтів"
+ ],
+ "Adaptive rendering and interactive lighting": [
+  "Adaptacyjne renderowanie i interaktywne oświetlenie",
+  "Adaptive Darstellung und interaktive Beleuchtung",
+  "Адаптивний рендеринг та інтерактивне освітлення"
+ ],
+ "I built an adaptive renderer that adjusts resolution as the frame rate changes, keeping the landscape responsive on mobile devices.": [
+  "Stworzyłem mechanizm, który dopasowuje rozdzielczość do liczby klatek na sekundę, by krajobraz płynnie reagował na ruch na telefonie.",
+  "Mein Renderer passt die Auflösung an die Bildrate an, damit die Landschaft auch auf Mobilgeräten flüssig reagiert.",
+  "Мій рушій змінює роздільність залежно від частоти кадрів, щоб пейзаж плавно реагував на рух на телефоні."
+ ],
+ "During my three-week placement at Imersifi, I worked on two augmented reality challenges in Unity. I prototyped a Tesla showroom and a basketball game.": [
+  "Na trzytygodniowych praktykach w Imersifi pracowałem nad dwoma zadaniami w Unity. Stworzyłem prototypy salonu Tesli i gry w koszykówkę w AR.",
+  "Während meines dreiwöchigen Praktikums bei Imersifi entwickelte ich in Unity zwei AR-Prototypen, einen Tesla-Showroom und ein Basketballspiel.",
+  "За три тижні практики в Imersifi я створив у Unity два AR-прототипи, автосалон Tesla й баскетбольну гру."
+ ],
+ "I added a health display to the VR controller and developed the scoring system and enemy behaviour for a forest fire simulation.": [
+  "Dodałem wskaźnik zdrowia na kontrolerze VR, system punktacji i zachowanie przeciwników w symulacji pożaru lasu.",
+  "Für eine Waldbrandsimulation entwickelte ich eine Lebensanzeige am VR-Controller, das Punktesystem und das Gegnerverhalten.",
+  "Для симуляції лісової пожежі я додав індикатор здоров’я на VR-контролер і розробив підрахунок очок та поведінку супротивників."
+ ],
+ "I used the platforms at Swansea railway station as a reference for a Unity study of scale, lighting and ambient sound.": [
+  "Na podstawie peronów dworca w Swansea badałem w Unity skalę, oświetlenie i dźwięki otoczenia.",
+  "Anhand der Bahnsteige in Swansea untersuchte ich in Unity Maßstab, Licht und Umgebungsgeräusche.",
+  "За зразком платформ вокзалу Свонсі я досліджував у Unity масштаб, освітлення й навколишні звуки."
+ ],
+ "I placed virtual objects at spatial anchors in a scanned room with Meta’s Mixed Reality Utility Kit.": [
+  "Za pomocą Mixed Reality Utility Kit firmy Meta umieściłem obiekty wirtualne w zeskanowanym pokoju, wykorzystując kotwice przestrzenne.",
+  "Mit Metas Mixed Reality Utility Kit platzierte ich virtuelle Objekte über räumliche Anker in einem gescannten Raum.",
+  "За допомогою Mixed Reality Utility Kit від Meta я розмістив віртуальні об’єкти на просторових якорях у відсканованій кімнаті."
+ ],
+ "I recreated the neighbourhood where I grew up from memory. It was my first large environment in Unity.": [
+  "Z pamięci odtworzyłem osiedle, na którym dorastałem. Było to moje pierwsze duże środowisko w Unity.",
+  "Ich baute das Viertel meiner Kindheit aus dem Gedächtnis nach. Es war meine erste große Umgebung in Unity.",
+  "Я з пам’яті відтворив район свого дитинства. Це було моє перше велике середовище в Unity."
+ ],
+ "A Unity level design project focused on the layout of a miniature golf course.": [
+  "Projekt z level designu w Unity poświęcony układowi pola do minigolfa.",
+  "Ein Leveldesign-Projekt in Unity zur Gestaltung eines Minigolfplatzes.",
+  "Навчальний проєкт із дизайну рівнів в Unity, присвячений плануванню поля для мінігольфу."
+ ],
+ "Link to Forest Fire VR": [
+  "Link do Forest Fire VR",
+  "Link zu Forest Fire VR",
+  "Посилання на Forest Fire VR"
+ ],
+ "Link to Swansea Railway Station": [
+  "Link do Swansea Railway Station",
+  "Link zu Swansea Railway Station",
+  "Посилання на Swansea Railway Station"
+ ],
+ "Link to Festo MR": [
+  "Link do Festo MR",
+  "Link zu Festo MR",
+  "Посилання на Festo MR"
+ ],
+ "Link to My World": [
+  "Link do My World",
+  "Link zu My World",
+  "Посилання на My World"
+ ],
+ "Link to Minigolf": [
+  "Link do Minigolf",
+  "Link zu Minigolf",
+  "Посилання на Minigolf"
+ ],
+ "Sebastian S. | XR Developer | StarSky Works": [
+  "Sebastian S. | Programista XR | StarSky Works",
+  "Sebastian S. | XR-Entwickler | StarSky Works",
+  "Sebastian S. | XR-розробник | StarSky Works"
+ ],
+ "Portfolio | StarSky Works": [
+  "Portfolio | StarSky Works",
+  "Portfolio | StarSky Works",
+  "Портфоліо | StarSky Works"
+ ],
+ "Research journal": [
+  "Dziennik badawczy",
+  "Forschungsjournal",
+  "Дослідницький щоденник"
+ ],
+ "What happens after a match?": [
+  "Co po dopasowaniu?",
+  "Was kommt nach dem Match?",
+  "Що відбувається після взаємної симпатії?"
+ ],
+ "A notification can tell me someone likes my profile. It tells me very little about how it would feel to sit across from them. That gap became the starting point for my MSc research at Swansea University.": [
+  "Powiadomienie może mi powiedzieć, że komuś spodobał się mój profil. Niewiele mówi o tym, jak bym się czuł, siedząc naprzeciwko tej osoby. Od tej różnicy zaczęła się moja praca magisterska na Swansea University.",
+  "Eine Benachrichtigung verrät mir, dass jemand mein Profil mag. Wie es sich anfühlen würde, dieser Person gegenüberzusitzen, verrät sie kaum. Diese Lücke war der Ausgangspunkt meiner Masterarbeit an der Swansea University.",
+  "Сповіщення може сказати мені, що комусь сподобався мій профіль. Воно мало говорить про те, що я відчув би, сидячи навпроти цієї людини. З цього питання почалася моя магістерська робота у Swansea University."
+ ],
+ "Returning to an app": [
+  "Powroty do aplikacji",
+  "Zurück in der App",
+  "Повернення до застосунку"
+ ],
+ "The pull of one more swipe": [
+  "Co skłania nas do kolejnego przesunięcia palcem?",
+  "Warum noch ein Swipe?",
+  "Чому хочеться гортати далі?"
+ ],
+ "Imagine opening a dating app to see whether one particular person has replied. A moment later you are looking through new profiles. The app has recorded another visit. How much closer are you to the person you came back for?": [
+  "Wyobraź sobie, że otwierasz aplikację randkową, żeby sprawdzić, czy odpisała konkretna osoba. Chwilę później przeglądasz kolejne profile. Aplikacja odnotowała następną wizytę. O ile bliżej jesteś teraz osoby, dla której wracasz?",
+  "Du öffnest eine Dating-App, um nach der Antwort einer bestimmten Person zu sehen. Kurz darauf blätterst du durch neue Profile. Die App hat einen weiteren Besuch registriert. Wie viel näher bist du der Person gekommen, wegen der du zurückgekehrt bist?",
+  "Уявіть, що ви відкриваєте застосунок для знайомств, аби перевірити, чи відповіла певна людина. За мить ви вже гортаєте нові профілі. Застосунок зафіксував ще один візит. Наскільки ближчими ви стали до людини, заради якої повернулися?"
+ ],
+ "Wadsley and colleagues studied what draws people back to social networks. They linked frequent checking to social rewards, including the fear of missing out. Their work covers social networks more broadly. For my dating app survey, it suggested asking about control over time as well as the urge to return.": [
+  "Wadsley i współautorzy badali, co przyciąga ludzi z powrotem do sieci społecznościowych. Powiązali częste sprawdzanie z nagrodami społecznymi, w tym z obawą, że coś nas ominie. Ich praca dotyczyła szerszej grupy serwisów. W ankiecie o randkowaniu zapytałem zarówno o presję powrotu, jak i o kontrolę nad czasem.",
+  "Wadsley und sein Team untersuchten, was Menschen zu sozialen Netzwerken zurückbringt. Sie fanden einen Zusammenhang zwischen häufigem Nachsehen und sozialen Anreizen wie der Sorge, etwas zu verpassen. Die Studie betraf soziale Netzwerke allgemein. In meiner Umfrage zu Dating-Apps fragte ich nach dem Drang zurückzukehren und nach der Kontrolle über die eigene Zeit.",
+  "Водслі та колеги досліджували, що повертає людей до соцмереж. Вони пов’язали часті перевірки із соціальними стимулами, зокрема зі страхом щось пропустити. Їхня праця стосувалася соцмереж загалом. У своєму опитуванні про знайомства я запитав і про спонуку повернутися, і про контроль над часом."
+ ],
+ "Of 18 answers to each question, 11 indicated pressure to keep checking or swiping. Only three indicated a sense of control over time. Those counts cannot tell me what caused the pressure. They did give me a design question. What would happen if I gave someone a seat at a table and a single conversation to attend to?": [
+  "Na każde pytanie odpowiedziało 18 osób. Jedenaście czuło presję dalszego sprawdzania lub przeglądania profili. Tylko trzy miały poczucie kontroli nad czasem. Z tych liczb nie wynika, skąd brała się presja. Nasunęły mi jednak pomysł. Co się stanie, jeśli dam komuś miejsce przy stoliku i jedną rozmowę, na której może się skupić?",
+  "Auf beide Fragen gab es je 18 Antworten. Elf berichteten von Druck, weiter nachzusehen oder zu wischen. Nur drei hatten das Gefühl, ihre Zeit im Griff zu haben. Die Zahlen erklären die Ursache des Drucks nicht. Sie brachten mich auf eine Idee. Was passiert, wenn ich jemandem einen Platz am Tisch und ein einziges Gespräch anbiete?",
+  "На кожне запитання було 18 відповідей. Одинадцять свідчили про тиск постійно перевіряти застосунок або гортати профілі. Лише троє відчували контроль над часом. Ці цифри не пояснюють причини тиску. Вони підказали мені ідею. Що станеться, якщо дати людині місце за столиком і одну розмову, на якій можна зосередитися?"
+ ],
+ "Sharing a table": [
+  "Przy wspólnym stoliku",
+  "Am selben Tisch",
+  "За одним столиком"
+ ],
+ "An empty chair in a convincing café": [
+  "Puste krzesło w realistycznej kawiarni",
+  "Ein leerer Stuhl im täuschend echten Café",
+  "Порожній стілець у реалістичній кав’ярні"
+ ],
+ "Take the avatar out of PresenceLab. You can still look around the room, hear the café and judge how far away the opposite chair is. Now put the avatar back. At what point does a figure in a chair become someone you are talking to?": [
+  "Usuńmy awatara z PresenceLab. Nadal można rozejrzeć się po sali, usłyszeć gwar i ocenić odległość do krzesła naprzeciwko. Przywróćmy awatara. W którym momencie postać na krześle staje się rozmówcą?",
+  "Nehmen wir den Avatar aus PresenceLab heraus. Du kannst dich weiter umsehen, das Café hören und die Entfernung zum Stuhl gegenüber einschätzen. Jetzt sitzt der Avatar wieder dort. Wann wird aus der Figur auf dem Stuhl ein Gesprächspartner?",
+  "Уявімо PresenceLab без аватара. Можна роззирнутися, почути гомін кав’ярні й оцінити відстань до стільця навпроти. Повернімо аватара. Коли постать на стільці стає співрозмовником?"
+ ],
+ "Lee distinguishes physical, social and self-presence. Biocca and colleagues break social presence down further, asking whether people notice each other and how their behaviour changes in response. That gave me two separate questions to ask after the headset came off. Did the conversation respond to you? Did you feel someone was there?": [
+  "Lee rozróżnia obecność fizyczną, społeczną i poczucie własnej obecności. Biocca i współautorzy pytają m.in., czy ludzie się zauważają i jak zmieniają pod wpływem drugiej osoby swoje zachowanie. Dlatego po zdjęciu gogli interesowały mnie dwie odrębne kwestie. Czy rozmówca reagował na Twoje słowa? Czy czułeś, że ktoś tam jest?",
+  "Lee unterscheidet physische, soziale und Selbstpräsenz. Biocca und sein Team fragen unter anderem, ob Menschen einander wahrnehmen und wie sie ihr Verhalten daraufhin ändern. Nach dem Absetzen des Headsets interessierten mich deshalb zwei Fragen. Ging das Gegenüber auf dich ein? Hattest du das Gefühl, dass jemand da war?",
+  "Лі розрізняє фізичну, соціальну та власну присутність. Бйокка з колегами запитують, чи помічають люди одне одного і як змінюють свою поведінку у відповідь. Тому після сеансу мене цікавили два окремі питання. Чи реагував співрозмовник на ваші слова? Чи відчували ви, що поруч хтось є?"
+ ],
+ "Froese and colleagues found that pairs of people could recognise a responsive partner with very little sensory information. In my café, one small test of responsiveness was whether the avatar could pick up a detail from the previous sentence. I passed recent turns to the dialogue model and cleared that context between sessions. The experiment by Froese involved two humans. My prototype leaves open how much that difference matters.": [
+  "W badaniu Froesego i współautorów dwie osoby potrafiły rozpoznać reagującego partnera przy bardzo ograniczonych bodźcach. W kawiarni prostym sprawdzianem było to, czy awatar nawiąże do szczegółu z poprzedniego zdania. Przekazywałem modelowi ostatnie wypowiedzi i czyściłem kontekst między sesjami. U Froesego po obu stronach byli ludzie. Pozostaje pytanie, jak duże znaczenie ma ta różnica.",
+  "Bei Froese und seinem Team konnten Menschen mit sehr wenigen Sinnesreizen ein reagierendes Gegenüber erkennen. Im Café zeigte sich die Reaktion etwa daran, ob der Avatar ein Detail aus dem vorigen Satz aufgriff. Ich übergab dem Modell die letzten Beiträge und löschte den Kontext zwischen den Sitzungen. Bei Froese interagierten zwei Menschen. Wie viel dieser Unterschied ausmacht, bleibt offen.",
+  "У досліді Фрезе та колег люди могли розпізнати партнера, що реагував на них, за мінімуму сенсорних сигналів. У кав’ярні простим прикладом було те, чи підхопить аватар деталь із попереднього речення. Я передавав моделі останні репліки й очищав контекст між сеансами. У Фрезе взаємодіяли двоє людей. Наскільки важлива ця відмінність, залишається відкритим питанням."
+ ],
+ "Can a good reply make someone feel present?": [
+  "Czy trafna odpowiedź wystarczy, by poczuć czyjąś obecność?",
+  "Reicht eine passende Antwort für ein Gefühl von Nähe?",
+  "Чи достатньо влучної відповіді для відчуття близькості?"
+ ],
+ "Four of the five participants felt the exchange was mutual and responsive. Three reported a genuine sense of presence. One strongly disagreed. With five responses, a change of one answer moves a percentage by twenty points. I prefer to keep the people in view and report the counts.": [
+  "Cztery z pięciu osób czuły wzajemność w rozmowie. Trzy miały poczucie czyjejś obecności. Jedna zdecydowanie temu zaprzeczyła. Przy pięciu odpowiedziach zmiana jednej przesuwa wynik o dwadzieścia punktów procentowych. Dlatego podaję liczbę osób.",
+  "Vier der fünf Personen empfanden das Gespräch als wechselseitig. Drei spürten eine echte Präsenz. Eine widersprach dem entschieden. Bei fünf Antworten verändert eine einzige den Wert um zwanzig Prozentpunkte. Deshalb gebe ich die Anzahl der Personen an.",
+  "Четверо з п’яти відчули взаємність у розмові. Троє відчули справжню присутність. Одна людина категорично з цим не погодилася. Коли відповідей п’ять, одна змінює результат на двадцять відсоткових пунктів. Тому я вказую кількість людей."
+ ],
+ "Son and colleagues found that perceived warmth and a sense of being in the space were both associated with social presence in social VR. I would like to know when that warmth appears. A useful follow-up would be to replay a short exchange with a participant and ask them to point to a moment when the other voice seemed to understand them, if there was one.": [
+  "Son i współautorzy powiązali obecność społeczną w VR zarówno z odczuwaną serdecznością rozmówcy, jak i z poczuciem przebywania w danym miejscu. Ciekawi mnie, kiedy pojawia się ta serdeczność. Chciałbym wspólnie z uczestnikiem odsłuchać krótki fragment rozmowy i zapytać, czy był moment, w którym poczuł się zrozumiany.",
+  "Son und sein Team fanden in Social VR Zusammenhänge zwischen sozialer Präsenz, der wahrgenommenen Wärme des Gegenübers und dem Gefühl, im Raum zu sein. Wann entsteht diese Wärme? Ich würde gern mit einer Person einen kurzen Ausschnitt anhören und fragen, ob und wann sie sich verstanden fühlte.",
+  "Сон і колеги виявили зв’язок соціальної присутності у VR як із відчуттям теплоти співрозмовника, так і з відчуттям перебування у просторі. Коли з’являється ця теплота? Я хотів би прослухати з учасником уривок розмови й запитати, чи був момент, коли він відчув, що його зрозуміли."
+ ],
+ "All five expected a stronger connection with a human. No one tried that version in this study. My next experiment would keep the room and the time available the same, then vary who was sitting opposite. I would also ask both people to describe the same moment. Would they pick the same one?": [
+  "Cała piątka spodziewała się silniejszej więzi z człowiekiem. Nikt nie testował takiej wersji. W kolejnym eksperymencie zachowałbym tę samą salę i czas, zmieniając rozmówcę. Poprosiłbym też obie osoby o wskazanie chwili, w której poczuły więź. Czy wybrałyby tę samą?",
+  "Alle fünf erwarteten eine stärkere Verbindung zu einem Menschen. Diese Variante hat niemand ausprobiert. Im nächsten Versuch würde ich Raum und Zeit gleich lassen und das Gegenüber wechseln. Beide Personen würde ich fragen, wann sie sich verbunden fühlten. Würden sie denselben Moment wählen?",
+  "Усі п’ятеро очікували сильнішого зв’язку з людиною. Цю версію ніхто не тестував. У наступному досліді я зберіг би приміщення й тривалість, змінивши співрозмовника. Обох людей я запитав би, коли вони відчули зв’язок. Чи вибрали б вони ту саму мить?"
+ ],
+ "Sources": [
+  "Literatura",
+  "Quellen",
+  "Джерела"
+ ],
+ "Read the research journal →": [
+  "Czytaj dziennik badawczy →",
+  "Zum Forschungsjournal →",
+  "Читати щоденник дослідження →"
+ ],
+ "Back to contents ↑": [
+  "Wróć do spisu treści ↑",
+  "Zum Inhalt ↑",
+  "До змісту ↑"
+ ],
+ "Conversation stages": [
+  "Etapy rozmowy",
+  "Gesprächsphasen",
+  "Етапи розмови"
+ ],
+ "The virtual café in PresenceLab": [
+  "Wirtualna kawiarnia w PresenceLab",
+  "Das virtuelle Café in PresenceLab",
+  "Віртуальна кав’ярня в PresenceLab"
+ ],
+ "Research journal | StarSky Works": [
+  "Dziennik badawczy | StarSky Works",
+  "Forschungsjournal | StarSky Works",
+  "Дослідницький щоденник | StarSky Works"
+ ]
+})
 const picker=document.querySelector('.language')
 const toggle=document.querySelector('#mode-switch')
 let lang='en'
@@ -1249,14 +2128,14 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 const nodes=[]
 while(walker.nextNode()){
  const n=walker.currentNode
- if(strings[key(n.data)])nodes.push([n,n.data])
+ if(!n.parentElement.closest('body [lang="en"]')&&strings[key(n.data)])nodes.push([n,n.data])
 }
 function apply(){
  document.documentElement.lang=lang
  picker.value=lang
  document.title=window.tr(reverse.get(document.title)||document.title)
- for(const [n,t] of nodes)n.data=t.replace(t.trim(),window.tr(t.trim()))
- for(const attr of ['aria-label','placeholder','title']){
+ for(const [n,t] of nodes)n.data=(t.trim().startsWith(", started")&&lang!=="en"?" ":"")+t.replace(t.trim(),window.tr(t.trim()))
+ for(const attr of ['aria-label','placeholder','title','alt']){
   for(const el of document.querySelectorAll('['+attr+']')){
    const t=el.getAttribute(attr)
    el.setAttribute(attr,window.tr(reverse.get(t)||t))
@@ -1338,46 +2217,106 @@ if(viewer){
 }
 })()
 
-// Keep the return point with its history entry, including the mobile scroll container.
+// Store the source section with the history entry, independent of the last hash.
 ;(()=>{
  const area=document.getElementById('content')
  const handle=()=>area&&getComputedStyle(area).display!=='contents'?area:document.scrollingElement
- const origin=location.origin
+ const page=location.pathname.split('/').pop()||'index.html'
+ const labels={'journal.html':'Research journal','university.html':'All projects','presence-lab.html':'PresenceLab','basketball.html':'Basketball XR','csar.html':'CSAR','starsky.html':'StarSky Web','project-vii.html':'Project VII','freelance.html':'Digital & 3D projects','hardware.html':'PC workshop','lab.html':'StarSky Lab'}
+ const sections={home:'Home',work:'Selected work',services:'Services',about:'About',contact:'Contact'}
  const back=document.querySelector('.top .back')
- function connectBack(from){
-  if(!back||!from?.startsWith(origin+'/'))return
-  back.href=from
-  const label=()=>back.textContent=window.tr('Back')
-  label()
-  document.querySelector('.language').addEventListener('change',label)
-  back.onclick=e=>{
-   if(e.metaKey||e.ctrlKey||e.shiftKey||history.length<2)return
-   e.preventDefault()
-   history.back()
-  }
- }
- connectBack(history.state?.starskyParent)
- document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href]')
-  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.download||a.origin!==origin||a.pathname===location.pathname||!a.pathname.endsWith('.html'))return
-  const active=document.querySelector('[role=tab][aria-selected=true]')
-  history.replaceState({...history.state,starskyReturn:{y:handle().scrollTop,tab:active?.id}},'')
-  try{sessionStorage.setItem('starsky-next',JSON.stringify({from:location.href,to:a.href,time:Date.now()}))}catch{}
- })
+ const lang=document.querySelector('.language')
+ const plain=e=>!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey
+ const remember=(extra,url=location.href)=>history.replaceState({...history.state,...extra},'',url)
+ let parent=history.state?.parent57
  try{
-  const item=JSON.parse(sessionStorage.getItem('starsky-next'))
-  sessionStorage.removeItem('starsky-next')
-  if(item?.to===location.href&&Date.now()-item.time<30000){
-   history.replaceState({...history.state,starskyParent:item.from},'')
-   connectBack(item.from)
+  const hop=JSON.parse(sessionStorage.getItem('hop57'))
+  sessionStorage.removeItem('hop57')
+  if(hop?.to===location.href&&Date.now()-hop.time<45000&&new URL(hop.from).origin===location.origin){
+   parent=hop
+   remember({parent57:hop})
   }
  }catch{}
+ function bindReturn(button,source){
+  const fallback=new URL(button.href||location.href,location.href)
+  const name=source?.label||sections[fallback.hash.slice(1)]||labels[fallback.pathname.split('/').pop()]||'Home'
+  if(source)button.href=source.from
+  const label=()=>{button.textContent='← '+window.tr(name)}
+  label()
+  lang?.addEventListener('change',label)
+  if(source)button.addEventListener('click',e=>{
+   if(!plain(e)||history.length<2||button.href!==source.from)return
+   if(page==='index.html'&&location.hash!==new URL(source.to).hash)return
+   e.preventDefault()
+   history.back()
+  })
+ }
+ if(back){
+  bindReturn(back,parent)
+  const main=document.querySelector('main')
+  const isService=['freelance.html','hardware.html'].includes(page)
+  const category=isService?'services':'work'
+  const trail=document.createElement('div')
+  trail.className='trail57'
+  const categoryLink=document.createElement('a')
+  categoryLink.href='index.html#'+category
+  const current=document.createElement('span')
+  current.setAttribute('aria-current','page')
+  const update=()=>{
+   categoryLink.textContent=window.tr(sections[category])
+   current.textContent=window.tr(labels[page]||document.title.split('|')[0])
+  }
+  update()
+  lang?.addEventListener('change',update)
+  trail.append(categoryLink,document.createTextNode(' / '),current)
+  main?.prepend(trail)
+  const brand=document.querySelector('.brand')
+  brand?.setAttribute('aria-label','StarSky Works')
+  if(brand)brand.after(back)
+ }else if(parent&&location.hash==='#contact'){
+  const button=document.querySelector('.return57')
+  if(button){button.hidden=false;bindReturn(button,parent)}
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]')
+  if(!a||!plain(e)||a.target||a.download||a.origin!==location.origin)return
+  if(a===back&&!parent)return
+  if(back&&parent&&history.length>1&&!a.classList.contains('brand')){
+   const prev=new URL(parent.from)
+   if(a.pathname===prev.pathname&&(!a.hash||a.hash===prev.hash)&&(!a.search||a.search===prev.search)){
+    e.preventDefault()
+    history.back()
+    return
+   }
+  }
+  if(a.pathname===location.pathname&&a.search===location.search){
+   if(!back||!a.hash)return
+   const target=document.getElementById(a.hash.slice(1))
+   if(!target)return
+   e.preventDefault()
+   remember({},a.href)
+   target.tabIndex=-1
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'start'})
+   return
+  }
+  if(!a.pathname.endsWith('.html'))return
+  const active=document.querySelector('[role=tab][aria-selected=true]')
+  const section=a.closest('section,main')?.id
+  const label=labels[page]||sections[section]||'Home'
+  const from=new URL(location.href)
+  if(area&&sections[section])from.hash=section
+  const saved={y:handle().scrollTop,tab:active?.id,details:[...document.querySelectorAll('details')].map(d=>d.open)}
+  remember({starskyReturn:saved},from.href)
+  try{sessionStorage.setItem('hop57',JSON.stringify({from:from.href,to:a.href,time:Date.now(),label}))}catch{}
+ })
  addEventListener('pageshow',()=>{
   const saved=history.state?.starskyReturn
   if(!saved)return
-  if(saved.tab)document.getElementById(saved.tab)?.click()
-  requestAnimationFrame(()=>handle().scrollTo({top:saved.y,behavior:'instant'}))
-  history.replaceState({...history.state,starskyReturn:null},'')
+  if(area&&saved.tab)window.dispatchEvent(new CustomEvent('restore-work',{detail:saved.tab}))
+  document.querySelectorAll('details').forEach((el,i)=>{el.open=!!saved.details?.[i]})
+  requestAnimationFrame(()=>requestAnimationFrame(()=>handle().scrollTo({top:saved.y,behavior:'instant'})))
+  remember({starskyReturn:null})
  })
  const share=document.querySelector('.share')
  if(share)share.onclick=async()=>{

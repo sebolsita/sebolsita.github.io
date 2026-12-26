@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore real-time physics, water simulation and interactive 3D materials in your browser.">
+<title>StarSky Lab | StarSky Works</title>
+<link rel="canonical" href="https://starskyworks.com/lab.html">
+<meta name="theme-color" content="#071523">
+<meta property="og:title" content="StarSky Lab">
+<meta property="og:description" content="Interactive experiments in physics, water and real-time graphics.">
+<meta property="og:image" content="https://starskyworks.com/world.webp">
+<meta property="og:url" content="https://starskyworks.com/lab.html">
+<link rel="stylesheet" href="case-study.css">
+<link rel="stylesheet" href="v34.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="navigation.css"><meta name="robots" content="noindex"><link rel="preload" href="world.webp" as="image"></head>
+<body>
+<script>try{const m=sessionStorage.getItem('starsky-mode-session'),h=new Date().getHours();document.body.classList.toggle('night',m==='1'||(m!=='0'&&(h<7||h>=19)))}catch{const h=new Date().getHours();document.body.classList.toggle('night',h<7||h>=19)}</script>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="top">
+<a class="brand" href="index.html"><svg aria-hidden="true" viewBox="-50 -50 100 100"><path d="M-9 5C-72 0 -43 -45 32 -33C-10 -34 -50 -6 -9 5"/><path transform="rotate(180)" d="M-9 5C-72 0 -43 -45 32 -33C-10 -34 -50 -6 -9 5"/><path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 0 -16"/></svg>StarSky Works</a>
+<select class="language" aria-label="Language"><option value="en">EN</option><option value="pl">PL</option><option value="de">DE</option><option value="uk">UA</option></select>
+<button id="mode-switch" aria-label="Night mode" title="Switch to night mode">☾</button>
+<a class="back" href="university.html">All projects</a>
+</header>
+<main class="lab-main">
+<section class="lab-heading">
+<h1>StarSky Lab</h1>
+<p>Explore physics and real-time graphics. Everything runs in your browser.</p>
+</section>
+<div class="workbench" aria-label="Interactive experiments">
+<div class="lab-tabs" role="tablist" aria-label="Experiments">
+<button role="tab" id="gravity-tab" aria-controls="gravity-panel" aria-selected="true"><span class="lab-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="15" r="4"/><path d="M7 12v7m-3-3 3 3 3-3"/></svg></span><span>Gravity</span></button>
+<button role="tab" id="water-tab" aria-controls="water-panel" aria-selected="false" tabindex="-1"><span class="lab-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 7q3-5 6 0t6 0 8 0M2 12q3-5 6 0t6 0 8 0M2 17q3-5 6 0t6 0 8 0"/></svg></span><span>Water</span></button>
+<button role="tab" id="material-tab" aria-controls="material-panel" aria-selected="false" tabindex="-1"><span class="lab-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M4 13c4-5 9-7 16-6M8 3c6 4 9 10 8 18M5 18c5 0 10-2 15-6"/></svg></span><span>Materials</span></button>
+</div>
+<section role="tabpanel" id="gravity-panel" aria-labelledby="gravity-tab" class="experiment">
+<div class="experiment-heading"><div><h2>Gravity chamber</h2><p>Drag through the chamber to push the spheres.</p></div><div class="readout"><span>Bodies</span><output id="body-count">24</output></div></div>
+<div class="viewport gravity-view"><canvas id="gravity-canvas" tabindex="0" aria-label="Gravity chamber. Press Space to add an impulse."></canvas><div class="canvas-mark" aria-hidden="true">2D / Collision solver</div></div>
+<div class="experiment-controls">
+<label class="slider-label"><span>Gravity <output id="gravity-value">1.0 g</output></span><input id="gravity-strength" type="range" min="0" max="18" value="10" aria-label="Gravity"></label>
+<label class="slider-label"><span>Elasticity <output id="elasticity-value">82%</output></span><input id="elasticity" type="range" min="20" max="99" value="82" aria-label="Elasticity"></label>
+<div class="control-actions"><button class="lab-button" id="gravity-pause">Pause</button><button class="lab-button" id="gravity-add">Add spheres</button><button class="lab-button strong" id="gravity-impulse">Impulse</button><button class="lab-button" id="gravity-reset">Reset</button></div>
+</div>
+<details class="tech"><summary>How it works</summary><p>Fixed time steps integrate gravity and movement. When spheres collide, their overlap is corrected and impulses transfer momentum. Elasticity controls how much relative speed remains after a collision.</p></details>
+</section>
+<section role="tabpanel" id="water-panel" aria-labelledby="water-tab" class="experiment" hidden>
+<div class="experiment-heading"><div><h2>Wave tank</h2><p>Touch or drag across the surface to generate waves.</p></div><div class="readout"><span>Grid</span><output>144 × 88</output></div></div>
+<div class="viewport water-view"><canvas id="water-canvas" tabindex="0" aria-label="Wave tank. Press Space to generate a ripple."></canvas><div class="canvas-mark" aria-hidden="true">2D / Wave equation</div></div>
+<div class="experiment-controls">
+<label class="slider-label"><span>Wave speed <output id="wave-speed-value">65%</output></span><input id="wave-speed" type="range" min="20" max="100" value="65" aria-label="Wave speed"></label>
+<label class="slider-label"><span>Damping <output id="wave-damping-value">25%</output></span><input id="wave-damping" type="range" min="0" max="100" value="25" aria-label="Damping"></label>
+<div class="control-actions"><button class="lab-button" id="water-pause">Pause</button><button class="lab-button strong" id="water-pulse">Ripple</button><button class="lab-button" id="water-reset">Reset</button></div>
+</div>
+<details class="tech"><summary>How it works</summary><p>A finite difference solver updates the height of each cell from its neighbours. Surface gradients approximate normals and drive a real-time lighting calculation. The walls reflect the waves back into the tank.</p></details>
+</section>
+<section role="tabpanel" id="material-panel" aria-labelledby="material-tab" class="experiment" hidden>
+<div class="experiment-heading"><div><h2>Material studio</h2><p>Drag to orbit. Change the surface and move the light.</p></div><div class="readout"><span>Renderer</span><output id="render-status">WebGL</output></div></div>
+<div class="viewport material-view"><canvas id="material-canvas" tabindex="0" aria-label="3D material studio. Use arrow keys to orbit."></canvas><p class="unavailable" id="material-unavailable" hidden>WebGL is unavailable on this device. The other experiments still work.</p><div class="canvas-mark" aria-hidden="true">3D / Ray tracing</div></div>
+<div class="experiment-controls">
+<label class="select-label"><span>Surface</span><select id="material"><option value="0">Polished metal</option><option value="1">Ceramic</option><option value="2">Glass</option></select></label>
+<label class="slider-label"><span>Roughness <output id="rough-value">18%</output></span><input id="roughness" type="range" min="0" max="100" value="18" aria-label="Roughness"></label>
+<label class="slider-label"><span>Light angle <output id="light-value">40°</output></span><input id="light-angle" type="range" min="-180" max="180" value="40" aria-label="Light angle"></label>
+<div class="control-actions"><button class="lab-button" id="orbit-left" aria-label="Orbit left">↶</button><button class="lab-button" id="orbit-right" aria-label="Orbit right">↷</button><button class="lab-button" id="material-reset">Reset</button></div>
+</div>
+<details class="tech"><summary>How it works</summary><p>A fragment shader traces camera rays through an analytic sphere and ground plane. Reflections, refraction and a roughness-dependent lighting model give the three surfaces distinct appearances. The shader updates only when the view changes.</p></details>
+</section>
+</div>
+<div class="lab-ending"><a class="back" href="starsky.html">How I built StarSky</a><a class="primary" href="index.html?service=xr#contact">Discuss a simulation</a></div>
+</main>
+<footer>StarSky Works / Sebastian S. <button class="share" type="button">Copy link</button></footer>
+<script src="site.js"></script>
+<script src="lab-core.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

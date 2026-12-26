@@ -115,3 +115,22 @@ article.glass:after,section.glass:after{content:'';position:absolute;inset:0;bor
  #content section{padding-block:calc(76px + env(safe-area-inset-top,0px)) 32px}
  #content article.glass{padding:22px}
 }
+
+/* Paint one stationary fade over the scrolling layer. Keep the end stops clear. */
+@media(max-aspect-ratio:1/1),(max-width:740px){
+ #content{--fade:clamp(16px,4svh,32px);--start:0px;--end:0px}
+ #content[data-fade="1"],#content[data-fade="3"]{--start:var(--fade)}
+ #content[data-fade="2"],#content[data-fade="3"]{--end:var(--fade)}
+ #content[data-fade]{
+  --edges:linear-gradient(to bottom,transparent,rgba(0,0,0,.4) calc(var(--start)*.45),black var(--start),black calc(100% - var(--end)),rgba(0,0,0,.4) calc(100% - var(--end)*.45),transparent);
+  -webkit-mask-image:var(--edges);mask-image:var(--edges)
+ }
+}
+@media(max-aspect-ratio:1/1),(max-width:740px),(pointer:coarse){
+ #content .glass,body:has(#content) header .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+ #content article.glass{background-color:rgba(9,24,39,.88)}
+ .night #content article.glass{background-color:rgba(4,17,34,.91)}
+ #content .glass.cta:not(.routes a){background-color:rgba(21,43,65,.86)}
+ body:has(#content) header nav.glass{background-color:rgba(8,23,39,.92)}
+ body:has(#content) header .tools .glass{background-color:rgba(8,23,39,.75)}
+}

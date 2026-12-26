@@ -111,8 +111,6 @@ textarea{display:block;resize:vertical;min-height:100px;height:15vh;margin:10px 
 textarea::placeholder{color:#adc0cf}
 .hint{font-size:14px;margin-bottom:0;color:#c0d0e0}
 @media(min-width:901px) and (min-aspect-ratio:1/1) and (min-height:540px){
- html{scroll-snap-type:y mandatory}
- main,section{scroll-snap-align:start;scroll-snap-stop:normal}
  section{padding-block:max(105px,11vh) 42px}
  article.glass{width:min(740px,51vw);min-height:min(630px,100vh - 155px)}
 }
@@ -139,7 +137,7 @@ textarea::placeholder{color:#adc0cf}
 @media(prefers-reduced-motion:no-preference){
  [role=tabpanel]:not([hidden]){animation:appear .32s ease-out}
  @supports(animation-timeline:view()){
-  section article.glass{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  section article.glass{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 24%}
   @keyframes reveal{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
  }
 }

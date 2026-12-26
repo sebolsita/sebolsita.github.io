@@ -66,16 +66,51 @@ function updateEdges(view){
   panel.style.maskImage='linear-gradient(to bottom,'+ramp(top,upper).concat(ramp(bottom,-lower).reverse()).join(',')+')'
  })
 }
-const panelSize=new ResizeObserver(()=>scrollUpdate())
-panels.forEach(panel=>panelSize.observe(panel))
-panelSize.observe(content)
+// On phones the scrollport owns the fade. Measure sections only on layout changes.
+const sections=nav.map(a=>$(a.hash))
+const homeSection=$('#home')
+const phoneScreen=matchMedia('(pointer:coarse) and (max-height:540px)')
+let stops=[],maxScroll=0,homeHeight=0,scrollUntil=0
+let compactLayout=null,edgeState=-1,queued=false,measureNeeded=true
+function measureScroll(){
+ const compact=mobile.matches
+ if(compactLayout!==compact){
+  compactLayout=compact
+  edgeState=-1
+  content.removeAttribute('data-fade')
+  for(const panel of panels){
+   for(const prop of ['mask-image','clip-path','--beam-y','--orb-centre','--orb-light','--reflection']){
+    panel.style.removeProperty(prop)
+   }
+  }
+ }
+ orb.classList.toggle('distant',wide.matches)
+ homeHeight=homeSection.offsetHeight
+ if(!compact)return
+ const y=content.scrollTop
+ const view=content.getBoundingClientRect()
+ maxScroll=Math.max(0,content.scrollHeight-content.clientHeight)
+ stops=sections.map(section=>section.getBoundingClientRect().top-view.top+y-view.height*.35)
+}
 function scrollUpdate(){
- const fixed=wide.matches
- orb.classList.toggle('distant',fixed)
- const rail=mobile.matches?0:Math.ceil(document.querySelector('header').getBoundingClientRect().bottom)+6
- const viewport=mobile.matches?content.getBoundingClientRect():{top:rail,height:Math.max(1,innerHeight-rail)}
- updateEdges(viewport)
- const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=viewport.top+viewport.height*.35).pop()||nav[0]
+ if(measureNeeded){measureNeeded=false;measureScroll()}
+ let current=nav[0]
+ if(mobile.matches){
+  const y=content.scrollTop
+  const edges=(y>1?1:0)+(y>1&&maxScroll-y>1?2:0)
+  if(edges!==edgeState){
+   edgeState=edges
+   content.dataset.fade=String(edges)
+  }
+  for(let i=1;i<stops.length;i++)if(y>=stops[i])current=nav[i]
+ }else{
+  const rail=Math.ceil(document.querySelector('header').getBoundingClientRect().bottom)+6
+  const viewport={top:rail,height:Math.max(1,innerHeight-rail)}
+  for(let i=1;i<sections.length;i++){
+   if(sections[i].getBoundingClientRect().top<=rail+viewport.height*.35)current=nav[i]
+  }
+  updateEdges(viewport)
+ }
  if(current!==lastNav){
   lastNav=current
   nav.forEach(a=>{
@@ -86,12 +121,23 @@ function scrollUpdate(){
   if(document.querySelector('nav i'))alignLens()
  }
 }
-addEventListener('scroll',scrollUpdate,{passive:true})
-content.addEventListener('scroll',scrollUpdate,{passive:true})
-mobile.addEventListener('change',scrollUpdate)
-addEventListener('resize',scrollUpdate)
-quiet.addEventListener('change',scrollUpdate)
-
+function scheduleScroll(){
+ if(queued)return
+ queued=true
+ requestAnimationFrame(()=>{queued=false;scrollUpdate()})
+}
+function refreshLayout(){measureNeeded=true;scheduleScroll()}
+function onScroll(){
+ if(mobile.matches||phoneScreen.matches)scrollUntil=performance.now()+145
+ scheduleScroll()
+}
+const panelSize=new ResizeObserver(refreshLayout)
+for(const element of [content,...sections,...panels])panelSize.observe(element)
+addEventListener('scroll',onScroll,{passive:true})
+content.addEventListener('scroll',onScroll,{passive:true})
+mobile.addEventListener('change',refreshLayout)
+addEventListener('resize',refreshLayout)
+quiet.addEventListener('change',refreshLayout)
 scrollUpdate()
 const enquiryType=$('#enquiry-type')
 const form=$('#enquiry'),msg=$('#message'),statusLine=$('#draft-status'),clearDraft=$('#clear-draft')
@@ -162,7 +208,13 @@ form.addEventListener('input',e=>{
 })
 enquiryType.onchange=()=>chooseAndSave(enquiryType.value)
 document.querySelectorAll('[data-service]').forEach(link=>{
- link.addEventListener('click',()=>chooseAndSave(link.dataset.service))
+ link.addEventListener('click',()=>{
+  chooseAndSave(link.dataset.service)
+  const back=document.querySelector('.return57')
+  back.hidden=false
+  back.href='#'+link.id
+  back.textContent='← '+window.tr('Services')
+ })
 })
 chooseService(new URLSearchParams(location.search).get('service')||current)
 saveDraft()
@@ -175,7 +227,7 @@ clearDraft.onclick=()=>{
  msg.focus({preventScroll:true})
 }
 function compose(){
- const subject='StarSky Productions | '+enquiryType.selectedOptions[0].text
+ const subject='StarSky Works | '+enquiryType.selectedOptions[0].text
  const entries=fields.filter(f=>f!==msg&&f!==enquiryType&&!f.closest('[hidden]')&&f.value.trim())
   .map(f=>f.parentNode.firstChild.textContent+' - '+(f.selectedOptions?f.selectedOptions[0].text:f.value.trim()))
  if(!entries.length&&!msg.value.trim()){
@@ -214,16 +266,22 @@ const tabs=[...document.querySelectorAll('[role=tab]')]
 let selected=0
 function project(index,focus=false,measure=true){
  selected=(index+tabs.length)%tabs.length
- if(measure)window.starSkyEvent?.('Project selected',['presence-lab','starsky','project-vii'][selected])
+ if(measure){
+  const url=new URL(location.href)
+  url.searchParams.set('project',['presence-lab','csar','basketball'][selected])
+  url.hash='work'
+  history.replaceState(history.state,'',url)
+ }
+ if(measure)window.starSkyEvent?.('Project selected',['presence-lab','csar','basketball'][selected])
  tabs.forEach((tab,i)=>{
   const active=i===selected
   tab.setAttribute('aria-selected',active)
   tab.tabIndex=active?0:-1
   document.getElementById(tab.getAttribute('aria-controls')).hidden=!active
  })
- $('output').textContent=String(selected+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0')
+
  if(focus)tabs[selected].focus({preventScroll:true})
- requestAnimationFrame(scrollUpdate)
+ refreshLayout()
 }
 tabs.forEach((tab,i)=>{
  tab.onclick=()=>project(i)
@@ -234,9 +292,9 @@ tabs.forEach((tab,i)=>{
   project(positions[e.key],true)
  }
 })
-$('#previous').onclick=()=>project(selected-1)
-$('#next').onclick=()=>project(selected+1)
-$('#lab-link').onclick=()=>project(0)
+
+
+
 let copyTimer
 $('#copy').onclick=async()=>{
  const button=$('#copy'),address=$('#email')
@@ -749,7 +807,7 @@ function updateView(dt){
  px+=(x-px)*smooth
  py+=(y-py)*smooth
  const reflection=Math.round(79-73*px/innerWidth)+"% "+Math.round(-26-73*py/innerHeight)+"%"
- if(reflection!==lastReflection){
+ if(!mobile.matches&&reflection!==lastReflection){
   lastReflection=reflection
   panels.forEach(panel=>panel.style.setProperty("--reflection",reflection))
  }
@@ -766,7 +824,7 @@ document.documentElement.addEventListener('pointerleave',resetView)
 addEventListener('pointerup',e=>{if(e.pointerType==='touch')resetView()})
 function resetView(){if(!motionReceived){mx=0;my=0}}
 function scrollDepth(){return mobile.matches?content.scrollTop:scrollY}
-const hero=$('#home')
+
 // Mirror the painted symbol, including the space inside its viewBox.
 const mark=$('header a use')
 function alignOrb(){
@@ -783,20 +841,24 @@ function mobileOrbOffset(){
  if(!mobile.matches){orbDepth=0;orb.style.scale='';return 0}
  // Hold the original centre while the first card overtakes the sphere.
  const y=Math.max(0,content.scrollTop)
+ if(y>=homeHeight&&homeHeight>0){
+  orbDepth=1
+  return 0
+ }
  const size=orb.offsetWidth
  const centre=Math.min(orb.offsetTop+size/2,Math.max(size/2,content.clientHeight-size/2-12))
- const approach=Math.max(1,hero.offsetHeight+24-centre)
+ const approach=Math.max(1,homeHeight+24-centre)
  orbDepth=ease(y/(approach+size*.4))
  const scale=quiet.matches?'':(1-.24*orbDepth).toFixed(4)
  if(orb.style.scale!==scale)orb.style.scale=scale
  if(quiet.matches)return 0
  const reveal=Math.max(0,orb.offsetTop+size/2-centre)
- return Math.max(0,Math.min(y,hero.offsetHeight+size)-reveal)-size*.065*orbDepth
+ return Math.max(0,Math.min(y,homeHeight+size)-reveal)-size*.065*orbDepth
 }
 function orbVisibility(){
  if(document.body.classList.contains('cinema'))return 0
  if(!mobile.matches)return 1
- if(quiet.matches)return 1-ease(content.scrollTop/Math.max(1,hero.offsetHeight*.38))
+ if(quiet.matches)return 1-ease(content.scrollTop/Math.max(1,homeHeight*.38))
  return 1-ease((orbDepth-.42)/.58)
 }
 let lastOrbHitbox=null,lastOrbTranslate=null
@@ -859,18 +921,20 @@ async function startScene(){
   requestAnimationFrame(frame)
   const elapsed=now-last
   if(elapsed>650){last=now;sampleStart=0;sampleFrames=0;return}
-  const reading=mobile.matches&&scrollDepth()>hero.offsetHeight*.8
+  const moving=now<scrollUntil
+  const reading=(mobile.matches||phoneScreen.matches)&&scrollDepth()>homeHeight
   const capped=reading||navigator.connection?.saveData
-  if(elapsed<(quiet.matches?98:capped?32:15.2))return
+  if(elapsed<(quiet.matches?98:moving&&reading?64:reading?40:capped?32:15.2))return
   const dt=Math.min(.08,elapsed/1000)
   last=now
   // Adapt pixel cost only after sustained measured frame-rate changes.
   // Hysteresis prevents sharp quality changes caused by one dropped frame.
-  if(!sampleStart){sampleStart=now;sampleFrames=0}
-  sampleFrames++
-  if(now-sampleStart>=2400){
+  if(moving){sampleStart=0;sampleFrames=0}
+  else if(!sampleStart){sampleStart=now;sampleFrames=0}
+  if(!moving)sampleFrames++
+  if(sampleStart&&now-sampleStart>=2400){
    const fps=1000*sampleFrames/(now-sampleStart)
-   if(!quiet.matches&&fps<(capped?23:42)){quality=Math.max(.62,quality-.08);steadyWindows=0}
+   if(!quiet.matches&&fps<(reading?16:capped?23:42)){quality=Math.max(.62,quality-.08);steadyWindows=0}
    else if(!capped&&fps>55){if(++steadyWindows>=3){quality=Math.min(1,quality+.05);steadyWindows=0}}
    else steadyWindows=0
    sampleStart=now;sampleFrames=0
@@ -890,15 +954,19 @@ async function startScene(){
   blend+=(night-blend)*(quiet.matches?1:1-Math.exp(-dt*2.6))
   updateOrbTranslation()
   updateOrbHitbox()
-  const r=orb.getBoundingClientRect(),scroll=wide.matches?0:Math.min(scrollDepth()/h,1),anim=quiet.matches?0:1
+  const alpha=orbVisibility()
+  const r=alpha>0?orb.getBoundingClientRect():null
+  const scroll=wide.matches?0:Math.min(scrollDepth()/h,1),anim=quiet.matches?0:1
   gl.uniform2f(res,canvas.width,canvas.height);gl.uniform1f(clock,t)
   gl.uniform3f(move,px/w,py/h,mobile.matches?1:0)
-  gl.uniform1f(orbAlpha,orbVisibility())
+  gl.uniform1f(orbAlpha,alpha)
   // Undo mobile canvas overscan so the rim matches the layout margin.
   const zoom=mobile.matches&&!quiet.matches?1.028:1
-  const cx=((r.left+r.width/2)/w-.5)/zoom+.5
-  const cy=((r.top+r.height/2)/h-.5)/zoom+.5
-  gl.uniform3f(ball,cx-px*.10/w,cy+Math.sin(t*1.1)*.008-py*.10/h,r.width/2/h/zoom)
+  if(r){
+   const cx=((r.left+r.width/2)/w-.5)/zoom+.5
+   const cy=((r.top+r.height/2)/h-.5)/zoom+.5
+   gl.uniform3f(ball,cx-px*.10/w,cy+Math.sin(t*1.1)*.008-py*.10/h,r.width/2/h/zoom)
+  }else gl.uniform3f(ball,.5,.5,.1)
   gl.uniform1f(journey,travel)
   gl.uniform2f(turn,spin+orbit+anim*(px*.011+Math.sin(t*.56)*.1),tilt+py*.018*anim)
   gl.uniform2f(shade,blend,scroll)
@@ -956,15 +1024,18 @@ function simpleScene(){
   if(sceneStopped)return
   if(document.hidden){document.addEventListener("visibilitychange",()=>requestAnimationFrame(paint),{once:true});return}
   requestAnimationFrame(paint)
-  if(now-last<(quiet.matches?98:mobile.matches&&scrollDepth()>hero.offsetHeight*.8?48:32))return
+  if(now-last<(quiet.matches?98:mobile.matches&&scrollDepth()>homeHeight?(now<scrollUntil?80:48):32))return
   const dt=Math.min(.075,(now-last)/1000)
   updateView(dt)
   last=now
   let t=quiet.matches?0:now/1000,w=innerWidth,h=innerHeight
   updateOrb(dt)
-  orb.style.setProperty('--spark',proximity)
-  logo.style.transform='perspective(550px) rotateY('+(spin+orbit+px*.012)+'rad) rotateX('+(-tilt-py*.018)+'rad)'
-  orb.style.translate=(-px*.59)+'px '+(mobileOrbOffset()+Math.sin(t)*6-py*.59)+'px'
+  const offset=mobileOrbOffset()
+  if(orbVisibility()>0){
+   orb.style.setProperty('--spark',proximity)
+   logo.style.transform='perspective(550px) rotateY('+(spin+orbit+px*.012)+'rad) rotateX('+(-tilt-py*.018)+'rad)'
+   orb.style.translate=(-px*.59)+'px '+(offset+Math.sin(t)*6-py*.59)+'px'
+  }
   orb.style.opacity=orbVisibility()
   updateOrbHitbox()
   if(!ctx)return
@@ -1190,7 +1261,7 @@ function makeLens(element,index){
  observer.observe(element)
 }
 document.querySelectorAll('.glass').forEach((el,i)=>{
- if(CSS.supports('backdrop-filter','url(#lens) blur(4px)')&&typeof SVGFEDisplacementMapElement!=='undefined')makeLens(el,i)
+ if(!mobile.matches&&!matchMedia('(pointer:coarse)').matches&&CSS.supports('backdrop-filter','url(#lens) blur(4px)')&&typeof SVGFEDisplacementMapElement!=='undefined')makeLens(el,i)
  // Follow the pointer with damping. Fade where the cursor left instead
  // of moving a visible highlight back to its starting coordinate.
  const small=el.matches('button,.cta')
@@ -1230,7 +1301,11 @@ document.querySelectorAll('.glass').forEach((el,i)=>{
 })
 
 // Restore the selected project after following a case study link.
+window.addEventListener('restore-work',e=>{
+ const i=tabs.findIndex(tab=>tab.id===e.detail)
+ if(i>=0)project(i,false,false)
+})
 const requested=new URLSearchParams(location.search).get('project')
-if(requested==='starsky'||requested==='project-vii')project(requested==='starsky'?1:2,false,false)
+if(requested==='csar'||requested==='basketball')project(requested==='csar'?1:2,false,false)
 
 if(new URLSearchParams(location.search).get('cinema')==='1')toggleCinema()
