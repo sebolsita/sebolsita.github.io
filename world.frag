@@ -1,5 +1,5 @@
 precision highp float;
-uniform sampler2D scene;
+uniform sampler2D scene,emblem;
 uniform vec2 res,turn,shade;
 uniform vec3 move,ball;
 uniform float orbAlpha;
@@ -50,14 +50,6 @@ float motes(vec2 uv,float seed){
  return smoothstep(.71,.95,h)*exp(-dot(v,v)*1700.);
 }
 mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
-float blade(vec2 q){
- q.x+=.12;q.y-=.40;
- q=rot(-.26)*q;
- float a=length(q*vec2(1.,1.76))-.645;
- float b=.712-length((q-vec2(.215,-.17))*vec2(1.,2.2));
- return max(a,b);
-}
-float shape(vec2 p){return min(blade(p),blade(-p));}
 vec3 metal(vec3 n){
  float v=dot(n,normalize(vec3(.4,.8,.25)));
  vec3 warm=mix(vec3(1.,.64,.35),vec3(.56,.78,1.),shade.x);
@@ -320,19 +312,19 @@ void main(){
  vec3 axis=vec3(0.,0.,1.);
  axis.xz=rot(turn.x)*axis.xz;axis.yz=rot(turn.y)*axis.yz;
  vec2 q=ray.xy-axis.xy*ray.z/(sign(axis.z)*max(abs(axis.z),.045)+.0001);
- float f=shape(q);
- if(f<.004){
- vec2 e=vec2(.003,0.);
- vec2 g=normalize(vec2(shape(q+e)-shape(q-e),shape(q+e.yx)-shape(q-e.yx)));
- vec3 normal=normalize(vec3(g*exp(f*11.)+q*.53,.36));
+ vec2 badgeUV=.5+q*vec2(.5,-.5);
+ vec2 masks=texture2D(emblem,badgeUV).rg;
+ glass+=vec3(.48,.26,.08)*(1.+spark)*exp(-d*7.);
+ if(masks.r>0.){
+ vec2 e=vec2(.006,0.);
+ vec2 bevel=vec2(texture2D(emblem,badgeUV-e).r-texture2D(emblem,badgeUV+e).r,
+ texture2D(emblem,badgeUV+e.yx).r-texture2D(emblem,badgeUV-e.yx).r);
+ vec3 normal=normalize(vec3(bevel+q*.53,.36));
  normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
- vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31+vec3(.9)*exp(-abs(f)*190.);
- glass=mix(glass,chrome,1.-smoothstep(-.003,.004,f));
+ vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31+vec3(.48)*length(bevel);
+ glass=mix(glass,chrome*.74+vec3(.29,.32,.35),masks.r);
  }
- float r=sqrt(abs(p.x))+sqrt(abs(p.y));
- glass+=vec3(.015,.39,1.)*(1.+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
- glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
- glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
+ glass=mix(glass,vec3(1.,.78,.41)+vec3(.18,.19,.24)*spark,masks.g);
  bg=mix(bg,glass,orbAlpha*smoothstep(0.,.009,1.-d));
  }
  }
