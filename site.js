@@ -1,5 +1,7 @@
 (()=>{
 const strings={
+ "Coming soon": ["Wkrótce","Demnächst","Незабаром"],
+ "CV available on request": ["CV na życzenie","Lebenslauf auf Anfrage","Резюме за запитом"],
  "What kind of website do you need and what should visitors be able to do?": [
   "Jakiej strony potrzebujesz i co mają na niej robić odwiedzający?",
   "Welche Website brauchst du und was sollen Besucher dort tun können?",
@@ -840,11 +842,6 @@ const strings={
   "Digitale Projekte und 3D-Druck",
   "Цифрові та 3D-проєкти"
  ],
- "Download CV (EN, PDF)": [
-  "Pobierz CV (EN, PDF)",
-  "Lebenslauf (EN, PDF)",
-  "Завантажити резюме (EN, PDF)"
- ],
  "Budget (optional)": [
   "Budżet (opcjonalnie)",
   "Budget (optional)",
@@ -1170,11 +1167,6 @@ const strings={
   "Markiere und kopiere den Text unten.",
   "Виділіть і скопіюйте текст нижче."
  ],
- "Preview CV": [
-  "Zobacz CV",
-  "Lebenslauf ansehen",
-  "Переглянути резюме"
- ],
  "Explore the VR café": [
   "Zobacz kawiarnię VR",
   "VR-Café entdecken",
@@ -1219,11 +1211,6 @@ const strings={
   "Kopiuj link",
   "Link kopieren",
   "Скопіювати посилання"
- ],
- "Preview CV | StarSky Works": [
-  "Zobacz CV | StarSky Works",
-  "Lebenslauf ansehen | StarSky Works",
-  "Переглянути резюме | StarSky Works"
  ],
  "Page not found | StarSky Works": [
   "Nie znaleziono strony | StarSky Works",
@@ -2004,85 +1991,100 @@ Object.assign(strings,{
   "Forschungsjournal",
   "Дослідницький щоденник"
  ],
- "What happens after a match?": [
-  "Co po dopasowaniu?",
-  "Was kommt nach dem Match?",
-  "Що відбувається після взаємної симпатії?"
+"What can a match tell us about a conversation?": [
+  "Co dopasowanie mówi o przyszłej rozmowie?",
+  "Was verrät ein Match über ein Gespräch?",
+  "Що взаємна симпатія говорить про майбутню розмову?"
  ],
- "A notification can tell me someone likes my profile. It tells me very little about how it would feel to sit across from them. That gap became the starting point for my MSc research at Swansea University.": [
-  "Powiadomienie może mi powiedzieć, że komuś spodobał się mój profil. Niewiele mówi o tym, jak bym się czuł, siedząc naprzeciwko tej osoby. Od tej różnicy zaczęła się moja praca magisterska na Swansea University.",
-  "Eine Benachrichtigung verrät mir, dass jemand mein Profil mag. Wie es sich anfühlen würde, dieser Person gegenüberzusitzen, verrät sie kaum. Diese Lücke war der Ausgangspunkt meiner Masterarbeit an der Swansea University.",
-  "Сповіщення може сказати мені, що комусь сподобався мій профіль. Воно мало говорить про те, що я відчув би, сидячи навпроти цієї людини. З цього питання почалася моя магістерська робота у Swansea University."
+ "Two people can like each other’s profiles without knowing how it will feel to sit across a table together. In my MSc dissertation at Swansea University, I explored that gap. Four ideas from my literature review shaped the virtual café I built for PresenceLab.": [
+  "Dwie osoby mogą polubić swoje profile i nadal nie wiedzieć, jak będą się czuły przy wspólnym stoliku. Tę lukę badałem w pracy magisterskiej na Swansea University. Cztery wątki z przeglądu literatury wpłynęły na projekt wirtualnej kawiarni PresenceLab.",
+  "Zwei Menschen können einander auf einer Dating-App ein Like geben. Wie es sich anfühlt, gemeinsam an einem Tisch zu sitzen, bleibt offen. Dieser Frage ging ich in meiner Masterarbeit an der Swansea University nach. Vier Gedanken aus der Literatur prägten mein virtuelles Café in PresenceLab.",
+  "Двоє людей можуть вподобати профілі одне одного й досі не знати, як почуватимуться за одним столиком. Це питання я досліджував у магістерській роботі в Університеті Свонсі. Чотири ідеї з огляду літератури вплинули на те, як я спроєктував віртуальну кав’ярню PresenceLab."
  ],
- "Returning to an app": [
-  "Powroty do aplikacji",
-  "Zurück in der App",
-  "Повернення до застосунку"
+ "Why do we keep checking?": [
+  "Dlaczego ciągle zaglądamy do aplikacji?",
+  "Warum schauen wir immer wieder nach?",
+  "Чому ми знову відкриваємо застосунок?"
  ],
- "The pull of one more swipe": [
-  "Co skłania nas do kolejnego przesunięcia palcem?",
-  "Warum noch ein Swipe?",
-  "Чому хочеться гортати далі?"
+ "You open an app for ten seconds to check for a reply. You do it twelve times. Someone else spends the same two minutes writing one message. A counter records two minutes in both cases. Which experience would you want a dating app to encourage?": [
+  "Zaglądasz na dziesięć sekund, żeby sprawdzić, czy ktoś odpisał. Robisz to dwanaście razy. Ktoś inny przez te same dwie minuty pisze jedną wiadomość. Licznik w obu przypadkach pokaże dwie minuty. Które zachowanie powinna wspierać aplikacja randkowa?",
+  "Du schaust zwölfmal für je zehn Sekunden nach, ob eine Antwort da ist. Jemand anderes schreibt in derselben Zeit eine einzige Nachricht. In beiden Fällen zählt die App zwei Minuten. Welches Verhalten sollte eine Dating-App fördern?",
+  "Ти дванадцять разів відкриваєш застосунок на десять секунд, щоб перевірити, чи є відповідь. Хтось інший витрачає ці ж дві хвилини на одне повідомлення. Лічильник в обох випадках покаже дві хвилини. Яку поведінку варто заохочувати в застосунку для знайомств?"
  ],
- "Imagine opening a dating app to see whether one particular person has replied. A moment later you are looking through new profiles. The app has recorded another visit. How much closer are you to the person you came back for?": [
-  "Wyobraź sobie, że otwierasz aplikację randkową, żeby sprawdzić, czy odpisała konkretna osoba. Chwilę później przeglądasz kolejne profile. Aplikacja odnotowała następną wizytę. O ile bliżej jesteś teraz osoby, dla której wracasz?",
-  "Du öffnest eine Dating-App, um nach der Antwort einer bestimmten Person zu sehen. Kurz darauf blätterst du durch neue Profile. Die App hat einen weiteren Besuch registriert. Wie viel näher bist du der Person gekommen, wegen der du zurückgekehrt bist?",
-  "Уявіть, що ви відкриваєте застосунок для знайомств, аби перевірити, чи відповіла певна людина. За мить ви вже гортаєте нові профілі. Застосунок зафіксував ще один візит. Наскільки ближчими ви стали до людини, заради якої повернулися?"
+ "In a survey of 411 young adults, Wadsley and colleagues found that different motives predicted how often people checked social networks and how long they stayed. Frequent checking was linked to social comparison, concern about missing out and the appeal of enjoyable content.": [
+  "W badaniu 411 młodych dorosłych Wadsley i współautorzy powiązali częstotliwość zaglądania do mediów społecznościowych i czas korzystania z nich z różnymi motywami. Częstemu sprawdzaniu towarzyszyły m.in. porównywanie się z innymi, obawa, że coś nas ominie, i chęć znalezienia ciekawych treści.",
+  "In einer Befragung von 411 jungen Erwachsenen fanden Wadsley und sein Team unterschiedliche Motive für die Häufigkeit und die Dauer der Nutzung sozialer Netzwerke. Wer oft nachschaute, wollte sich etwa mit anderen vergleichen, nichts verpassen oder unterhaltsame Inhalte finden.",
+  "Опитавши 411 молодих дорослих, Водслі та колеги виявили, що частота перевірок соцмереж і тривалість користування пов’язані з різними мотивами. Часті перевірки були пов’язані з порівнянням себе з іншими, страхом щось пропустити й пошуком цікавого контенту."
  ],
- "Wadsley and colleagues studied what draws people back to social networks. They linked frequent checking to social rewards, including the fear of missing out. Their work covers social networks more broadly. For my dating app survey, it suggested asking about control over time as well as the urge to return.": [
-  "Wadsley i współautorzy badali, co przyciąga ludzi z powrotem do sieci społecznościowych. Powiązali częste sprawdzanie z nagrodami społecznymi, w tym z obawą, że coś nas ominie. Ich praca dotyczyła szerszej grupy serwisów. W ankiecie o randkowaniu zapytałem zarówno o presję powrotu, jak i o kontrolę nad czasem.",
-  "Wadsley und sein Team untersuchten, was Menschen zu sozialen Netzwerken zurückbringt. Sie fanden einen Zusammenhang zwischen häufigem Nachsehen und sozialen Anreizen wie der Sorge, etwas zu verpassen. Die Studie betraf soziale Netzwerke allgemein. In meiner Umfrage zu Dating-Apps fragte ich nach dem Drang zurückzukehren und nach der Kontrolle über die eigene Zeit.",
-  "Водслі та колеги досліджували, що повертає людей до соцмереж. Вони пов’язали часті перевірки із соціальними стимулами, зокрема зі страхом щось пропустити. Їхня праця стосувалася соцмереж загалом. У своєму опитуванні про знайомства я запитав і про спонуку повернутися, і про контроль над часом."
+ "The study covered social networks broadly. I took a question from it into dating design. Once a conversation starts, what else competes for your attention? In PresenceLab you choose one of three characters. Once seated, you see no further profiles, match scores or prompts to keep browsing.": [
+  "Badanie dotyczyło ogólnie sieci społecznościowych. Przy projektowaniu spotkania zadałem sobie pytanie, co jeszcze walczy o uwagę, gdy rozmowa już trwa. W PresenceLab wybierasz jedną z trzech postaci. Przy stoliku nie widzisz już kolejnych profili, ocen dopasowania ani zachęt do dalszego przeglądania.",
+  "Die Studie untersuchte soziale Netzwerke allgemein. Für mein Projekt fragte ich mich, was während eines Gesprächs noch um Aufmerksamkeit konkurriert. In PresenceLab wählt man eine von drei Figuren. Am Tisch erscheinen keine weiteren Profile, Kompatibilitätswerte oder Aufforderungen zum Weitersuchen.",
+  "Дослідження стосувалося соцмереж загалом. Для свого проєкту я поставив питання, що ще відволікає людину, коли розмова вже почалася. У PresenceLab ти обираєш одного з трьох персонажів. За столиком більше немає нових профілів, оцінок сумісності чи закликів гортати далі."
  ],
- "Of 18 answers to each question, 11 indicated pressure to keep checking or swiping. Only three indicated a sense of control over time. Those counts cannot tell me what caused the pressure. They did give me a design question. What would happen if I gave someone a seat at a table and a single conversation to attend to?": [
-  "Na każde pytanie odpowiedziało 18 osób. Jedenaście czuło presję dalszego sprawdzania lub przeglądania profili. Tylko trzy miały poczucie kontroli nad czasem. Z tych liczb nie wynika, skąd brała się presja. Nasunęły mi jednak pomysł. Co się stanie, jeśli dam komuś miejsce przy stoliku i jedną rozmowę, na której może się skupić?",
-  "Auf beide Fragen gab es je 18 Antworten. Elf berichteten von Druck, weiter nachzusehen oder zu wischen. Nur drei hatten das Gefühl, ihre Zeit im Griff zu haben. Die Zahlen erklären die Ursache des Drucks nicht. Sie brachten mich auf eine Idee. Was passiert, wenn ich jemandem einen Platz am Tisch und ein einziges Gespräch anbiete?",
-  "На кожне запитання було 18 відповідей. Одинадцять свідчили про тиск постійно перевіряти застосунок або гортати профілі. Лише троє відчували контроль над часом. Ці цифри не пояснюють причини тиску. Вони підказали мені ідею. Що станеться, якщо дати людині місце за столиком і одну розмову, на якій можна зосередитися?"
+ "What gets lost in a profile?": [
+  "Co umyka w profilu?",
+  "Was fehlt im Profil?",
+  "Чого не видно у профілі?"
  ],
- "Sharing a table": [
-  "Przy wspólnym stoliku",
-  "Am selben Tisch",
-  "За одним столиком"
+ "A profile can tell you that someone likes coffee. It takes a little history for “the usual?” to mean something between two people.": [
+  "Z profilu dowiesz się, że ktoś lubi kawę. Żeby pytanie „to co zawsze?” nabrało dla dwojga ludzi znaczenia, muszą już coś razem przeżyć.",
+  "Im Profil steht vielleicht, dass jemand Kaffee mag. Bis die Frage „Wie immer?“ für zwei Menschen etwas bedeutet, braucht es eine gemeinsame Geschichte.",
+  "У профілі можна прочитати, що людина любить каву. Щоб запитання «Як завжди?» набуло значення для двох людей, їм потрібна спільна історія."
  ],
- "An empty chair in a convincing café": [
-  "Puste krzesło w realistycznej kawiarni",
-  "Ein leerer Stuhl im täuschend echten Café",
-  "Порожній стілець у реалістичній кав’ярні"
+ "De Ridder describes how dating platforms turn parts of our intimate lives into data. What an app asks us to record helps shape what a stranger can notice first. Vetere and colleagues approached intimacy from the other end, studying people already close to one another. A small gesture could carry meaning because the pair shared its context.": [
+  "De Ridder opisuje, jak aplikacje randkowe zamieniają elementy życia intymnego w dane. Pytania w formularzu wpływają na to, co obca osoba zauważy jako pierwsze. Vetere i współautorzy przyjrzeli się ludziom, którzy już byli sobie bliscy. Drobny gest mógł mieć znaczenie dzięki wspólnej historii.",
+  "De Ridder beschreibt, wie Dating-Plattformen Teile unseres Intimlebens in Daten übersetzen. Die Profilfragen prägen den ersten Eindruck. Vetere und sein Team untersuchten Menschen, die sich bereits nahestanden. Eine kleine Geste konnte viel bedeuten, weil beide ihren Kontext kannten.",
+  "Де Ріддер описує, як платформи знайомств перетворюють частину нашого інтимного життя на дані. Запитання анкети впливають на перше враження. Ветере та колеги вивчали людей, які вже були близькими. Маленький жест міг багато означати завдяки спільному досвіду."
  ],
- "Take the avatar out of PresenceLab. You can still look around the room, hear the café and judge how far away the opposite chair is. Now put the avatar back. At what point does a figure in a chair become someone you are talking to?": [
-  "Usuńmy awatara z PresenceLab. Nadal można rozejrzeć się po sali, usłyszeć gwar i ocenić odległość do krzesła naprzeciwko. Przywróćmy awatara. W którym momencie postać na krześle staje się rozmówcą?",
-  "Nehmen wir den Avatar aus PresenceLab heraus. Du kannst dich weiter umsehen, das Café hören und die Entfernung zum Stuhl gegenüber einschätzen. Jetzt sitzt der Avatar wieder dort. Wann wird aus der Figur auf dem Stuhl ein Gesprächspartner?",
-  "Уявімо PresenceLab без аватара. Можна роззирнутися, почути гомін кав’ярні й оцінити відстань до стільця навпроти. Повернімо аватара. Коли постать на стільці стає співрозмовником?"
+ "How much context can two strangers build in a few minutes? I gave the dialogue model access to recent turns so the character could return to a detail mentioned earlier. I cleared that context between sessions. That let me explore the beginnings of conversational continuity within a single meeting.": [
+  "Ile wspólnego kontekstu da się stworzyć w kilka minut? Model dialogowy dostawał ostatnie wypowiedzi, więc postać mogła wrócić do wcześniej wspomnianego szczegółu. Między sesjami czyściłem ten kontekst. Dzięki temu mogłem badać, jak w trakcie jednego spotkania powstaje ciągłość rozmowy.",
+  "Wie viel gemeinsamen Kontext kann man in wenigen Minuten aufbauen? Ich gab dem Dialogmodell die letzten Gesprächsbeiträge mit, damit die Figur frühere Details aufgreifen konnte. Zwischen den Sitzungen löschte ich diesen Kontext. So konnte ich untersuchen, wie ein Gespräch innerhalb eines Treffens einen roten Faden entwickelt.",
+  "Скільки спільного контексту можна створити за кілька хвилин? Модель отримувала попередні репліки, щоб персонаж міг згадати раніше озвучену деталь. Між сеансами я очищав цей контекст. Так я міг дослідити, як окремі репліки стають цілісною розмовою протягом однієї зустрічі."
  ],
- "Lee distinguishes physical, social and self-presence. Biocca and colleagues break social presence down further, asking whether people notice each other and how their behaviour changes in response. That gave me two separate questions to ask after the headset came off. Did the conversation respond to you? Did you feel someone was there?": [
-  "Lee rozróżnia obecność fizyczną, społeczną i poczucie własnej obecności. Biocca i współautorzy pytają m.in., czy ludzie się zauważają i jak zmieniają pod wpływem drugiej osoby swoje zachowanie. Dlatego po zdjęciu gogli interesowały mnie dwie odrębne kwestie. Czy rozmówca reagował na Twoje słowa? Czy czułeś, że ktoś tam jest?",
-  "Lee unterscheidet physische, soziale und Selbstpräsenz. Biocca und sein Team fragen unter anderem, ob Menschen einander wahrnehmen und wie sie ihr Verhalten daraufhin ändern. Nach dem Absetzen des Headsets interessierten mich deshalb zwei Fragen. Ging das Gegenüber auf dich ein? Hattest du das Gefühl, dass jemand da war?",
-  "Лі розрізняє фізичну, соціальну та власну присутність. Бйокка з колегами запитують, чи помічають люди одне одного і як змінюють свою поведінку у відповідь. Тому після сеансу мене цікавили два окремі питання. Чи реагував співрозмовник на ваші слова? Чи відчували ви, що поруч хтось є?"
+ "Who is across the table?": [
+  "Kto siedzi naprzeciwko?",
+  "Wer sitzt mir gegenüber?",
+  "Хто сидить навпроти?"
  ],
- "Froese and colleagues found that pairs of people could recognise a responsive partner with very little sensory information. In my café, one small test of responsiveness was whether the avatar could pick up a detail from the previous sentence. I passed recent turns to the dialogue model and cleared that context between sessions. The experiment by Froese involved two humans. My prototype leaves open how much that difference matters.": [
-  "W badaniu Froesego i współautorów dwie osoby potrafiły rozpoznać reagującego partnera przy bardzo ograniczonych bodźcach. W kawiarni prostym sprawdzianem było to, czy awatar nawiąże do szczegółu z poprzedniego zdania. Przekazywałem modelowi ostatnie wypowiedzi i czyściłem kontekst między sesjami. U Froesego po obu stronach byli ludzie. Pozostaje pytanie, jak duże znaczenie ma ta różnica.",
-  "Bei Froese und seinem Team konnten Menschen mit sehr wenigen Sinnesreizen ein reagierendes Gegenüber erkennen. Im Café zeigte sich die Reaktion etwa daran, ob der Avatar ein Detail aus dem vorigen Satz aufgriff. Ich übergab dem Modell die letzten Beiträge und löschte den Kontext zwischen den Sitzungen. Bei Froese interagierten zwei Menschen. Wie viel dieser Unterschied ausmacht, bleibt offen.",
-  "У досліді Фрезе та колег люди могли розпізнати партнера, що реагував на них, за мінімуму сенсорних сигналів. У кав’ярні простим прикладом було те, чи підхопить аватар деталь із попереднього речення. Я передавав моделі останні репліки й очищав контекст між сеансами. У Фрезе взаємодіяли двоє людей. Наскільки важлива ця відмінність, залишається відкритим питанням."
+ "Close your eyes in the café. If the voice picks up where you left off, how much of the feeling that someone is there survives? I use this thought experiment to separate two experiences that are easy to confuse in VR.": [
+  "Zamknij oczy w kawiarni. Jeśli głos podejmie urwany wątek, ile zostanie z poczucia, że ktoś jest obok? Ten eksperyment myślowy pomaga mi rozdzielić dwa doświadczenia, które w VR łatwo pomylić.",
+  "Schließ im Café die Augen. Wenn die Stimme den letzten Gedanken aufgreift, wie viel vom Gefühl der Anwesenheit bleibt? Mit diesem Gedankenexperiment trenne ich zwei Erlebnisse, die man in VR leicht verwechselt.",
+  "Заплющ очі в кав’ярні. Якщо голос підхопить твою думку, наскільки збережеться відчуття, що поруч хтось є? Цей уявний експеримент допомагає розрізнити два відчуття, які у VR легко сплутати."
  ],
- "Can a good reply make someone feel present?": [
-  "Czy trafna odpowiedź wystarczy, by poczuć czyjąś obecność?",
-  "Reicht eine passende Antwort für ein Gefühl von Nähe?",
-  "Чи достатньо влучної відповіді для відчуття близькості?"
+ "Lee distinguishes physical presence from social presence. Biocca and colleagues ask how people notice and respond to one another. In a striking experiment by Froese and colleagues, pairs of people could recognise a partner through reciprocal movement even with very little sensory information.": [
+  "Lee odróżnia obecność fizyczną od społecznej. Biocca i współautorzy pytają, jak ludzie zauważają siebie nawzajem i na siebie reagują. W eksperymencie Froesego i współautorów uczestnicy potrafili rozpoznać partnera dzięki wzajemnym reakcjom na ruch, choć docierało do nich bardzo mało bodźców.",
+  "Lee unterscheidet physische und soziale Präsenz. Biocca und sein Team fragen, wie Menschen einander wahrnehmen und aufeinander reagieren. In einem Experiment von Froese und Kollegen erkannten Menschen ihr Gegenüber anhand wechselseitiger Bewegungen, obwohl sie nur sehr wenige Sinneseindrücke erhielten.",
+  "Лі розрізняє фізичну та соціальну присутність. Біокка й колеги досліджують, як люди помічають одне одного та реагують. В експерименті Фрезе та колег учасники могли розпізнати партнера завдяки взаємним рухам навіть за мінімальної кількості сенсорних сигналів."
  ],
- "Four of the five participants felt the exchange was mutual and responsive. Three reported a genuine sense of presence. One strongly disagreed. With five responses, a change of one answer moves a percentage by twenty points. I prefer to keep the people in view and report the counts.": [
-  "Cztery z pięciu osób czuły wzajemność w rozmowie. Trzy miały poczucie czyjejś obecności. Jedna zdecydowanie temu zaprzeczyła. Przy pięciu odpowiedziach zmiana jednej przesuwa wynik o dwadzieścia punktów procentowych. Dlatego podaję liczbę osób.",
-  "Vier der fünf Personen empfanden das Gespräch als wechselseitig. Drei spürten eine echte Präsenz. Eine widersprach dem entschieden. Bei fünf Antworten verändert eine einzige den Wert um zwanzig Prozentpunkte. Deshalb gebe ich die Anzahl der Personen an.",
-  "Четверо з п’яти відчули взаємність у розмові. Троє відчули справжню присутність. Одна людина категорично з цим не погодилася. Коли відповідей п’ять, одна змінює результат на двадцять відсоткових пунктів. Тому я вказую кількість людей."
+ "Their partners were human. Mine was an AI character. I used speech and lip synchronisation to give the voice a visible source, then asked participants separately whether the exchange felt responsive and whether they sensed another being there. A convincing reply could earn two different answers.": [
+  "Tam po obu stronach byli ludzie. W moim badaniu rozmówcą była postać sterowana przez AI. Zsynchronizowałem ruch ust z mową, żeby głos miał widoczne źródło. Osobno pytałem, czy postać reagowała na wypowiedzi i czy uczestnik czuł czyjąś obecność. Po tej samej rozmowie odpowiedzi mogły się różnić.",
+  "Dort interagierten zwei Menschen. In meinem Café saß den Teilnehmenden eine KI-Figur gegenüber. Ich synchronisierte die Lippen mit der Stimme und fragte getrennt, ob die Figur auf das Gesagte einging und ob die Teilnehmenden die Anwesenheit eines Gegenübers spürten. Die Antworten konnten unterschiedlich ausfallen.",
+  "У тому експерименті спілкувалися двоє людей. У моєму співрозмовником був персонаж зі ШІ. Я синхронізував рух губ із мовленням, щоб було видно джерело голосу. Окремо запитував, чи персонаж реагував на сказане і чи відчувалася чиясь присутність. Відповіді могли різнитися."
  ],
- "Son and colleagues found that perceived warmth and a sense of being in the space were both associated with social presence in social VR. I would like to know when that warmth appears. A useful follow-up would be to replay a short exchange with a participant and ask them to point to a moment when the other voice seemed to understand them, if there was one.": [
-  "Son i współautorzy powiązali obecność społeczną w VR zarówno z odczuwaną serdecznością rozmówcy, jak i z poczuciem przebywania w danym miejscu. Ciekawi mnie, kiedy pojawia się ta serdeczność. Chciałbym wspólnie z uczestnikiem odsłuchać krótki fragment rozmowy i zapytać, czy był moment, w którym poczuł się zrozumiany.",
-  "Son und sein Team fanden in Social VR Zusammenhänge zwischen sozialer Präsenz, der wahrgenommenen Wärme des Gegenübers und dem Gefühl, im Raum zu sein. Wann entsteht diese Wärme? Ich würde gern mit einer Person einen kurzen Ausschnitt anhören und fragen, ob und wann sie sich verstanden fühlte.",
-  "Сон і колеги виявили зв’язок соціальної присутності у VR як із відчуттям теплоти співрозмовника, так і з відчуттям перебування у просторі. Коли з’являється ця теплота? Я хотів би прослухати з учасником уривок розмови й запитати, чи був момент, коли він відчув, що його зрозуміли."
+ "Where does consent end?": [
+  "Gdzie kończy się zgoda?",
+  "Wie weit reicht Zustimmung?",
+  "Де закінчується згода?"
  ],
- "All five expected a stronger connection with a human. No one tried that version in this study. My next experiment would keep the room and the time available the same, then vary who was sitting opposite. I would also ask both people to describe the same moment. Would they pick the same one?": [
-  "Cała piątka spodziewała się silniejszej więzi z człowiekiem. Nikt nie testował takiej wersji. W kolejnym eksperymencie zachowałbym tę samą salę i czas, zmieniając rozmówcę. Poprosiłbym też obie osoby o wskazanie chwili, w której poczuły więź. Czy wybrałyby tę samą?",
-  "Alle fünf erwarteten eine stärkere Verbindung zu einem Menschen. Diese Variante hat niemand ausprobiert. Im nächsten Versuch würde ich Raum und Zeit gleich lassen und das Gegenüber wechseln. Beide Personen würde ich fragen, wann sie sich verbunden fühlten. Würden sie denselben Moment wählen?",
-  "Усі п’ятеро очікували сильнішого зв’язку з людиною. Цю версію ніхто не тестував. У наступному досліді я зберіг би приміщення й тривалість, змінивши співрозмовника. Обох людей я запитав би, коли вони відчули зв’язок. Чи вибрали б вони ту саму мить?"
+ "If two people agree to sit close together in VR, what have they agreed to when they meet in person?": [
+  "Jeśli dwie osoby zgadzają się usiąść blisko siebie w VR, na co wyraziły zgodę podczas późniejszego spotkania na żywo?",
+  "Zwei Menschen sitzen in VR einvernehmlich eng beieinander. Wozu haben sie damit bei einem späteren persönlichen Treffen eingewilligt?",
+  "Якщо двоє людей погодилися сидіти поруч у VR, на що вони дали згоду під час подальшої зустрічі наживо?"
+ ],
+ "In workshops with 17 women and/or LGBTQIA+ participants, Tebbe and colleagues heard concerns about how people might carry expectations from a virtual date into a physical meeting. I took a simple design principle from this work. Each change of setting calls for a fresh choice.": [
+  "Na warsztatach Tebbe i współautorów 17 osób, wśród nich kobiety i osoby LGBTQIA+, mówiło o obawach związanych z przenoszeniem oczekiwań z wirtualnej randki na spotkanie na żywo. Wyciągnąłem z tego prostą zasadę projektową. Zmiana kontekstu wymaga ponownego wyboru.",
+  "In Workshops mit 17 Frauen und/oder LGBTQIA+-Personen hörten Tebbe und sein Team von der Sorge, Erwartungen aus einem virtuellen Date könnten sich auf ein persönliches Treffen übertragen. Daraus leite ich eine Gestaltungsregel ab. Bei jedem Wechsel des Rahmens sollten beide neu entscheiden können.",
+  "На воркшопах Теббе та колег 17 учасників, серед яких були жінки та люди з ЛГБТКІА+ спільноти, висловлювали побоювання щодо перенесення очікувань із віртуального побачення на особисту зустріч. Звідси мій принцип проєктування. Кожна зміна контексту потребує нового рішення."
+ ],
+ "The café session lasted up to four and a half minutes and ended without a contact exchange. A human version would introduce a decision the prototype never faced. I would ask each person privately whether they wanted another conversation, keeping the option to leave as easy to find as the option to continue.": [
+  "Sesja w kawiarni trwała do czterech i pół minuty i kończyła się bez wymiany kontaktów. W wersji dla dwojga ludzi pojawiłaby się nowa decyzja. Każdą osobę z osobna zapytałbym, czy chce kolejnej rozmowy. Wyjście powinno być równie łatwe do znalezienia jak kontynuacja.",
+  "Das Gespräch im Café dauerte höchstens viereinhalb Minuten und endete ohne Austausch von Kontaktdaten. In einer Version für zwei Menschen käme eine Entscheidung hinzu. Ich würde beide getrennt fragen, ob sie ein weiteres Gespräch wünschen. Der Ausstieg sollte ebenso leicht zu finden sein wie die Fortsetzung.",
+  "Сеанс у кав’ярні тривав до чотирьох з половиною хвилин і завершувався без обміну контактами. У версії для двох людей з’явився б новий вибір. Я б окремо запитав кожного, чи хоче він продовжити спілкування. Вийти має бути так само легко, як і продовжити."
+ ],
+ "See findings": [
+  "Zobacz wyniki",
+  "Ergebnisse ansehen",
+  "Переглянути результати"
  ],
  "Sources": [
   "Literatura",
@@ -2301,19 +2303,17 @@ if(viewer){
    return
   }
   if(!a.pathname.endsWith('.html'))return
-  const active=document.querySelector('[role=tab][aria-selected=true]')
   const section=a.closest('section,main')?.id
   const label=labels[page]||sections[section]||'Home'
   const from=new URL(location.href)
   if(area&&sections[section])from.hash=section
-  const saved={y:handle().scrollTop,tab:active?.id,details:[...document.querySelectorAll('details')].map(d=>d.open)}
+  const saved={y:handle().scrollTop,details:[...document.querySelectorAll('details')].map(d=>d.open)}
   remember({starskyReturn:saved},from.href)
   try{sessionStorage.setItem('hop57',JSON.stringify({from:from.href,to:a.href,time:Date.now(),label}))}catch{}
  })
  addEventListener('pageshow',()=>{
   const saved=history.state?.starskyReturn
   if(!saved)return
-  if(area&&saved.tab)window.dispatchEvent(new CustomEvent('restore-work',{detail:saved.tab}))
   document.querySelectorAll('details').forEach((el,i)=>{el.open=!!saved.details?.[i]})
   requestAnimationFrame(()=>requestAnimationFrame(()=>handle().scrollTo({top:saved.y,behavior:'instant'})))
   remember({starskyReturn:null})

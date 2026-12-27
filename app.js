@@ -265,39 +265,6 @@ $('#copy-enquiry').onclick=async()=>{
 }
 document.querySelector('.language').addEventListener('change',()=>{updateFields();saveDraft()})
 // Project navigation stays inside Work and never captures page scroll.
-const tabs=[...document.querySelectorAll('[role=tab]')]
-let selected=0
-function project(index,focus=false,measure=true){
- selected=(index+tabs.length)%tabs.length
- if(measure){
-  const url=new URL(location.href)
-  url.searchParams.set('project',['presence-lab','csar','basketball'][selected])
-  url.hash='work'
-  history.replaceState(history.state,'',url)
- }
- if(measure)window.starSkyEvent?.('Project selected',['presence-lab','csar','basketball'][selected])
- tabs.forEach((tab,i)=>{
-  const active=i===selected
-  tab.setAttribute('aria-selected',active)
-  tab.tabIndex=active?0:-1
-  document.getElementById(tab.getAttribute('aria-controls')).hidden=!active
- })
-
- if(focus)tabs[selected].focus({preventScroll:true})
- refreshLayout()
-}
-tabs.forEach((tab,i)=>{
- tab.onclick=()=>project(i)
- tab.onkeydown=e=>{
-  const positions={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}
-  if(!Object.hasOwn(positions,e.key))return
-  e.preventDefault()
-  project(positions[e.key],true)
- }
-})
-
-
-
 let copyTimer
 $('#copy').onclick=async()=>{
  const button=$('#copy'),address=$('#email')
@@ -1304,13 +1271,5 @@ document.querySelectorAll('.glass').forEach((el,i)=>{
  window.addEventListener('blur',release)
  quiet.addEventListener('change',release)
 })
-
-// Restore the selected project after following a case study link.
-window.addEventListener('restore-work',e=>{
- const i=tabs.findIndex(tab=>tab.id===e.detail)
- if(i>=0)project(i,false,false)
-})
-const requested=new URLSearchParams(location.search).get('project')
-if(requested==='csar'||requested==='basketball')project(requested==='csar'?1:2,false,false)
 
 if(new URLSearchParams(location.search).get('cinema')==='1')toggleCinema()
