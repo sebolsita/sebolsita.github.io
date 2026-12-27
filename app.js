@@ -891,7 +891,9 @@ canvas.addEventListener('webglcontextlost',staticScene)
 photo.onerror=staticScene
 photo.onload=()=>startScene().catch(staticScene)
 async function startScene(){
- await Promise.all([landscape.decode(),rings.decode()])
+ const badge=new Image()
+ badge.src='relief.png'
+ await Promise.all([landscape.decode(),rings.decode(),badge.decode()])
  buildPlanet()
  structure=cutArchitecture(photo)
  if(!gl)return simpleScene()
@@ -902,19 +904,11 @@ async function startScene(){
   gl.attachShader(prog,shader)
  }
  attach(gl.VERTEX_SHADER,'attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}')
- attach(gl.FRAGMENT_SHADER,await (await fetch('world.frag?v=62')).text())
+ attach(gl.FRAGMENT_SHADER,await (await fetch('world.frag?v=63')).text())
  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
  const p=gl.getAttribLocation(prog,'pos');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0)
- // Rasterise the same outlines as the header once, with separate metal and star masks.
- const badge=document.createElement('canvas')
- badge.width=badge.height=512
- const pen=badge.getContext('2d')
- pen.translate(256,256);pen.scale(4,4)
- const ribbon=new Path2D(document.getElementById('arc').getAttribute('d'))
- pen.fillStyle='#f00';pen.fill(ribbon);pen.rotate(Math.PI);pen.fill(ribbon)
- pen.fillStyle='#0f0';pen.fill(new Path2D(document.getElementById('spark-star').getAttribute('d')))
  for(const [unit,name,asset] of [[0,'scene',landscape],[1,'architecture',structure],[2,'planet',planet],[3,'clouds',clouds],[4,'emblem',badge]]){
  gl.activeTexture(gl.TEXTURE0+unit)
  gl.uniform1i(gl.getUniformLocation(prog,name),unit)
