@@ -90,14 +90,15 @@ void main(){
  nearUV.y+=heat*.00085*sin(nearUV.x*185.+weather.x*.8+sin(nearUV.y*212.+clock));
  vec4 disc=distantPlanet(uv-.461*shift);
  // The moving sky fades out before reaching the solar disc.
- float phase=fract(weather.x*.026);
+ float phase=fract(weather.x*.032);
  vec3 skyColor=sampleSky(farUV);
- if(farUV.y<.417){
+ if(farUV.y<.45){
   vec2 pass=vec2(phase,fract(phase+.5));
   vec2 cloudX=(farUV.x+.06+(pass-.5)*.11)/1.12;
   float weight=.5-.5*cos(6.2831853*phase);
   vec3 drifting=mix(sampleSky(vec2(cloudX.y,farUV.y)),sampleSky(vec2(cloudX.x,farUV.y)),weight);
-  skyColor=mix(drifting,skyColor,smoothstep(.33,.417,farUV.y));
+  float sunLock=1.-smoothstep(.032,.122,length((farUV-vec2(.943,.466))*vec2(1.78,1.)));
+  skyColor=mix(drifting,skyColor,max(sunLock,smoothstep(.375,.45,farUV.y)));
  }
  // Sample one drifting field for clouds and their projected shadows.
  vec2 cloudUV=vec2(farUV.x*1.35+.013*weather.x,farUV.y*2.7+.17);
@@ -115,6 +116,16 @@ void main(){
  float ridge=smoothstep(.553,.606,nearUV.y);
  ridge+=(1.-ridge)*canyon*smoothstep(.478,.518,nearUV.y);
  bg=mix(bg,sampleSky(nearUV),ridge);
+ // Move the low cloud bank between the two ridges. Keep rock contours fixed.
+ if(nearUV.y>.535 && nearUV.y<.622 && nearUV.x>.49){
+  float bankMask=smoothstep(.535,.573,nearUV.y)*(1.-smoothstep(.586,.622,nearUV.y));
+  bankMask*=smoothstep(.49,.57,nearUV.x)*(1.-smoothstep(.955,.997,nearUV.x));
+  vec2 drift=fract(weather.x*.039+vec2(0.,.5));
+  vec2 x=nearUV.x+(drift-.5)*.064;
+  float blend=.5-.5*cos(6.2831853*drift.x);
+  vec3 mist=mix(sampleSky(vec2(x.y,nearUV.y)),sampleSky(vec2(x.x,nearUV.y)),blend);
+  bg=mix(bg,mist,bankMask*.9);
+ }
  // Cloud cover at the sun drives highlights across all materials.
  float exposure=weather.w;
  vec3 sun=mix(vec3(1.,.61,.29),vec3(.39,.65,1.),shade.x);

@@ -1397,14 +1397,26 @@ function scene() {
     }
   };
   hero.onpointerleave = () => (x = y = 0);
-  let pressedAt = 0;
+  let hovering = false, pressedAt = 0;
+  function hoverOrb(e) {
+    if (e.pointerType !== "mouse") return;
+    hovering = e.type === "pointerenter";
+    updateLight();
+  }
+  orb.onpointerenter = orb.onpointerleave = hoverOrb;
   function hold(value) {
     pressed = value;
-    clearTimeout(releaseLight);
-    orb.classList.toggle("lit", value);
     if (value) {
       pressedAt = performance.now();
       rippleStart = clock;
+    }
+    updateLight();
+  }
+  function updateLight() {
+    const value = hovering || pressed;
+    clearTimeout(releaseLight);
+    orb.classList.toggle("lit", value);
+    if (value) {
       illumination.to(1, 370);
       refreshLight();
     } else {
@@ -1461,9 +1473,13 @@ function scene() {
     if (paused) draw();
   };
   orb.onpointercancel = orb.onpointerup = orb.onlostpointercapture = release;
-  const cancelHold = () => release();
+  const cancelHold = () => {
+    hovering = false;
+    if (grab || pressed) release();
+    else updateLight();
+  };
   window.addEventListener("blur", cancelHold);
-  orb.onblur = cancelHold;
+  orb.onblur = () => release();
   orb.onkeydown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();

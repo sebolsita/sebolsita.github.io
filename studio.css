@@ -2560,7 +2560,11 @@ html:not(.day) body.home:after{background:linear-gradient(0deg,#031527ac,transpa
 @media(min-width:900px){
  :root{--measure:clamp(1200px,78vw,1740px);--gutter:max(5.5vw,(100% - var(--measure)) / 2)}
  body:is(.about,.contact){--biowidth:min(89%,var(--measure))}
- /* Desktop uses a single opaque scene above a separate services surface. */
+ /* Tint the last few pixels without exposing a second image. */
+ body.home:not(.cinema) .hero .shade:after{
+  content:"";position:absolute;inset:auto 0 0;height:clamp(44px,7svh,108px);
+  background:linear-gradient(transparent,color-mix(in srgb,var(--base) 15%,transparent) 44%,color-mix(in srgb,var(--base) 58%,transparent) 81%,var(--base))
+ }
  html body.home:not(.cinema) .hero .scenery{mask-image:none}
  html.day body.home:before,html:not(.day) body.home:before{content:none}
  html body.home:not(.cinema) .hero{min-height:max(705px,100svh)}
