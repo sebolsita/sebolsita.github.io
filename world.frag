@@ -90,7 +90,7 @@ void main(){
  nearUV.y+=heat*.00085*sin(nearUV.x*185.+weather.x*.8+sin(nearUV.y*212.+clock));
  vec4 disc=distantPlanet(uv-.461*shift);
  // The moving sky fades out before reaching the solar disc.
- float phase=fract(weather.x*.032);
+ float phase=fract(weather.x*.024);
  vec3 skyColor=sampleSky(farUV);
  if(farUV.y<.45){
   vec2 pass=vec2(phase,fract(phase+.5));
@@ -112,6 +112,19 @@ void main(){
  bg+=vec3(.8,.88,1.)*(cirrusVeil-.45)*.066*highAir*(1.-disc.a*.84);
  bg=mix(bg,mix(vec3(.67,.75,.84),vec3(.09,.17,.28),shade.x),overcast*.16);
  bg=mix(bg,sampleSky(cliffUV),smoothstep(.403,.456,cliffUV.y));
+ // Distant sunset clouds move independently, above the ridge and below the high sky.
+ if(cliffUV.y>.375 && cliffUV.y<.481){
+  float horizonMask=smoothstep(.375,.429,cliffUV.y);
+  float limit=mix(.438,.481,smoothstep(.04,.44,cliffUV.x));
+  horizonMask*=1.-smoothstep(limit-.019,limit,cliffUV.y);
+  horizonMask*=smoothstep(.022,.082,length((cliffUV-vec2(.947,.473))*vec2(1.78,1.)));
+  horizonMask*=smoothstep(.0,.034,min(cliffUV.x,1.-cliffUV.x));
+  vec2 flow=fract(weather.x*.025+vec2(0.,.5));
+  vec2 sampleX=cliffUV.x+(flow-.5)*.05;
+  float fade=.5-.5*cos(6.2831853*flow.x);
+  vec3 horizon=mix(sampleSky(vec2(sampleX.y,cliffUV.y)),sampleSky(vec2(sampleX.x,cliffUV.y)),fade);
+  bg=mix(bg,horizon,horizonMask);
+ }
  float canyon=1.-smoothstep(.464,.575,nearUV.x);
  float ridge=smoothstep(.553,.606,nearUV.y);
  ridge+=(1.-ridge)*canyon*smoothstep(.478,.518,nearUV.y);
@@ -120,7 +133,7 @@ void main(){
  if(nearUV.y>.535 && nearUV.y<.622 && nearUV.x>.49){
   float bankMask=smoothstep(.535,.573,nearUV.y)*(1.-smoothstep(.586,.622,nearUV.y));
   bankMask*=smoothstep(.49,.57,nearUV.x)*(1.-smoothstep(.955,.997,nearUV.x));
-  vec2 drift=fract(weather.x*.039+vec2(0.,.5));
+  vec2 drift=fract(weather.x*.029+vec2(0.,.5));
   vec2 x=nearUV.x+(drift-.5)*.064;
   float blend=.5-.5*cos(6.2831853*drift.x);
   vec3 mist=mix(sampleSky(vec2(x.y,nearUV.y)),sampleSky(vec2(x.x,nearUV.y)),blend);
@@ -146,8 +159,8 @@ void main(){
  float slats=smoothstep(.35,.87,beam);
  bg+=max(vec3(0.),1.-bg)*amber*direct*(.19*rayMask*slats+.105*halo);
  if(nearUV.y>.43 && nearUV.y<.76){
-  float valley=bank(nearUV-vec2(0.,.572),.0045,.17);
-  float gorge=bank((nearUV-vec2(0.,.633))*vec2(1.,.72),.007,.62);
+  float valley=bank(nearUV-vec2(0.,.572),.0034,.17);
+  float gorge=bank((nearUV-vec2(0.,.633))*vec2(1.,.72),.0053,.62);
   vec3 fogTint=mix(vapor+sun*exposure*.19,vec3(1.,.82,.64),direct*(.32+.54*beam));
   bg=mix(bg,fogTint,(.27*valley+.22*gorge)*(1.+daylight*.14));
  }
@@ -261,8 +274,8 @@ void main(){
  bg+=aurora*sky*(exp(-abs(band)*21.)*folds+.105*exp(-abs(band+.032)*12.));
  // Thin moving steam stays above the lake and behind the emblem.
  if(ground.y>.55 && ground.y<.83){
-  float low=bank(ground-vec2(0.,.687),.006,.74);
-  float fine=bank((ground-vec2(0.,.709))*vec2(1.5,1.9),.009,.34);
+  float low=bank(ground-vec2(0.,.687),.0045,.74);
+  float fine=bank((ground-vec2(0.,.709))*vec2(1.5,1.9),.0068,.34);
   float shore=smoothstep(.535,.66,ground.x);
   float haze=(.32*low+.19*fine)*shore*(.92+.19*weather.y);
   vec3 lakeFog=vapor+sun*exposure*.23+aurora*.48;

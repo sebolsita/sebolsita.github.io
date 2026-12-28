@@ -2606,3 +2606,34 @@ html:not(.day) body.home:after{background:linear-gradient(0deg,#031527ac,transpa
  .home .areaLink h3{font-size:clamp(21px,1.46vw,30px)}
  .home .offering{padding-block:clamp(48px,6svh,100px)}
 }
+
+/* Keep the mark and wordmark inside one home link. */
+header .brand{
+ --mark-width:clamp(42px,3.55vw,62px);
+ --mark-gap:clamp(10px,.88vw,16px);
+ gap:var(--mark-gap)
+}
+header .brand:before{
+ content:"";flex:none;width:var(--mark-width);height:calc(var(--mark-width)*.72);
+ padding-right:var(--mark-gap);box-sizing:content-box;
+ background:url("mark.png") left center / var(--mark-width) auto no-repeat;
+ border-right:1px solid #ffffff73
+}
+@media(max-width:1100px){
+ header .brand{--mark-width:34px;--mark-gap:8px}
+}
+@media(max-width:400px){
+ header .brand{--mark-width:29px;--mark-gap:6px}
+ body.home header .brand img,body header .brand img{width:clamp(69px,23vw,92px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ header .brand{--mark-width:27px;--mark-gap:5px}
+}
+@media(max-width:555px) and (orientation:landscape){
+ header .brand{display:flex;width:auto;overflow:visible;--mark-width:22px;--mark-gap:4px}
+ body header .brand img,body.home header .brand img{width:53px}
+}
+@media(max-width:500px) and (orientation:landscape){
+ body header,body.home header,body:not(.home) header{flex-wrap:wrap}
+ header nav{order:3;flex:1 0 100%;justify-content:space-evenly}
+}
