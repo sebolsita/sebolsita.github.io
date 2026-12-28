@@ -2540,3 +2540,62 @@ main[aria-busy=true]{cursor:progress}
  .turns{max-width:1180px;width:calc(100% - var(--gutter)*2);margin-inline:auto}
  .serviceHelp details p{max-width:58ch}
 }
+
+/* Keep the continuation below the waterline at every scroll offset. */
+html.day body.home:before,html:not(.day) body.home:before{
+ inset:auto 0 0;height:min(27lvh,14vw);background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;
+ mask-image:linear-gradient(transparent,#0009 48%,#000);opacity:.84;filter:none
+}
+html.day body.home{--base:#28465c}
+html.day body.home:after{background:linear-gradient(120deg,#0d263b4f,transparent 70%),linear-gradient(0deg,#0c233a35,transparent 54%)}
+html:not(.day) body.home:after{background:linear-gradient(0deg,#031527ac,transparent 40%),linear-gradient(110deg,#122e4652,transparent)}
+@media(max-width:899px){
+ html.day body.home:before,html:not(.day) body.home:before{height:25lvh;background-size:max(100vw,185lvh) auto;background-position:65% bottom}
+}
+@media screen{
+ body:not(.cinema):not(:has(>article)){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+ body:not(.cinema)>main{flex:1 0 auto;min-width:0;width:100%}
+ body:not(.cinema)>footer{flex:none;width:100%;margin-top:auto;padding-block:clamp(28px,4svh,60px)}
+}
+@media(min-width:900px){
+ :root{--measure:clamp(1200px,78vw,1740px);--gutter:max(5.5vw,(100% - var(--measure)) / 2)}
+ body:is(.about,.contact){--biowidth:min(89%,var(--measure))}
+ html body.home:not(.cinema) .scenery{mask-image:linear-gradient(#000 84%,#000f 88%,#0009 95%,transparent)}
+ html.day body.home:not(.cinema) .hero .shade,html:not(.day) body.home:not(.cinema) .hero .shade{
+ background:radial-gradient(ellipse 52% 68% at 15% 47%,#03101e96,transparent 90%),linear-gradient(90deg,#01091647,transparent 48%)}
+ html.day body.home:not(.cinema) header:before{background:linear-gradient(#05132259,transparent)}
+ html.day.scrolled body.home:not(.cinema) header:before{background:linear-gradient(#0b2031ed,#0d273bad 53%,transparent)}
+ .home .hero .copy{text-shadow:0 2px 12px #02070c66}
+ .home .hero .copy .btn{text-shadow:none}
+ .home .hero .orb{left:75%;top:53%;width:clamp(190px,min(22vw,38svh),540px)}
+ .catalog{align-items:stretch;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(22px,2.4vw,48px)}
+ .catalog .plan{position:relative;top:auto;display:flex;flex-direction:column;align-self:stretch}
+ .catalog .planDrawing{flex:1 1 auto;height:auto;min-height:230px}
+ .catalog .planDrawing .blueprint{max-height:94%;width:90%}
+ .home .areaLinks{align-items:stretch;gap:clamp(16px,1.25vw,28px)}
+ .home .areaLinks .areaLink{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);justify-items:start;padding:clamp(20px,1.65vw,34px)}
+ .home .areaLink .blueprint{height:clamp(106px,8vw,156px);width:100%;max-width:76%;justify-self:center}
+ .home .areaLink>div{align-self:start;width:100%}
+ .home .areaLink h3{line-height:1.28}
+ .home .areaLink span{font-size:clamp(14px,.9vw,18px)}
+ .portfolio .workIndex .tiles .tile{margin:0}
+ html.day .workIndex .tiles{padding:0;overflow:hidden}
+ html .workIndex .tiles a.tile:not([hidden]),html.day .workIndex .tiles a.tile:not([hidden]){padding-inline:clamp(16px,1.6vw,32px);grid-template-columns:1fr 1.32fr minmax(144px,auto)}
+ html.day main .workIndex .tiles a.tile.shining{box-shadow:none}
+ .workIndex .tiles a.tile .textlink{justify-self:end}
+ .workIndex .tiles a.tile:last-child{border-bottom:0}
+ body.about main,body.contact main{display:grid;align-content:center}
+ body.about main>.bio,body.contact main>.service.split{margin-block:clamp(24px,4vh,74px)}
+}
+@media(min-width:1350px){
+ :root{--pad:max(6vw,(100% - 3160px)/2)}
+ body.home header,.scrolled body.home header{padding-inline:var(--pad)}
+ body:not(.home) header{padding-inline:var(--gutter)}
+ .home .hero .copy{max-width:min(42vw,1160px)}
+ .home .hero .copy h1{font-size:clamp(64px,min(4.65vw,8.7svh),124px);max-width:100%}
+ .home .hero .orb{left:76%;top:54%;width:clamp(250px,min(22vw,40svh),610px)}
+ .home .hero .copy p{font-size:clamp(18px,1.05vw,26px)}
+ .home .hero .copy .eyebrow{font-size:clamp(13px,.71vw,16px)}
+ .home .areaLink h3{font-size:clamp(21px,1.46vw,30px)}
+ .home .offering{padding-block:clamp(48px,6svh,100px)}
+}

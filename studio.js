@@ -2117,7 +2117,7 @@ function render(same = false) {
   if (k === "services") setupCatalogue(part);
   extras(k, d);
   compose(k);
-  if (k === "home") document.body.style.setProperty("--lake-alpha", "0");
+
   requestAnimationFrame(updateEdges);
 
   if (!same) main.focus({ preventScroll: true });
@@ -2370,15 +2370,6 @@ function touchLight(e) {
 for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"])
   document.addEventListener(type, touchLight, { passive: true });
 function updateEdges() {
-  // The hero contains the only horizon. Show water first as it leaves.
-  const scene = el(".hero");
-  if (scene) {
-    const visible = scene.getBoundingClientRect().bottom / innerHeight;
-    const u = Math.min(1, Math.max(0, (0.85 - visible) / 0.55));
-    const opacity = (u * u * (3 - 2 * u)).toFixed(2);
-    if (document.body.style.getPropertyValue("--lake-alpha") !== opacity)
-      document.body.style.setProperty("--lake-alpha", opacity);
-  }
   root.classList.toggle("scrolled", scrollY > 3);
   root.classList.toggle(
     "moreBelow",

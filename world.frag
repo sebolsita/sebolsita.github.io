@@ -109,7 +109,7 @@ void main(){
  vec3 bg=mix(skyColor,limb,disc.a*(1.-.55*cloudCover));
  float cirrusVeil=density(vec2(farUV.x*.93+weather.x*.004,farUV.y*3.8-.001*weather.x));
  bg+=vec3(.8,.88,1.)*(cirrusVeil-.45)*.066*highAir*(1.-disc.a*.84);
- bg=mix(bg,mix(vec3(.67,.75,.84),vec3(.09,.17,.28),shade.x),overcast*.24);
+ bg=mix(bg,mix(vec3(.67,.75,.84),vec3(.09,.17,.28),shade.x),overcast*.16);
  bg=mix(bg,sampleSky(cliffUV),smoothstep(.403,.456,cliffUV.y));
  float canyon=1.-smoothstep(.464,.575,nearUV.x);
  float ridge=smoothstep(.553,.606,nearUV.y);
@@ -138,7 +138,7 @@ void main(){
   float valley=bank(nearUV-vec2(0.,.572),.0045,.17);
   float gorge=bank((nearUV-vec2(0.,.633))*vec2(1.,.72),.007,.62);
   vec3 fogTint=mix(vapor+sun*exposure*.19,vec3(1.,.82,.64),direct*(.32+.54*beam));
-  bg=mix(bg,fogTint,(.34*valley+.28*gorge)*(1.+daylight*.14));
+  bg=mix(bg,fogTint,(.27*valley+.22*gorge)*(1.+daylight*.14));
  }
  // Sample the sun path through the architecture for shafts in the canyon.
  if(uv.x>.24 && uv.x<.86 && uv.y>.28 && uv.y<.71){
@@ -253,7 +253,7 @@ void main(){
   float low=bank(ground-vec2(0.,.687),.006,.74);
   float fine=bank((ground-vec2(0.,.709))*vec2(1.5,1.9),.009,.34);
   float shore=smoothstep(.535,.66,ground.x);
-  float haze=(.47*low+.27*fine)*shore*(.92+.19*weather.y);
+  float haze=(.32*low+.19*fine)*shore*(.92+.19*weather.y);
   vec3 lakeFog=vapor+sun*exposure*.23+aurora*.48;
   lakeFog=mix(lakeFog,vec3(1.,.77,.53),direct*(.23+.46*beam));
   bg=mix(bg,lakeFog,haze*(1.+.13*shade.x+.16*direct));
@@ -366,7 +366,7 @@ void main(){
   float side=mix(path.x,st.x,move.z);
   float soft=smoothstep(.69,.77,st.y)*(1.-smoothstep(.325,.52,side));
   vec3 mistLight=mix(vapor,sun,.18*exposure*exp(-abs(path.x-.285)*18.));
-  bg=mix(bg,mistLight,(along*.28+veil*.19)*soft);
+  bg=mix(bg,mistLight,(along*.18+veil*.12)*soft);
  }
  gl_FragColor=vec4(bg*(1.-shade.y*.33),1.);
 }

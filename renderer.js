@@ -458,10 +458,11 @@ async function createRenderer() {
     ripple,
   ) {
     if (gl.isContextLost()) return false;
+    const desktop = w >= 1200 && !navigator.connection?.saveData;
     if (dt > 0) {
       avg = avg * 0.94 + dt * 60;
       if (++steps > 36) {
-        if (avg > 49) scale = Math.max(0.56, scale - 0.14);
+        if (avg > 49) scale = Math.max(desktop ? 0.72 : 0.56, scale - 0.12);
         else if (avg < 36) scale = Math.min(1, scale + 0.05);
         steps = 0;
       }
@@ -470,7 +471,7 @@ async function createRenderer() {
       Math.min(
         ratio,
         Math.sqrt(
-          (navigator.connection?.saveData ? 460000 : 1480000) / (w * h),
+          (navigator.connection?.saveData ? 460000 : desktop ? 5200000 : 1480000) / (w * h),
         ),
         1.6,
       ) * scale;
