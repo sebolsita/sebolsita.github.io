@@ -7,7 +7,7 @@ uniform float fidelity;
 uniform vec4 crop;
 // Accumulated wind time, gust strength, cloud cover and solar exposure.
 uniform vec4 weather;
-uniform float clock,travel,spark;
+uniform float clock,travel,spark,rippleTime;
 vec4 distantPlanet(vec2 p);
 
 uniform sampler2D architecture,planet,clouds;
@@ -59,6 +59,14 @@ vec3 metal(vec3 n){
  vec3 warm=mix(vec3(1.,.64,.35),vec3(.56,.78,1.),shade.x);
  return vec3(.035,.05,.083)+vec3(.49,.6,.77)*pow(abs(v),4.)+warm*1.35*pow(abs(sin(n.y*4.+n.x*2.+n.z*3.)),14.)+vec3(.78)*pow(abs(n.x),8.);
 }
+// Project the colonnade towards its vanishing point. Each vertical stays
+// straight and shares its footing with the paving and the reflected edge.
+vec2 foreground(vec2 pos,vec2 shift){
+ float depth=clamp((.655-pos.x)*1.69,.06,1.);
+ float floorDepth=clamp((pos.y-.695)*3.1,0.,1.);
+ float perspective=max(depth,floorDepth);
+ return pos+shift*(-.20+perspective*.52)+vec2(0.,-.082*travel*perspective);
+}
 void main(){
  float ar=res.x/res.y;
  vec2 st=gl_FragCoord.xy/res;st.y=1.-st.y;
@@ -66,19 +74,23 @@ void main(){
  vec2 uv=st*scale+crop.zw;
  // Dolly toward the bend without breaking the shoreline.
  vec2 focus=vec2(.622,.681);
- uv=mix(uv,focus,travel*.215);
+ uv=mix(uv,focus,travel*.074);
  // Residual depth offsets within the shared camera projection.
  vec2 shift=move.xy*scale;
- vec2 farUV=uv-.37*shift;
- vec2 cliffUV=uv-.245*shift;
- vec2 nearUV=uv-.11*shift;
+ // Camera motion increases towards the viewer. Keep the horizon nearly fixed.
+ vec2 farUV=uv-.425*shift;
+ // Wind shear is confined to the upper sky, leaving the sun and horizon fixed.
+ float highAir=1.-smoothstep(.18,.413,farUV.y);
+ farUV+=highAir*vec2(.006*sin(weather.x*.094+farUV.y*5.),.0024*sin(weather.x*.125+farUV.x*3.));
+ vec2 cliffUV=uv-.38*shift;
+ vec2 nearUV=uv-.29*shift;
  // Subpixel refraction stays above the far shore and behind the paving.
  float heat=smoothstep(.612,.671,nearUV.y)*(1.-smoothstep(.675,.713,nearUV.y));
  heat*=smoothstep(.5,.7,nearUV.x)*(1.-shade.x)*weather.w;
  nearUV.y+=heat*.00085*sin(nearUV.x*185.+weather.x*.8+sin(nearUV.y*212.+clock));
- vec4 disc=distantPlanet(uv-.51*shift);
+ vec4 disc=distantPlanet(uv-.461*shift);
  // The moving sky fades out before reaching the solar disc.
- float phase=fract(weather.x*.023);
+ float phase=fract(weather.x*.026);
  vec3 skyColor=sampleSky(farUV);
  if(farUV.y<.417){
   vec2 pass=vec2(phase,fract(phase+.5));
@@ -95,7 +107,9 @@ void main(){
  vec3 limb=grade(body,farUV.y)+shade.x*vec3(.11,.18,.27)*body.r;
  float cloudCover=smoothstep(.33,.69,skyColor.b)*(1.-shade.x);
  vec3 bg=mix(skyColor,limb,disc.a*(1.-.55*cloudCover));
- bg=mix(bg,mix(vec3(.67,.75,.84),vec3(.09,.17,.28),shade.x),overcast*.19);
+ float cirrusVeil=density(vec2(farUV.x*.93+weather.x*.004,farUV.y*3.8-.001*weather.x));
+ bg+=vec3(.8,.88,1.)*(cirrusVeil-.45)*.066*highAir*(1.-disc.a*.84);
+ bg=mix(bg,mix(vec3(.67,.75,.84),vec3(.09,.17,.28),shade.x),overcast*.24);
  bg=mix(bg,sampleSky(cliffUV),smoothstep(.403,.456,cliffUV.y));
  float canyon=1.-smoothstep(.464,.575,nearUV.x);
  float ridge=smoothstep(.553,.606,nearUV.y);
@@ -128,13 +142,13 @@ void main(){
  }
  // Sample the sun path through the architecture for shafts in the canyon.
  if(uv.x>.24 && uv.x<.86 && uv.y>.28 && uv.y<.71){
-  vec2 toward=vec2(.943,.466)+.37*shift-uv;
+  vec2 toward=vec2(.943,.466)+.425*shift-uv;
   float openSky=0.;
   float taps=fidelity<.85?3.:7.;
   for(int i=1;i<=7;i++){
    if(float(i)>taps)break;
    vec2 tap=uv+toward*(float(i)*.476/taps);
-   openSky+=1.-texture2D(architecture,tap).a;
+   openSky+=1.-texture2D(architecture,foreground(tap,shift)).a;
   }
   float slope=toward.y/max(.08,toward.x);
   float bands=density(vec2(.63*slope+.009*clock,.26));
@@ -159,9 +173,10 @@ void main(){
  }
  float abyss=smoothstep(.609,.727,uv.y)*(1.-smoothstep(.285,.378,uv.x));
  bg=mix(bg,mix(vec3(.047,.132,.21),vec3(.008,.025,.059),shade.x),abyss);
- vec2 frontUV=uv;
- float edge=max(728.+1.25*(uv.y*941.-801.),1075.-2.37*(uv.y*941.-655.))/1671.;
- float water=smoothstep(.706,.738,uv.y)*smoothstep(edge,edge+.009,uv.x);
+ vec2 frontUV=foreground(uv,shift);
+ vec2 shoreUV=frontUV;
+ float edge=max(728.+1.25*(shoreUV.y*941.-801.),1075.-2.37*(shoreUV.y*941.-655.))/1671.;
+ float water=smoothstep(.706,.738,uv.y)*smoothstep(edge,edge+.009,shoreUV.x);
  float wave=0.;
  if(water>0.){
   float swell=sin(uv.y*141.+sin(uv.x*24.+weather.x*.32)+clock*.94);
@@ -175,19 +190,26 @@ void main(){
  // Shallow rings below the orb follow the perspective of the lake.
  vec2 pool=vec2(0.);
  float rings=0.;
+ float pulseRing=0.;
  if(orbAlpha>0.){
  vec2 anchor=ball.xy*scale+crop.zw;
- anchor=mix(anchor,focus,travel*.215);
- pool=uv-vec2(anchor.x,max(.759,anchor.y+ball.z*scale.y*(1.-travel*.215)+.042));
+ anchor=mix(anchor,focus,travel*.074);
+ pool=uv-vec2(anchor.x,max(.759,anchor.y+ball.z*scale.y*(1.-travel*.074)+.042));
  float radius=length(pool*vec2(1.77577,4.7));
  rings=orbAlpha*sin(radius*102.-clock*2.9+.32*wave)*water*(1.-smoothstep(.04,.24,radius))*smoothstep(.0,.045,radius);
- frontUV.y+=rings*.0015;
+ if(rippleTime<2.1){
+   float phase=(radius-.018-.146*rippleTime+.002*wave)*147.;
+   pulseRing=orbAlpha*water*smoothstep(0.,.20,rippleTime)*(1.-smoothstep(.35,2.1,rippleTime))*exp(-abs(phase)*.31)*cos(phase);
+ }
+ frontUV.y+=rings*.0015+pulseRing*.0024;
  }
  vec4 stone=texture2D(architecture,frontUV);
  bg=mix(bg,grade(stone.rgb/max(stone.a,.001),frontUV.y),stone.a);
  bg+=water*vec3(.06,.051,.041)*pow(max(0.,wave*.58),5.);
  if(orbAlpha>0.){
  bg+=vec3(.39,.75,1.)*max(0.,rings)*.095;
+ bg+=mix(vec3(1.,.82,.54),vec3(.40,.81,1.),shade.x)*pulseRing*.42*(1.-stone.a);
+ bg+=vec3(.22,.51,.80)*spark*.17*stone.a*exp(-length(pool*vec2(4.,6.)));
  vec2 footprint=pool*vec2(15.,87.);
  float focusLight=orbAlpha*exp(-dot(footprint,footprint))*water;
  float facets=sin(pool.y*823.+wave*3.+clock*.82+sin(pool.x*117.));
@@ -205,7 +227,7 @@ void main(){
  // Only the open strip of wet paving picks up the moving sky.
  if(uv.x<.4 && uv.y>.70){
   float rough=density(vec2(uv.x*9.,uv.y*44.));
-  float skyPatch=exp(-abs(uv.x-.319+move.x*.35)*28.)*smoothstep(.72,.79,uv.y);
+  float skyPatch=exp(-abs(shoreUV.x-.319+move.x*.21)*28.)*smoothstep(.72,.79,uv.y);
   bg+=max(vec3(0.),1.-bg)*vapor*skyPatch*(.19+.26*exposure)*(.32+.68*rough);
  }
  if(uv.y>.35 && uv.y<.85){
@@ -268,14 +290,14 @@ void main(){
  float d=length(p);
  vec3 gold=mix(vec3(1.,.56,.23),vec3(.42,.7,1.),shade.x);
  float glow=exp(-abs(d-1.)*26.);
- bg+=orbAlpha*glow*gold*.16;
+ bg+=orbAlpha*glow*gold*(.16+.23*spark);
  // Fade in the reflection over a curved, moving strip of water.
  float x=p.x+wave*.056;
  float below=-p.y-1.;
  float ripple=.035*wave+.022*sin(17.*x+clock);
  float fade=smoothstep(-.075,.23,below-.20*x*x+ripple);
  float light=orbAlpha*water*fade*exp(-max(0.,below)*.84)*max(0.,.40+.23*wave);
- bg+=light*(vec3(.32,.54,.73)*.57*exp(-abs(abs(x)-.54)*7.)+vec3(.12,.58,1.)*exp(-abs(x)*16.));
+ bg+=light*(1.+.95*spark)*(vec3(.32,.54,.73)*.57*exp(-abs(abs(x)-.54)*7.)+vec3(.12,.58,1.)*exp(-abs(x)*16.));
  if(orbAlpha>.003&&d<1.){
  float z=sqrt(1.-d*d);
  vec3 n=vec3(p,z);
