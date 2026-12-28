@@ -1,0 +1,7 @@
+name = "starsky-enquiries"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[vars]
+PUBLIC_HOST = "starskyworks.com"
