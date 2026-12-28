@@ -577,8 +577,8 @@ function form(d, jobs = false) {
 const numberWA = "447957431224";
 const production = ["starskyworks.com","www.starskyworks.com"].includes(location.hostname);
 // Keep GitHub Pages usable until the separate contact Worker is configured.
-const workerOrigin = "";
-const contactOrigin = production ? workerOrigin : "";
+const workerOrigin = "https://starsky-enquiries.sebolsita.workers.dev";
+const contactOrigin = location.origin === "https://starskyworks.com" ? workerOrigin : "";
 const optionsReady = production
   ? Promise.resolve({umami:"fb9603ac-1993-4f3f-9d8d-41be54218f84"})
   : location.protocol === "https:" || location.hostname === "localhost"
