@@ -49,35 +49,53 @@ function meta(key) {
     starsky:
       "How Sebastian Sitarski built a responsive WebGL landscape with dynamic lighting, reflections and motion controls.",
   };
-  const summary =
-    descriptions[key] ||
-    main
-      .querySelector(".lead,.intro p:not(.eyebrow),p")
-      ?.textContent.trim()
-      .slice(0, 200);
-  const title =
-    route === "starsky"
-      ? "Building StarSky | WebGL portfolio"
-      : route === "home"
-        ? "StarSky Works | XR development and interactive simulations"
-        : route === "contact/jobs"
-          ? t(jobsLabel) + " | Sebastian Sitarski"
-          : document.title;
+  const details = {
+    contact:"Discuss a project with Sebastian Sitarski. Share your brief, timing and budget by email or WhatsApp.",
+    "contact/jobs":"Contact Sebastian Sitarski about software development roles in Unity, C#, virtual reality and interactive simulations.",
+    about:"Meet Sebastian Sitarski, a Unity and C# developer with an MSc in Virtual Reality and experience building mixed reality prototypes for Meta Quest.",
+    archive:"Browse the StarSky Works project archive, including university experiments, game prototypes and interactive simulations.",
+    presence:"Explore PresenceLab, a Meta Quest VR cafe built to study social presence through conversation, hand tracking and real-time lip sync.",
+    journal:"Read the research behind PresenceLab, from building a conversational VR character to a pilot study of social presence on Meta Quest.",
+    csar:"See how Sebastian built a virtual instructor dialogue and caption system for a team training simulation at Swansea University.",
+    basketball:"An AR basketball prototype developed at Imersifi, expanded at university with a VR mode, adjustable hoop and shot statistics.",
+    tesla:"Explore a mixed reality showroom prototype for Meta Quest, with a virtual car placed in the room and interactive doors and lights.",
+    vii:"Inside Project VII, a compact ITX workstation built around a Ryzen 9 7950X and an RTX 4080 Super for development and 3D work.",
+    xr:"Commission a Unity prototype, VR training experience or mixed reality simulation for Meta Quest. Explore examples and request a quote.",
+    web:"Plan a responsive business website or portfolio with StarSky Works. Share the pages, features and timeline you have in mind.",
+    games:"Discuss a Unity game prototype, gameplay mechanics or level design with Sebastian Sitarski and request a quote.",
+    design:"Explore logo design, visual identity, graphics and banners from StarSky Works. Send your brand brief for a quote.",
+    print:"Request a custom 3D model or print. Share your dimensions, intended use and material preferences with StarSky Works.",
+    build:"Plan a custom PC for games, development or creative work. Share your budget and requirements for a tailored build.",
+    repair:"Describe a PC fault or planned upgrade and discuss diagnostics, repairs and servicing with StarSky Works.",
+  };
+  const pageTitles = {
+    about:"Sebastian Sitarski | Unity and XR developer",
+    portfolio:"Unity, XR and design portfolio | StarSky Works",
+    services:"XR, design and hardware services | StarSky Works",
+    contact:"Contact StarSky Works | Project enquiries",
+    presence:"PresenceLab | Social presence in VR on Meta Quest",
+    journal:"PresenceLab VR research journal | Sebastian Sitarski",
+    archive:"Project archive | StarSky Works",
+    starsky:"Building StarSky | WebGL portfolio",
+    home:"StarSky Works | XR development and interactive simulations",
+  };
+  const excerpt = main.querySelector(".lead,.intro p:not(.eyebrow),p:not(.eyebrow)")?.textContent.trim();
+  const summary = (!lang && (details[route] || descriptions[route])) ||
+    excerpt?.slice(0,200) || details[route] || descriptions[route];
+  const title = route === "contact/jobs" ? t(jobsLabel) + " | Sebastian Sitarski"
+    : (!lang && pageTitles[route]) || document.title;
   document.title = title;
   const schema = el("#schema");
-  if (schema)
-    schema.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": projects.some((p) => p[0] === key)
-        ? "CreativeWork"
-        : key === "home"
-          ? "WebSite"
-          : "WebPage",
-      url: canonical,
-      name: title,
-      description: summary,
-      inLanguage: langs[lang],
-    });
+  const project = projects.some(p => p[0] === key);
+  const type = project ? "CreativeWork" : services.some(s => s[0] === key) ? "Service"
+    : ({home:"WebSite",about:"AboutPage",portfolio:"CollectionPage",archive:"CollectionPage",contact:"ContactPage",journal:"Article"})[key] || "WebPage";
+  const person = {"@type":"Person",name:"Sebastian Sitarski",url:"https://starskyworks.com/about/"};
+  if (schema) schema.textContent = JSON.stringify({
+    "@context":"https://schema.org","@type":type,url:canonical,name:title,description:summary,
+    ...(type === "Service" ? {provider:person} : {inLanguage:langs[lang]}),
+    ...(project || key === "journal" ? {author:person} : {}),
+    ...(key === "about" ? {mainEntity:person} : {})
+  });
   document.querySelector("link[rel=canonical]").href = canonical;
   for (const [name, value] of Object.entries({
     "og:url": canonical,

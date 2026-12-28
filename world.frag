@@ -316,11 +316,14 @@ void main(){
  float glow=exp(-abs(d-1.)*26.);
  bg+=orbAlpha*glow*gold*(.16+.23*spark);
  // Fade in the reflection over a curved, moving strip of water.
- float x=p.x+wave*.056;
+ float streak=sin(pool.y*461.+clock*1.35+wave*1.9);
+ float x=p.x+wave*.056+streak*.027;
  float below=-p.y-1.;
  float ripple=.035*wave+.022*sin(17.*x+clock);
  float fade=smoothstep(-.075,.23,below-.20*x*x+ripple);
  float light=orbAlpha*water*fade*exp(-max(0.,below)*.84)*max(0.,.40+.23*wave);
+ light*=(.86+.33*streak)*(1.-stone.a);
+ bg+=light*gold*exp(-abs(x)*4.)*(.09+.18*spark);
  bg+=light*(1.+.95*spark)*(vec3(.32,.54,.73)*.57*exp(-abs(abs(x)-.54)*7.)+vec3(.12,.58,1.)*exp(-abs(x)*16.));
  if(orbAlpha>.003&&d<1.){
  float z=sqrt(1.-d*d);

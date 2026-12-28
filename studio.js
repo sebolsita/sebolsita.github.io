@@ -575,14 +575,27 @@ function form(d, jobs = false) {
   );
 }
 const numberWA = "447957431224";
-const optionsReady =
-  ["starskyworks.com","www.starskyworks.com"].includes(location.hostname)
-    ? Promise.resolve({umami:"fb9603ac-1993-4f3f-9d8d-41be54218f84"})
-    : location.protocol === "https:" || location.hostname === "localhost"
+const production = ["starskyworks.com","www.starskyworks.com"].includes(location.hostname);
+// Keep GitHub Pages usable until the separate contact Worker is configured.
+const workerOrigin = "";
+const contactOrigin = production ? workerOrigin : "";
+const optionsReady = production
+  ? Promise.resolve({umami:"fb9603ac-1993-4f3f-9d8d-41be54218f84"})
+  : location.protocol === "https:" || location.hostname === "localhost"
     ? fetch("/api/config", { signal: AbortSignal.timeout(4500) })
         .then((r) => (r.ok ? r.json() : {}))
         .catch(() => ({}))
     : Promise.resolve({});
+let deliveryOptions;
+function formOptions() {
+  if (!contactOrigin) return optionsReady;
+  return deliveryOptions ||= fetch(contactOrigin + "/api/config", {
+    signal: AbortSignal.timeout(4500), credentials:"omit", referrerPolicy:"no-referrer"
+  }).then(r => r.ok ? r.json() : {}).catch(() => {
+    deliveryOptions = null;
+    return {};
+  });
+}
 let analytics = false,
   widget;
 const pendingEvents = [];
@@ -615,6 +628,9 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (link?.hostname === "youtu.be" || link?.hostname === "www.youtube.com")
     track("video_link");
+  if (link && assets["cv.pdf"] && link.href === new URL(assets["cv.pdf"],document.baseURI).href) track("cv_open");
+  if (link?.hostname === "github.com") track("github_link");
+  if (link?.protocol === "mailto:") track("email_link");
   if (link?.hostname === "www.linkedin.com") track("linkedin_link");
   if (event.target.closest("#motion"))
     track("motion_toggle", { enabled: !paused });
@@ -833,7 +849,7 @@ function setupForm(key) {
     "Could not confirm sending. Your draft is saved. Try your email app.|Brak potwierdzenia wysyłki. Szkic zapisany. Spróbuj w aplikacji pocztowej.|Versand nicht bestätigt. Entwurf gespeichert. Bitte E-Mail-App nutzen.|Надсилання не підтверджено. Чернетку збережено. Спробуйте пошту.",
   );
   let token = "";
-  optionsReady.then((config) => {
+  formOptions().then((config) => {
     if (!config?.turnstile || !f.isConnected || !crypto.randomUUID) return;
     get("direct").hidden = false;
     get("direct").setAttribute("aria-controls", "delivery");
@@ -904,7 +920,8 @@ function setupForm(key) {
     lock.forEach((x) => (x.disabled = true));
     status.textContent = t("Sending…|Wysyłanie…|Wird gesendet…|Надсилання…");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(contactOrigin + "/api/contact", {
+        referrerPolicy: "no-referrer", credentials: "omit",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1350,7 +1367,7 @@ function scene() {
       !skyMix.busy(now) &&
       !illumination.busy(now);
     const interval =
-      width <= 760
+      idle && visibleRatio < 0.4 ? 65 : width <= 760
         ? idle && navigator.connection?.saveData
           ? 47
           : 31
@@ -1639,7 +1656,7 @@ function scene() {
   function mixScene(view, wind, gust, exposure) {
     if (!enabled || !audio || beds.length !== 4 || document.hidden) return;
     const now = audio.currentTime;
-    if (now - lastMix < 0.055) return;
+    if (now - lastMix < 0.055 && !paused) return;
     lastMix = now;
     const [falls, lake, left, right] = beds;
     const follow = (param, target) => param.setTargetAtTime(target, now, 0.16);
@@ -1662,19 +1679,19 @@ function scene() {
     };
     position(falls.point, fx * 1.65, -0.18 - py / innerHeight, -1.85);
     position(lake.point, lx, -0.55 - py / innerHeight, -1.1);
-    follow(falls.level.gain, 0.145 - 0.035 * Math.max(0, Math.abs(fx) - 1));
+    follow(falls.level.gain, (0.145 - 0.035 * Math.max(0, Math.abs(fx) - 1)) * (1 - 0.36 * blend));
     follow(falls.lp.frequency, 3200 - 780 * Math.abs(fx) - 620 * blend);
     follow(
       lake.level.gain,
-      0.105 + 0.055 * gust + 0.022 * Math.sin(wind * 1.05),
+      0.105 + 0.055 * gust + 0.022 * Math.sin(wind * 1.05) + 0.025 * blend,
     );
     follow(lake.lp.frequency, 720 + 480 * gust - 180 * blend);
     const air = (0.055 + 0.115 * gust) * (1 - 0.19 * blend);
     const sweep = 0.24 * Math.sin(0.37 * wind);
     follow(left.level.gain, air * (1 - sweep));
     follow(right.level.gain, air * (1 + sweep));
-    follow(left.lp.frequency, 330 + 540 * gust);
-    follow(right.lp.frequency, 380 + 490 * gust);
+    follow(left.lp.frequency, 330 + 540 * gust - 90 * blend);
+    follow(right.lp.frequency, 380 + 490 * gust - 105 * blend);
   }
   async function syncSound() {
     const token = ++revision;
@@ -1717,15 +1734,18 @@ function scene() {
     syncSound();
   };
   const onVisibility = () => {
-    if (document.hidden) release();
+    if (document.hidden) cancelHold();
     if (enabled) syncSound();
   };
   document.addEventListener("visibilitychange", onVisibility);
   const resize = new ResizeObserver(size);
   resize.observe(hero);
   resize.observe(el("header"));
+  let visibleRatio = 1;
   const observer = new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
+    const entry = entries[entries.length-1];
+    visibleRatio = entry.intersectionRatio;
+    visible = entry.isIntersecting;
     if (
       visible &&
       !engine &&
@@ -1735,10 +1755,10 @@ function scene() {
       queueMicrotask(ensureScene);
     if (!visible) {
       x = y = dx = dy = spin = lift = inertia = 0;
-      release();
+      cancelHold();
     }
     start();
-  });
+  }, {threshold:[0,0.4]});
   observer.observe(hero);
   window.addEventListener("resize", size);
   document.addEventListener("visibilitychange", start);

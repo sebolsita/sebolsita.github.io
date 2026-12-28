@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | StarSky Works</title><link rel="stylesheet" href="/studio.css"><body style="display:grid;place-items:center;min-height:100svh;background:linear-gradient(#041325aa,#041325eb),url(/landscape.webp) center/cover"><article style="padding:6vw"><img src="/logo.png" width="160" alt="StarSky Works"><p>404</p><h1>Page not found</h1><div class="actions"><a class="btn" href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/services/">Services</a></div></article></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061320">
+<title>Page not found | StarSky Works</title>
+<link rel="icon" href="/mark.png">
+<style>
+@font-face{font-family:Montserrat;src:url(/400.woff2);font-display:swap}
+@font-face{font-family:Montserrat;src:url(/700.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-content:center;color:#fff;font:1rem/1.6 Montserrat,sans-serif;background:linear-gradient(90deg,#030d1bf5, #031122ad 38%, transparent 85%),url(/world.webp) 60% center/cover #071728;padding:clamp(28px,8vw,180px)}
+main{max-width:45rem}
+img{width:clamp(128px,12vw,180px)}
+strong{display:block;color:#ffda8b;font-size:clamp(3.2rem,7vw,7.2rem);line-height:1;margin:7vh 0 1rem;letter-spacing:-.05em}
+h1{font-size:clamp(1.7rem,3.8vw,3.6rem);font-weight:400;line-height:1.13;letter-spacing:-.04em;margin:0}
+p{max-width:34ch;font-size:clamp(1rem,1.3vw,1.25rem)}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+nav a{border:1px solid #ffffff85;padding:12px 22px;min-height:48px;border-radius:32px;background:#0b223bcc;backdrop-filter:blur(14px);font-size:.92rem}
+nav a:first-child{background:#ffda91;color:#081828;font-weight:bold}
+a:hover{text-decoration:underline}a:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:760px){body{background:linear-gradient(#04122244,#041222ec 51%,#041222),url(/sky-small.webp) 65% top/auto 65svh no-repeat #041222;align-content:space-between}main{margin-top:24svh}strong{margin-top:0}nav a{padding:10px 15px}}
+</style></head>
+<body>
+<header><a href="/" aria-label="StarSky Works" style="justify-self:start"><img src="/logo.png" alt="StarSky Works"></a></header>
+<main><strong>404</strong><h1>Page not found</h1>
+<p>This link may be out of date. Try one of these pages.</p>
+<nav><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/services/">Services</a></nav></main>
+<script>
+const copy={
+pl:["Nie znaleziono strony","Link może być nieaktualny. Wybierz jedną z poniższych stron.","Strona główna","Portfolio","Usługi"],
+de:["Seite nicht gefunden","Dieser Link ist eventuell veraltet. Hier geht es weiter.","Startseite","Portfolio","Leistungen"],
+uk:["Сторінку не знайдено","Можливо, посилання застаріло. Виберіть одну зі сторінок нижче.","Головна","Портфоліо","Послуги"]};
+let lang=navigator.language.slice(0,2);
+try{lang=sessionStorage.getItem("ss-lang")||lang}catch{}
+if(Object.hasOwn(copy,lang)){
+ document.documentElement.lang=lang;
+ document.title=copy[lang][0]+" | StarSky Works";
+ document.querySelectorAll("h1,p,nav a").forEach((n,i)=>n.textContent=copy[lang][i]);
+}
+</script></body></html>
