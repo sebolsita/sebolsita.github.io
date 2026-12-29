@@ -1,7 +1,12 @@
 from pathlib import Path
 import json,re,xml.etree.ElementTree as ET
 base='https://starskyworks.com'
-urls={x.text for x in ET.parse("sitemap.xml").iterfind('.//{*}loc')}
+ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+root=ET.parse("sitemap.xml").getroot()
+assert root.tag==ns+'urlset', "Invalid sitemap namespace"
+assert all(node.tag==ns+'url' and len(node.findall(ns+'loc'))==1 for node in root)
+urls={node.findtext(ns+'loc') for node in root}
+assert len(urls)==len(root), "Duplicate sitemap URL"
 assert urls and base+'/' in urls
 seen=set()
 for url in urls:
