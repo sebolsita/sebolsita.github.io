@@ -62,8 +62,15 @@ with sync_playwright() as pw:
   for width in [320,390,768,1440,3440]:
    p.set_viewport_size(dict(width=width,height=890))
    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(path,width)
+   if os.getenv("GITHUB_REF")=="refs/heads/development" and width in [390,1440] and path in ["contact/","services/","about/",""]:
+    Path("preview").mkdir(exist_ok=True)
+    p.screenshot(path="preview/"+(path.strip("/") or "home")+"-"+str(width)+".png",full_page=True,animations="disabled")
    if path=='contact/':
     assert p.locator('#send').bounding_box()['y']>p.locator('#reply').bounding_box()['y']
+ p.click("#dataInfo")
+ p.wait_for_selector(".dataInfo")
+ p.keyboard.press("Escape")
+ p.wait_for_selector(".dataInfo",state="detached")
  p.locator('a[href*="youtu.be"]').first.click()
  assert not p.locator('.film iframe').count()
  p.click('.film section button')

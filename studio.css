@@ -2385,7 +2385,7 @@ form .channels .btn{min-height:48px;line-height:1.3}
  .bio .actions{gap:13px}
 }
 @media print{
- .about .bio:after{content:"starskyworks.com / starsky.productions@protonmail.com";font-size:12px}
+ .about .bio:after{content:"starskyworks.com / hello@starskyworks.com";font-size:12px}
  .about .credentials{padding:10px 0}
  .about .credentials li{padding-bottom:8px;break-inside:avoid}
  .about .credentials section+section{margin-top:8px;padding-top:8px}
@@ -2675,3 +2675,14 @@ dialog.dataInfo a{color:#ffdc99}
 form #challenge>div{max-width:100%}
 form #challenge:has(iframe[width="150"]){display:grid;justify-content:center}
 form .receipt{scroll-margin-top:calc(var(--bar) + 22px)}
+main form .channels{align-items:stretch}
+main form .channels .btn{min-height:50px}
+main form{container-type:inline-size}
+@container(max-width:385px){
+ main form .channels #send svg{width:16px;height:16px}
+ main form .channels #send{flex-grow:1.3}
+ main form .channels .btn{font-size:13px;gap:6px;padding-inline:6px}
+}
+@container(max-width:279px){
+ main form .channels .btn{flex-basis:100%!important}
+}

@@ -631,7 +631,7 @@ function form(d, jobs = false) {
     '</label><input id="reply" type="email" autocomplete="email" maxlength="254"></div>' +
     briefFields(d, jobs) +
     '<div id="challenge" hidden></div><div class="channels"><button class="btn" id="send" type="submit" hidden disabled>' +
-    t("Send message|Wyślij wiadomość|Nachricht senden|Надіслати") + icon("right") +
+    t("Send|Wyślij|Senden|Надіслати") + icon("right") +
     '</button><button type="button" class="btn" id="mail">' +
     t("Open email app|Otwórz pocztę|E-Mail-App öffnen|Відкрити пошту") + icon("ext") + "</button>" +
     (jobs

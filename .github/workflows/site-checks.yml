@@ -8,17 +8,24 @@ permissions:
   contents: read
 jobs:
   site:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: |
           node --check app.min.js
           python3 checks/metadata.py
           python3 -m pip install playwright==1.56.0
-          python3 -m playwright install --with-deps chromium
+          export CHROME="$(command -v google-chrome)"
+          test -x "$CHROME"
           python3 checks/contact.py
           python3 checks/journeys.py
           python3 checks/webgl.py
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/development'
+        with:
+          name: preview
+          path: preview/*.png
+          retention-days: 7
