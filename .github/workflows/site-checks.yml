@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - run: |
           node --check app.min.js
+          node --test _worker/contact.test.js
           python3 checks/metadata.py
           python3 -m pip install playwright==1.56.0
           export CHROME="$(command -v google-chrome)"
