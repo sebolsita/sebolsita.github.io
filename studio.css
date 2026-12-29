@@ -2637,3 +2637,41 @@ header .brand:before{
  body header,body.home header,body:not(.home) header{flex-wrap:wrap}
  header nav{order:3;flex:1 0 100%;justify-content:space-evenly}
 }
+
+/* Contact hierarchy and delivery feedback */
+form #delivery label{margin:16px 0 8px;display:block}
+form .utilities{margin-top:8px;gap:0 18px;flex-wrap:wrap}
+form .utilities .erase{display:inline-flex;align-items:center;gap:5px}
+form .utilities svg{width:15px;height:15px}
+form .note:empty{display:none}
+form #challenge{min-height:65px;margin:16px 0 0}
+form .note{overflow-wrap:anywhere}
+form .receipt{display:grid;justify-items:start;gap:18px;padding:24px 0;outline:none}
+form .receipt h2,form .receipt p{margin:0}
+form .receipt svg{width:52px;height:52px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+form .receipt h2{font-size:clamp(24px,2.1vw,36px)}
+@media(prefers-reduced-motion:no-preference){
+ .receipt{animation:textIn .32s ease-out}
+ .receipt path{stroke-dasharray:38;animation:drawTick .48s ease-out}
+ @keyframes drawTick{from{stroke-dashoffset:38}}
+}
+@container (max-width:305px){form #challenge{margin-inline:-14px}}
+@media(max-width:370px){main form .channels .btn{flex-basis:100%!important}form #challenge{margin-inline:-10px}}
+dialog.film{position:fixed;inset:0;margin:auto;padding:0;width:min(960px,94vw,145svh);max-height:94svh;background:#0b1c2bef;color:#fff;border:1px solid #ffffff47;border-radius:22px;box-shadow:0 24px 100px #0008}
+dialog.film::backdrop{background:#020a14dc}
+dialog.film>div{display:flex;align-items:center;justify-content:space-between;padding:6px 18px;font-size:14px}
+dialog.film a{color:#ffda92}
+dialog.film button{min-height:44px}
+dialog.film section{padding:0;width:100%;margin:0;display:grid;place-items:center;align-content:center;aspect-ratio:16/9;min-height:202px;background:radial-gradient(ellipse at 60% 100%,#224464,#06121f)}
+dialog.film section p{padding:16px;text-align:center;font-size:16px;color:#eff8ff}
+dialog.film iframe{width:100%;height:100%;border:0}
+dialog.film section:has(iframe){display:block}
+html:has(dialog.film[open]){overflow:hidden}
+dialog.dataInfo{margin:auto;padding:clamp(20px,4vw,44px);width:min(94vw,620px);border:1px solid #fff4;border-radius:22px;background:#102338;color:#f4f9ff;max-height:88svh}
+dialog.dataInfo::backdrop{background:#030e1bd9}
+dialog.dataInfo h2{font-size:30px}
+dialog.dataInfo p{color:#dfebf9;font-size:16px;line-height:1.55;margin-block:18px;overflow-wrap:anywhere}
+dialog.dataInfo a{color:#ffdc99}
+form #challenge>div{max-width:100%}
+form #challenge:has(iframe[width="150"]){display:grid;justify-content:center}
+form .receipt{scroll-margin-top:calc(var(--bar) + 22px)}

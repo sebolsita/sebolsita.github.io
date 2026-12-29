@@ -85,13 +85,14 @@ function meta(key) {
   const title = route === "contact/jobs" ? t(jobsLabel) + " | Sebastian Sitarski"
     : (!lang && pageTitles[route]) || document.title;
   document.title = title;
+  const shareImage = "https://starskyworks.com/share/" + (routes[route].split("/").filter(Boolean).join("-") || "home") + ".jpg";
   const schema = el("#schema");
   const project = projects.some(p => p[0] === key);
   const type = project ? "CreativeWork" : services.some(s => s[0] === key) ? "Service"
     : ({home:"WebSite",about:"AboutPage",portfolio:"CollectionPage",archive:"CollectionPage",contact:"ContactPage",journal:"Article"})[key] || "WebPage";
   const person = {"@type":"Person",name:"Sebastian Sitarski",url:"https://starskyworks.com/about/"};
   if (schema) schema.textContent = JSON.stringify({
-    "@context":"https://schema.org","@type":type,url:canonical,name:title,description:summary,
+    "@context":"https://schema.org","@type":type,image:shareImage,url:canonical,name:title,description:summary,
     ...(type === "Service" ? {provider:person} : {inLanguage:langs[lang]}),
     ...(project || key === "journal" ? {author:person} : {}),
     ...(key === "about" ? {mainEntity:person} : {})
@@ -102,16 +103,12 @@ function meta(key) {
     "og:title": title,
     "og:description": summary,
     description: summary,
-    "og:image":
-      "https://starskyworks.com/" +
-      (["presence", "journal", "portfolio", "xr"].includes(key)
-        ? "cafe.webp"
-        : "world.webp"),
+    "og:image": shareImage, "og:image:alt":title, "twitter:title":title, "twitter:image":shareImage,
   })) {
-    if (value)
-      document.querySelector(
+    const target = document.querySelector(
         'meta[property="' + name + '"],meta[name="' + name + '"]',
-      ).content = value;
+      );
+    if (value && target) target.content = value;
   }
 }
 const requests = {

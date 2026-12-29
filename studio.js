@@ -1,7 +1,7 @@
 const el = (q) => document.querySelector(q),
   main = el("main"),
   root = document.documentElement;
-const email = "starsky.productions@protonmail.com",
+const email = "hello@starskyworks.com",
   linkedin = "https://www.linkedin.com/in/sebstarsky/",
   github = "https://github.com/sebolsita";
 const langs = ["en", "pl", "de", "uk"],
@@ -210,11 +210,13 @@ function chrome(k) {
     anchor("mailto:" + email, email, "", false) +
     anchor(linkedin, "LinkedIn") +
     anchor(github, "GitHub") +
+    '<button id="dataInfo">' + t("Privacy|Prywatność|Datenschutz|Приватність") + '</button>' +
     '<button id="top">' +
     t("Top|Do góry|Nach oben|Нагору") +
     " " +
     icon("up") +
     "</button>";
+  el("#dataInfo").onclick = openInfo;
   el("#top").onclick = () => {
     scrollTo(0, 0);
     el(".brand").focus();
@@ -524,10 +526,89 @@ const catalogue = () =>
   groups() +
   "</section>" +
   closing();
+let youtubeReady;
+let modalOpen = false;
+new MutationObserver(() => {
+  modalOpen = !!document.querySelector("dialog[open]");
+}).observe(document.body,{childList:true});
+function openInfo() {
+  const panel = document.createElement("dialog");
+  panel.className = "dataInfo";
+  panel.setAttribute("aria-labelledby","dataTitle");
+  const lines = [
+    "This site is hosted on GitHub Pages. Theme, language and enquiry drafts are stored in this browser tab. Clear draft removes the current brief.|Stronę udostępnia GitHub Pages. Motyw, język i szkice zapytań są zapisywane w tej karcie. Opcja Wyczyść szkic usuwa bieżące zapytanie.|GitHub Pages hostet diese Website. Design, Sprache und Entwürfe werden in diesem Tab gespeichert. Entwurf löschen entfernt die aktuelle Anfrage.|Сайт працює на GitHub Pages. Тема, мова й чернетки зберігаються у цій вкладці. Очистити чернетку видаляє поточний запит.",
+    "Cloudflare Turnstile checks the form for spam. When you send, Cloudflare and Resend process your message and email address so I can reply via Proton Mail. Please avoid sensitive details.|Cloudflare Turnstile chroni formularz przed spamem. Przy wysyłce Cloudflare i Resend przetwarzają wiadomość i adres e-mail, żebym mógł odpowiedzieć z Proton Mail. Pomiń dane wrażliwe.|Cloudflare Turnstile schützt vor Spam. Beim Senden verarbeiten Cloudflare und Resend Nachricht und E-Mail-Adresse, damit ich über Proton Mail antworten kann. Bitte keine sensiblen Daten senden.|Cloudflare Turnstile захищає форму від спаму. Під час надсилання Cloudflare і Resend обробляють повідомлення та адресу для відповіді через Proton Mail. Не надсилайте конфіденційні дані.",
+    "Umami measures page visits and actions such as video plays. Form contents are excluded. YouTube loads when you select Play video. WhatsApp receives your draft when you choose WhatsApp.|Umami mierzy odwiedziny i działania, np. odtworzenia filmów. Treści formularzy są pomijane. YouTube ładuje się po wybraniu odtwarzania. Wybierając WhatsApp, przekazujesz mu szkic.|Umami misst Aufrufe und Aktionen wie Videostarts ohne Formularinhalte. YouTube lädt erst beim Abspielen. Bei Auswahl von WhatsApp erhält WhatsApp den Entwurf.|Umami вимірює відвідування та дії без вмісту форми. YouTube завантажується після вибору відтворення. Якщо вибрати WhatsApp, сервіс отримає чернетку."
+  ];
+  panel.innerHTML = '<h2 id="dataTitle">' + t("Privacy|Prywatność|Datenschutz|Приватність") + '</h2>' +
+    lines.map(line => "<p>" + t(line) + "</p>").join("") +
+    '<p>Sebastian Sitarski · <a href="mailto:' + email + '">' + email + '</a></p><button class="btn">' + t("Close|Zamknij|Schliessen|Закрити") + '</button>';
+  document.body.append(panel);
+  panel.querySelector("button").onclick = () => panel.close();
+  panel.onclose = () => panel.remove();
+  panel.showModal();
+}
+function showFilm(link) {
+  const film = document.createElement("dialog");
+  film.className = "film";
+  const label = t("Watch on YouTube|Zobacz na YouTube|Auf YouTube ansehen|Дивитися на YouTube");
+  film.setAttribute("aria-label", label);
+  film.innerHTML = '<div><a target="_blank" rel="noopener"></a><button type="button" class="erase"></button></div><section><p></p><button class="btn" type="button"></button></section>';
+  const outside = film.querySelector("a"), close = film.querySelector("button");
+  const area = film.querySelector("section"), play = area.querySelector("button");
+  outside.href = link.href;
+  outside.textContent = label;
+  close.textContent = t("Close|Zamknij|Schliessen|Закрити");
+  area.querySelector("p").textContent = t("Playing this video connects to YouTube.|Odtworzenie filmu połączy Cię z YouTube.|Beim Abspielen wird eine Verbindung zu YouTube hergestellt.|Відтворення відео встановить з’єднання з YouTube.");
+  play.textContent = t("Play video|Odtwórz film|Video abspielen|Відтворити відео");
+  document.body.append(film);
+  let player, counted = false;
+  const exit = () => film.close();
+  close.onclick = exit;
+  film.onclick = e => { if (e.target === film) exit(); };
+  window.addEventListener("popstate", exit);
+  film.onclose = () => {
+    window.removeEventListener("popstate", exit);
+    player?.destroy();
+    film.remove();
+    if (link.isConnected) link.focus({preventScroll:true});
+  };
+  film.showModal();
+  play.focus();
+  play.onclick = () => {
+    track("video_requested", {page:current});
+    const frame = document.createElement("iframe");
+    frame.title = label;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = "https://www.youtube-nocookie.com/embed" + link.pathname +
+      "?autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    area.replaceChildren(frame);
+    close.focus();
+    if (!youtubeReady) youtubeReady = new Promise(resolve => {
+      if (window.YT?.Player) return resolve();
+      window.onYouTubeIframeAPIReady = resolve;
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = () => { youtubeReady = null; script.remove(); };
+      document.head.append(script);
+    });
+    youtubeReady.then(() => {
+      if (!film.open) return;
+      player = new window.YT.Player(frame,{ events:{onStateChange(e){
+        if (!counted && e.data === 1) {
+          counted = true;
+          track("video_played", {page:current, video:link.pathname.slice(1)});
+        }
+      }}});
+    });
+  };
+}
 function form(d, jobs = false) {
   const optional = t("optional|opcjonalnie|optional|необов’язково");
   return (
-    '<form aria-labelledby="messageTitle">' +
+    '<form novalidate aria-labelledby="messageTitle">' +
     choices(d) +
     '<label id="messageTitle" for="message">' +
     t(
@@ -545,26 +626,21 @@ function form(d, jobs = false) {
         optional +
         ')</label><input id="extra" maxlength="190">'
       : "") +
+    '<div id="delivery" hidden><label for="reply">' +
+    t("Your email for a reply|Twój e-mail do odpowiedzi|E-Mail für die Antwort|Електронна адреса для відповіді") +
+    '</label><input id="reply" type="email" autocomplete="email" maxlength="254"></div>' +
     briefFields(d, jobs) +
-    '<div class="channels"><button type="button" class="btn" id="direct" hidden>' +
-    t("Send by email|Wyślij e-mailem|E-Mail senden|Написати листа") +
-    "</button>" +
-    '<button type="button" class="btn" id="mail">' +
-    t("Email|E-mail|E-Mail|Е-пошта") +
-    icon("ext") +
-    "</button>" +
+    '<div id="challenge" hidden></div><div class="channels"><button class="btn" id="send" type="submit" hidden disabled>' +
+    t("Send message|Wyślij wiadomość|Nachricht senden|Надіслати") + icon("right") +
+    '</button><button type="button" class="btn" id="mail">' +
+    t("Open email app|Otwórz pocztę|E-Mail-App öffnen|Відкрити пошту") + icon("ext") + "</button>" +
     (jobs
       ? ""
       : '<button type="button" class="btn secondary" id="wa">' +
         chatIcon +
         "WhatsApp</button>") +
-    '</div><div id="delivery" hidden><label for="reply">' +
-    t(
-      "Your email address|Twój adres e-mail|Deine E-Mail-Adresse|Ваша електронна адреса",
-    ) +
-    '</label><input id="reply" type="email" autocomplete="email" maxlength="254"><div id="challenge"></div><button class="btn" id="send" type="submit" disabled>' +
-    t("Send enquiry|Wyślij wiadomość|Nachricht senden|Надіслати") +
-    "</button></div>" +
+    '</div><button type="button" class="erase" id="direct" hidden>' +
+    t("Retry verification|Ponów weryfikację|Erneut überprüfen|Повторити перевірку") + "</button>" +
     '<p role="status" class="note"></p><div class="utilities"><button type="button" class="erase" id="copy">' +
     t("Copy message|Kopiuj treść|Text kopieren|Копіювати") +
     '</button><button type="button" class="erase" id="clear" hidden>' +
@@ -586,7 +662,7 @@ const optionsReady = production
         .then((r) => (r.ok ? r.json() : {}))
         .catch(() => ({}))
     : Promise.resolve({});
-let deliveryOptions;
+let deliveryOptions, challengeReady;
 function formOptions() {
   if (!contactOrigin) return optionsReady;
   return deliveryOptions ||= fetch(contactOrigin + "/api/config", {
@@ -610,7 +686,7 @@ function track(name, data = {}) {
   else if (pendingEvents.length < 32) pendingEvents.push([name, payload]);
 }
 optionsReady.then((config) => {
-  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || navigator.doNotTrack === "1")
+  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true)
     return;
   const script = document.createElement("script");
   script.src = "https://cloud.umami.is/script.js";
@@ -625,9 +701,17 @@ optionsReady.then((config) => {
   document.head.append(script);
 });
 document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-zoom]")) track("gallery_opened", {page:current});
+  const filterButton = event.target.closest("[data-f]");
+  if (filterButton) track("portfolio_filtered", {category:Number(filterButton.dataset.f)});
   const link = event.target.closest("a");
-  if (link?.hostname === "youtu.be" || link?.hostname === "www.youtube.com")
-    track("video_link");
+  if (link?.hostname === "youtu.be" || link?.hostname === "www.youtube.com") {
+    track("video_link", {page:current});
+    if (link.hostname === "youtu.be" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && !event.defaultPrevented && /^\/[a-zA-Z0-9_-]{11}$/.test(link.pathname) && window.HTMLDialogElement) {
+      event.preventDefault();
+      showFilm(link);
+    }
+  }
   if (link && assets["cv.pdf"] && link.href === new URL(assets["cv.pdf"],document.baseURI).href) track("cv_open");
   if (link?.hostname === "github.com") track("github_link");
   if (link?.protocol === "mailto:") track("email_link");
@@ -674,7 +758,7 @@ function briefFields(d, jobs) {
       "Link to files or examples|Link do plików lub przykładów|Link zu Dateien oder Beispielen|Посилання на файли або приклади",
       "https://",
     ) +
-    "</details>"
+    '<p class="note">' + t("Share a file link above or attach files in your email app.|Wklej link do plików lub dodaj załączniki w aplikacji pocztowej.|Dateilink einfügen oder Dateien in der E-Mail-App anhängen.|Вставте посилання на файли або додайте їх у поштовій програмі.") + "</p></details>"
   );
 }
 function setupForm(key) {
@@ -752,9 +836,10 @@ function setupForm(key) {
     values.push(checked().map((o) => o.dataset.opt));
     drafts[key] = values;
     remember(savedKey, JSON.stringify(values));
-    status.textContent = "";
+    status.textContent = retry.hidden ? "" : unavailable;
     m.setCustomValidity("");
     deliveryId = null;
+    remember(savedKey + "-id", "");
   }
   clear.hidden = !checked().length && !fields.some((id) => get(id)?.value);
   function erase() {
@@ -849,70 +934,72 @@ function setupForm(key) {
     "Could not confirm sending. Your draft is saved. Try your email app.|Brak potwierdzenia wysyłki. Szkic zapisany. Spróbuj w aplikacji pocztowej.|Versand nicht bestätigt. Entwurf gespeichert. Bitte E-Mail-App nutzen.|Надсилання не підтверджено. Чернетку збережено. Спробуйте пошту.",
   );
   let token = "";
-  formOptions().then((config) => {
+  const send = get("send"), challenge = get("challenge"), retry = get("direct");
+  const mail = get("mail"), utilities = f.querySelector(".utilities");
+  const unavailable = t("Verification unavailable. Retry or use another contact option.|Weryfikacja niedostępna. Spróbuj ponownie lub wybierz inną formę kontaktu.|Prüfung nicht verfügbar. Erneut versuchen oder einen anderen Kontaktweg wählen.|Перевірка недоступна. Спробуйте ще раз або виберіть інший спосіб зв’язку.");
+  function disableSend() {
+    token = "";
+    send.disabled = true;
+  }
+  function failed() {
+    if (!f.isConnected) return;
+    disableSend();
+    retry.hidden = false;
+    status.textContent = unavailable;
+  }
+  function enableDirect(config) {
     if (!config?.turnstile || !f.isConnected || !crypto.randomUUID) return;
-    get("direct").hidden = false;
-    get("direct").setAttribute("aria-controls", "delivery");
-    get("mail").firstChild.nodeValue = t(
-      "Open email app|Otwórz pocztę|E-Mail-App öffnen|Відкрити пошту",
-    );
-    get("mail").classList.replace("btn", "erase");
-    get("direct").onclick = () => {
-      get("direct").hidden = true;
-      get("delivery").hidden = false;
-      get("reply").focus();
-      const mount = () => {
-        if (!f.isConnected) return;
-        widget = window.turnstile.render(get("challenge"), {
-          sitekey: config.turnstile,
-          action: "enquiry",
-          language: langs[lang],
-          size: "flexible",
-          callback: (value) => {
+    get("delivery").hidden = send.hidden = challenge.hidden = false;
+    mail.className = "erase";
+    utilities.prepend(mail);
+    retry.hidden = true;
+    const mount = () => {
+      if (!f.isConnected) return;
+      try {
+        if (widget != null) window.turnstile.remove(widget);
+        widget = window.turnstile.render(challenge, {
+          sitekey: config.turnstile, action: "enquiry", language: langs[lang],
+          size: challenge.clientWidth < 300 ? "compact" : "flexible", theme: day ? "light" : "dark",
+          callback(value) {
             token = value;
-            get("send").disabled = false;
+            send.disabled = busy;
+            retry.hidden = true;
+            if (status.textContent === unavailable) status.textContent = "";
           },
-          "expired-callback": () => {
-            token = "";
-            get("send").disabled = true;
-          },
-          "error-callback": () => {
-            token = "";
-            get("send").disabled = true;
-            status.textContent = errorText;
-          },
+          "expired-callback": failed, "error-callback": failed, "timeout-callback": failed
         });
-      };
-      if (window.turnstile) mount();
-      else {
-        const script = document.createElement("script");
-        script.src =
-          "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-        script.onload = mount;
-        script.onerror = () => {
-          script.remove();
-          if (!f.isConnected) return;
-          get("direct").hidden = false;
-          get("delivery").hidden = true;
-          get("reply").required = false;
-          status.textContent = errorText;
-        };
-        document.head.append(script);
-      }
+      } catch { failed(); }
     };
-  });
+    retry.onclick = () => enableDirect(config);
+    if (window.turnstile) return mount();
+    if (!challengeReady) challengeReady = new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); challengeReady = null; reject(); };
+      document.head.append(script);
+    });
+    challengeReady.then(mount,failed);
+  }
+  formOptions().then(enableDirect);
   f.onsubmit = async (e) => {
     e.preventDefault();
     if (busy || !valid()) return;
     if (get("delivery").hidden) {
-      if (!get("direct").hidden) get("direct").click();
-      else draft();
+      draft();
       return;
     }
     const reply = get("reply");
     reply.required = true;
     if (!reply.reportValidity() || !token) return;
-    deliveryId ||= crypto.randomUUID();
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(reply.value.trim())) {
+      reply.setCustomValidity(t("Check your email address.|Sprawdź adres e-mail.|Prüfe deine E-Mail-Adresse.|Перевірте адресу електронної пошти."));
+      reply.reportValidity();
+      reply.setCustomValidity("");
+      return;
+    }
+    deliveryId ||= stored(savedKey + "-id", "") || crypto.randomUUID();
+    remember(savedKey + "-id", deliveryId);
     busy = true;
     const lock = [...f.querySelectorAll("button,input,textarea")].filter(
       (x) => !x.disabled,
@@ -935,19 +1022,40 @@ function setupForm(key) {
       });
       if (!response.ok || !(await response.json()).ok) throw Error();
       track("contact_submitted", { topic: key });
-      if (!f.isConnected) return;
+      if (!f.isConnected) {
+        if (stored(savedKey + "-id", "") === deliveryId) {
+          delete drafts[key];
+          remember(savedKey, "null");
+          remember(savedKey + "-id", "");
+        }
+        return;
+      }
       erase();
-      started = false;
-      status.textContent = t(
-        "Accepted for sending.|Przyjęto do wysyłki.|Zum Versand angenommen.|Прийнято до відправлення.",
-      );
+      if (widget != null) window.turnstile.remove(widget);
+      widget = null;
+      f.removeAttribute("aria-labelledby");
+      f.innerHTML = '<div class="receipt" tabindex="-1" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M13 24l8 8 15-17"/></svg><h2>' +
+        t("Message sent|Wiadomość wysłana|Nachricht gesendet|Повідомлення надіслано") +
+        '</h2><p>' + t("Thanks for getting in touch. I’ll reply by email.|Dzięki za kontakt. Odpowiem e-mailem.|Danke für die Nachricht. Ich antworte per E-Mail.|Дякую за звернення. Відповім електронною поштою.") +
+        '</p><button class="btn secondary" type="button">' + t("New message|Nowa wiadomość|Neue Nachricht|Нове повідомлення") + '</button></div>';
+      const dock = el(".quoteDock");
+      if (dock) dock.style.display = "none";
+      if (jump) jump.onclick = () => f.firstElementChild.focus();
+      f.firstElementChild.focus();
+      f.querySelector("button").onclick = () => {
+        if (dock) dock.style.display = "";
+        f.outerHTML = form(d, key === "jobs");
+        setupForm(key);
+        el("#message").focus();
+      };
     } catch {
+      track("contact_failed", {topic:key});
       status.textContent = errorText;
     } finally {
       busy = false;
       token = "";
       lock.forEach((x) => (x.disabled = false));
-      get("send").disabled = true;
+      send.disabled = true;
       if (f.isConnected && widget != null) window.turnstile.reset(widget);
     }
   };
@@ -1031,6 +1139,7 @@ function portfolio() {
     ) +
     cv() +
     anchor(github, "GitHub") +
+    '<button id="dataInfo">' + t("Privacy|Prywatność|Datenschutz|Приватність") + '</button>' +
     "</div></section>" +
     feature() +
     '<section class="workIndex"><div class="between"><h2>' +
@@ -1357,6 +1466,11 @@ function scene() {
   }
   function tick(now) {
     if (!active) return;
+    if (modalOpen) {
+      frame = requestAnimationFrame(tick);
+      last = now;
+      return;
+    }
     const idle =
       !grab &&
       !pressed &&
@@ -1367,7 +1481,7 @@ function scene() {
       !skyMix.busy(now) &&
       !illumination.busy(now);
     const interval =
-      idle && visibleRatio < 0.4 ? 65 : width <= 760
+      idle && (visibleRatio < 0.4 || navigator.connection?.saveData) ? 80 : width <= 760
         ? idle && navigator.connection?.saveData
           ? 47
           : 31

@@ -1,0 +1,31 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from urllib.parse import urlparse
+import os
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROME') or None,args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-sandbox'])
+ p=b.new_page(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True,reduced_motion="no-preference")
+ errors=[]
+ p.on('pageerror',lambda e: errors.append(str(e)))
+ p.set_default_timeout(18000)
+ def serve(route):
+  u=urlparse(route.request.url)
+  assert u.hostname=="test.site",u.hostname
+  if u.path=="/api/config":return route.fulfill(json={})
+  f=Path("."+u.path)
+  if f.is_dir():f=f/"index.html"
+  return route.fulfill(path=f)
+ p.route("https://test.site/**",serve)
+ p.goto('https://test.site/')
+ p.wait_for_selector('.hero.rendered')
+ p.click('.hero .teaser')
+ p.wait_for_selector('.opening59')
+ p.locator('[data-zoom]').first.click()
+ assert '1 / 4' in p.inner_text('.viewer p')
+ p.keyboard.press('ArrowLeft')
+ assert '4 / 4' in p.inner_text('.viewer p')
+ p.keyboard.press('Escape')
+ p.click('header .brand')
+ p.wait_for_selector('.hero.rendered')
+ assert not errors,errors
+ print("Hosted WebGL and PresenceLab viewer passed")

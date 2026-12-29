@@ -1,0 +1,23 @@
+name: Check public website and form availability
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check homepage and contact form without sending email
+        shell: bash
+        run: |
+          set -euo pipefail
+          site=https://starskyworks.com
+          for path in / /contact/ /services/ /portfolio/; do
+            curl -fsS --max-time 12 --retry 2 "$site$path" -o page
+            grep -q 'app.min.js' page
+          done
+          curl -fsS --max-time 12 --retry 2 -D headers -H "Origin: $site" https://starsky-enquiries.sebolsita.workers.dev/api/config -o config
+          grep -iq "^access-control-allow-origin: $site" headers
+          jq -e '.turnstile | type == "string" and length > 0' config >/dev/null
