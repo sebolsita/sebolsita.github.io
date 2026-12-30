@@ -388,11 +388,23 @@ void main(){
   float pixel=1./(ball.z*res.y);
   bool economy=fidelity<.85;
   vec3 resolved=vec3(0.);
+  float power=1.+.052*sin(clock*.96)*(1.-spark)+spark*.54;
   for(int tap=0;tap<4;tap++){
    if(economy&&tap>=2)break;
    vec2 offset=economy?vec2(.24,.28):(tap<2?vec2(.375,.125):vec2(-.125,.375));
    if(tap==1||tap==3)offset=-offset;
-   vec3 ray=vec3(p+offset*pixel,0.);
+   vec2 point=p+offset*pixel;
+   vec3 ray=vec3(point,0.);
+   // The light sits at the origin. Its four cusps taper to zero depth.
+   float radius=length(point);
+   float star=sqrt(abs(point.x))+sqrt(abs(point.y));
+   float profile=1.-smoothstep(.38,.47,star);
+   float front=.068*sqrt(max(0.,1.-pow(star/.47,4.)));
+   vec3 emission=vec3(.12,.64,1.)*profile+vec3(1.)*(1.-smoothstep(.26,.39,star));
+   vec3 haze=vec3(.015,.39,1.)*power*(.92*exp(-radius*10.)+1.3*exp(-star*3.));
+   haze+=vec3(.1,.51,1.)*exp(-min(abs(point.x),abs(point.y))*135.-radius*6.);
+   haze*=1.-smoothstep(.52,.81,radius);
+   vec3 clearRay=glass+emission+haze;
    ray.xz=yaw*ray.xz;ray.yz=pitch*ray.yz;
    vec3 mid=-ray*invAxis,span=bounds*abs(invAxis);
    vec3 lo=mid-span,hi=mid+span;
@@ -423,18 +435,21 @@ void main(){
     // Roll off edge reflections without dimming the polished front.
     float sideWeight=1.-smoothstep(.12,.9,face);
     chrome=mix(chrome,chrome/(.9+.68*chrome)*vec3(.81,.92,1.),sideWeight);
-    resolved+=mix(glass,min(chrome,vec3(1.15)),1.-smoothstep(.0008,aa,closest));
+    // bestT is signed camera depth, positive towards the viewer.
+    // Front metal hides the core. Back metal receives the visible emission.
+    vec3 surface=vec3(point,bestT);
+    float inward=max(0.,dot(normal,-normalize(surface)));
+    chrome+=vec3(.04,.44,1.)*power*inward/(1.+12.*dot(surface,surface));
+    float visible=1.-smoothstep(front-pixel*.5,front+pixel*.5,bestT);
+    vec3 lit=min(chrome,vec3(1.15))+visible*emission;
+    lit+=haze*(1.-smoothstep(-.16,.16,bestT));
+    resolved+=mix(clearRay,lit,1.-smoothstep(.0008,aa,closest));
    }else{
-    resolved+=glass;
+    resolved+=clearRay;
    }
   }
   glass=resolved*(economy?.5:.25);
  }
- float breath=1.+.052*sin(clock*.96)*(1.-spark);
- float r=sqrt(abs(p.x))+sqrt(abs(p.y));
- glass+=vec3(.015,.39,1.)*(breath+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
- glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
- glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
  bg=mix(bg,glass,orbAlpha*smoothstep(0.,clamp(1.35/(ball.z*res.y),.003,.036),1.-d));
  }
  }
