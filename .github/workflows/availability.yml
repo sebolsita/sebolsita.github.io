@@ -34,9 +34,19 @@ jobs:
           curl -fsS --max-time 12 --retry 2 -D headers -H "Origin: $site" https://starsky-enquiries.sebolsita.workers.dev/api/config -o config
           grep -iq "^access-control-allow-origin: $site" headers
           jq -e '.turnstile | type == "string" and length > 0' config >/dev/null
+      - name: Check canonical redirects and published discovery files
+        run: |
+          set -euo pipefail
+          for url in http://starskyworks.com/ https://www.starskyworks.com/ http://www.starskyworks.com/; do
+            echo "$url"
+            curl -sSI --max-time 12 "$url" | grep -Ei '^(HTTP|location:)'
+          done
+          curl -fsSLI --max-time 15 --proto-redir '=https' https://www.starskyworks.com/ -o /dev/null -w '%{url_effective}' | grep -Fx https://starskyworks.com/
+          curl -fsS https://starskyworks.com/robots.txt | grep -F 'Sitemap: https://starskyworks.com/sitemap.xml'
+          curl -fsS https://starskyworks.com/sitemap.xml | grep -o '<loc>' | wc -l
   diagnostics:
     needs: check
-    if: failure()
+    if: failure() || github.event_name == 'push'
     permissions:
       pages: read
     runs-on: ubuntu-latest
