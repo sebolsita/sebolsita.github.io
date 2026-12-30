@@ -34,3 +34,24 @@ jobs:
           curl -fsS --max-time 12 --retry 2 -D headers -H "Origin: $site" https://starsky-enquiries.sebolsita.workers.dev/api/config -o config
           grep -iq "^access-control-allow-origin: $site" headers
           jq -e '.turnstile | type == "string" and length > 0' config >/dev/null
+  diagnostics:
+    needs: check
+    if: failure()
+    permissions:
+      pages: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect public records and HTTPS for both hostnames
+        run: |
+          for name in starskyworks.com www.starskyworks.com; do
+            for type in A AAAA CNAME CAA; do
+              dig +time=3 +tries=1 +noall +answer "$name" "$type"
+            done
+            curl -IsS --max-time 10 "https://$name/" | grep -Ei '^(HTTP|location:|server:)' || true
+          done
+      - name: Inspect Pages domain and certificate state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname,status,https_enforced,https_certificate,source}'
