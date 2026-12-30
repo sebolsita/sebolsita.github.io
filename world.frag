@@ -379,51 +379,63 @@ void main(){
  glass+=vec3(.65,.83,1.)*exp(-length(p-vec2(-.59,.73))*10.);
  // Intersect a crowned, bevelled solid in emblem space, including edge-on views.
  if(d<.86){
-  vec3 ray=vec3(p,0.);
   vec3 axis=vec3(0.,0.,1.);
   mat2 yaw=rot(turn.x),pitch=rot(turn.y);
-  ray.xz=yaw*ray.xz;ray.yz=pitch*ray.yz;
   axis.xz=yaw*axis.xz;axis.yz=pitch*axis.yz;
   vec3 bounds=vec3(.765,.535,.151);
   vec3 invAxis=mix(vec3(-1.),vec3(1.),step(vec3(0.),axis))/max(abs(axis),vec3(.00001));
-  vec3 mid=-ray*invAxis,span=bounds*abs(invAxis);
-  vec3 lo=mid-span,hi=mid+span;
-  float t=min(hi.x,min(hi.y,hi.z));
-  float endT=max(lo.x,max(lo.y,lo.z));
-  float aa=clamp(.65/(ball.z*res.y),.002,.013);
-  float closest=1.,bestT=t;
-  for(int i=0;i<36;i++){
-   if(t<endT)break;
-   vec3 pos=ray+axis*t;
-   float gap=solid(pos);
-   if(gap<closest){closest=gap;bestT=t;}
-   if(gap<.001)break;
-   t-=max(.0025,gap*.84);
+  // Rotated subpixel samples for the procedural emblem only.
+  float pixel=1./(ball.z*res.y);
+  bool economy=fidelity<.85;
+  vec3 resolved=vec3(0.);
+  for(int tap=0;tap<4;tap++){
+   if(economy&&tap>=2)break;
+   vec2 offset=economy?vec2(.24,.28):(tap<2?vec2(.375,.125):vec2(-.125,.375));
+   if(tap==1||tap==3)offset=-offset;
+   vec3 ray=vec3(p+offset*pixel,0.);
+   ray.xz=yaw*ray.xz;ray.yz=pitch*ray.yz;
+   vec3 mid=-ray*invAxis,span=bounds*abs(invAxis);
+   vec3 lo=mid-span,hi=mid+span;
+   float t=min(hi.x,min(hi.y,hi.z));
+   float endT=max(lo.x,max(lo.y,lo.z));
+   float aa=clamp(pixel*(economy?.51:.32),.0016,.011);
+   float closest=1.,bestT=t;
+   for(int i=0;i<36;i++){
+    if(t<endT)break;
+    vec3 pos=ray+axis*t;
+    float gap=solid(pos);
+    if(gap<closest){closest=gap;bestT=t;}
+    if(gap<.001)break;
+    t-=max(.0025,gap*.84);
+   }
+   if(closest<aa){
+    vec3 hit=ray+axis*bestT;
+    vec3 e=vec3(clamp(pixel*.95,.009,.018),0.,0.);
+    vec3 local=vec3(solid(hit+e)-solid(hit-e),solid(hit+e.yxz)-solid(hit-e.yxz),solid(hit+e.zyx)-solid(hit-e.zyx));
+    vec3 normal=normalize(local+axis*.00001);
+    float face=abs(normal.z);
+    normal.xy+=hit.xy*.48*face;
+    normal=normalize(normal);
+    normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
+    vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31;
+    float rim=pow(1.-clamp(normal.z,0.,1.),3.);
+    chrome+=vec3(.62,.78,1.)*(.09+.52*rim+.31*exp(-abs(shape(hit.xy))*104.));
+    // Roll off edge reflections without dimming the polished front.
+    float sideWeight=1.-smoothstep(.12,.9,face);
+    chrome=mix(chrome,chrome/(.9+.68*chrome)*vec3(.81,.92,1.),sideWeight);
+    resolved+=mix(glass,min(chrome,vec3(1.15)),1.-smoothstep(.0008,aa,closest));
+   }else{
+    resolved+=glass;
+   }
   }
-  if(closest<aa){
-   vec3 hit=ray+axis*bestT;
-   vec3 e=vec3(.006,0.,0.);
-   vec3 local=vec3(solid(hit+e)-solid(hit-e),solid(hit+e.yxz)-solid(hit-e.yxz),solid(hit+e.zyx)-solid(hit-e.zyx));
-   vec3 normal=normalize(local+axis*.00001);
-   float face=abs(normal.z);
-   normal.xy+=hit.xy*.48*face;
-   normal=normalize(normal);
-   normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
-   vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31;
-   float rim=pow(1.-clamp(normal.z,0.,1.),3.);
-   chrome+=vec3(.62,.78,1.)*(.09+.52*rim+.31*exp(-abs(shape(hit.xy))*104.));
-   // Roll off edge reflections without dimming the polished front.
-   float sideWeight=1.-smoothstep(.12,.9,face);
-   chrome=mix(chrome,chrome/(.9+.68*chrome)*vec3(.81,.92,1.),sideWeight);
-   glass=mix(glass,chrome,1.-smoothstep(.001,aa,closest));
-  }
+  glass=resolved*(economy?.5:.25);
  }
  float breath=1.+.052*sin(clock*.96)*(1.-spark);
  float r=sqrt(abs(p.x))+sqrt(abs(p.y));
  glass+=vec3(.015,.39,1.)*(breath+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
  glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
  glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
- bg=mix(bg,glass,orbAlpha*smoothstep(0.,.009,1.-d));
+ bg=mix(bg,glass,orbAlpha*smoothstep(0.,clamp(1.35/(ball.z*res.y),.003,.036),1.-d));
  }
  }
  // Keep both wisps inside the visible crop, including ultrawide displays.
