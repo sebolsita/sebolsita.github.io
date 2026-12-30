@@ -30,7 +30,10 @@ let paused =
     "motion",
     matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on",
   ) === "off";
-const t = (str) => str.split("|")[lang] || str.split("|")[0];
+const t = (str) => {
+  const values = str.split("|");
+  return values[lang] || values[0];
+};
 const drafts = {},
   paths = {
     right: "M4 12h16m-6-6 6 6-6 6",
@@ -679,7 +682,9 @@ function formOptions() {
 let analytics = false,
   widget;
 const pendingEvents = [];
+const allowMetrics = navigator.doNotTrack !== "1" && navigator.globalPrivacyControl !== true;
 function track(name, data = {}) {
+  if (!allowMetrics) return;
   const payload = { lang: langs[lang], ...data };
   if (analytics)
     try {
@@ -690,10 +695,11 @@ function track(name, data = {}) {
   else if (pendingEvents.length < 32) pendingEvents.push([name, payload]);
 }
 optionsReady.then((config) => {
-  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true)
+  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || !allowMetrics)
     return;
   const script = document.createElement("script");
   script.src = "https://cloud.umami.is/script.js";
+  script.referrerPolicy = "no-referrer";
   script.dataset.websiteId = config.umami;
   script.dataset.autoTrack = "false";
   script.dataset.excludeSearch = "true";
@@ -2099,7 +2105,13 @@ function localisedBook(k) {
       (n) => (n.src = assets[n.getAttribute("src")] || n.getAttribute("src")),
     );
   content.querySelectorAll("[data-zoom]").forEach((n) => {
-    n.href = n.querySelector("img").src;
+    const image = n.querySelector("img");
+    n.href = image.src;
+    // Keep originals for the viewer. Portable builds may use embedded images.
+    if (hosted && /(^|\/)PresenceLab_slide_0[5-8]\.png$/.test(image.src)) {
+      image.src = image.src.replace(/\.png$/, ".webp");
+      image.decoding = "async";
+    }
   });
   return source.innerHTML;
 }
@@ -2176,20 +2188,35 @@ if (typeof books === "undefined") {
   for (const event of ["pointerover", "focusin", "pointerdown"])
     document.addEventListener(event, warmArticles, { passive: true });
 }
-let renderRevision = 0;
+// Only show progress on a slow article fetch. Ignore abandoned navigations.
+let renderRevision = 0, progressTimer;
+function clearProgress() {
+  clearTimeout(progressTimer);
+  document.getElementById("articleProgress")?.remove();
+}
 function render(same = false) {
+  clearProgress();
   const revision = ++renderRevision;
   if (
     typeof books === "undefined" &&
     articleRoutes.has(pageKey().split("/")[0])
   ) {
     main.setAttribute("aria-busy", "true");
+    progressTimer = setTimeout(() => {
+      if (revision !== renderRevision) return;
+      const status = document.createElement("div");
+      status.id = "articleProgress";
+      status.setAttribute("role", "status");
+      status.textContent = t("Loading projects…|Ładowanie projektów…|Projekte werden geladen…|Завантаження проєктів…");
+      document.body.append(status);
+    }, 240);
     loadArticles().then(
       () => {
         if (revision === renderRevision) render(same);
       },
       () => {
         if (revision === renderRevision) {
+          clearProgress();
           main.removeAttribute("aria-busy");
           const retry = document.createElement("button");
           retry.className = "btn retryLoad";

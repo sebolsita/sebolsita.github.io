@@ -23,9 +23,20 @@ nav a{border:1px solid #ffffff85;padding:12px 22px;min-height:48px;border-radius
 nav a:first-child{background:#ffda91;color:#081828;font-weight:bold}
 a:hover{text-decoration:underline}a:focus-visible{outline:3px solid white;outline-offset:5px}
 @media(max-width:760px){body{background:linear-gradient(#04122244,#041222ec 51%,#041222),url(/sky-small.webp) 65% top/auto 65svh no-repeat #041222;align-content:space-between}main{margin-top:24svh}strong{margin-top:0}nav a{padding:10px 15px}}
+.beacon{position:absolute;pointer-events:none;top:48%;right:17%;width:clamp(150px,17vw,310px);aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 65% 24%,#ffffff57,transparent 23%),radial-gradient(circle at 42% 60%,#0b2440e8,#142d4abc 53%,#a7dfff8c 70%);box-shadow:inset 0 0 15px #e0f6ffba,0 0 38px #82c9ff57}
+.beacon img{width:63%;filter:drop-shadow(0 3px 14px #bdeaff66)}
+.beacon:before,.beacon:after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1px solid #fdfaff61;transform:rotate(-24deg) scaleY(.39)}
+.beacon:after{border-color:transparent transparent #ffda91;inset:-18%}
+@media(prefers-reduced-motion:no-preference){html:not(.still) .beacon img{animation:drift 5s ease-in-out infinite alternate}}
+@keyframes drift{to{transform:translateY(-5%) rotate(-5deg)}}
+@media(min-width:1001px){main{max-width:49vw}}
+@media(max-width:1000px){.beacon{top:12svh;right:9%;width:min(17vw,105px)}main{margin-top:14svh}}
+@media(max-height:540px){.beacon{display:none}main,strong{margin-top:1rem}}
+@media(max-width:480px){body{padding:24px}nav{gap:8px}nav a{font-size:.87rem;padding:10px 13px}h1{overflow-wrap:anywhere}}
 </style></head>
 <body>
 <header><a href="/" aria-label="StarSky Works" style="justify-self:start"><img src="/logo.png" alt="StarSky Works"></a></header>
+<div class="beacon" aria-hidden="true"><img src="/mark.png" alt=""></div>
 <main><strong>404</strong><h1>Page not found</h1>
 <p>This link may be out of date. Try one of these pages.</p>
 <nav><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/services/">Services</a></nav></main>
@@ -35,7 +46,7 @@ pl:["Nie znaleziono strony","Link może być nieaktualny. Wybierz jedną z poni�
 de:["Seite nicht gefunden","Dieser Link ist eventuell veraltet. Hier geht es weiter.","Startseite","Portfolio","Leistungen"],
 uk:["Сторінку не знайдено","Можливо, посилання застаріло. Виберіть одну зі сторінок нижче.","Головна","Портфоліо","Послуги"]};
 let lang=navigator.language.slice(0,2);
-try{lang=sessionStorage.getItem("ss-lang")||lang}catch{}
+try{lang=sessionStorage.getItem("ss-lang")||lang;if(sessionStorage.getItem("ss-motion")==="off")document.documentElement.classList.add("still")}catch{}
 if(Object.hasOwn(copy,lang)){
  document.documentElement.lang=lang;
  document.title=copy[lang][0]+" | StarSky Works";

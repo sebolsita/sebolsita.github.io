@@ -83,3 +83,16 @@ with sync_playwright() as pw:
  p.wait_for_selector('.film',state='detached')
  assert not errors,errors
  print('Contact, retry, draft isolation, 30 layouts, player and analytics passed')
+ # Privacy signals must prevent analytics even if the script could load.
+ for flag in ["globalPrivacyControl","doNotTrack"]:
+  private=b.new_page(reduced_motion="reduce")
+  private.add_init_script("Object.defineProperty(navigator,'"+flag+"',{get:()=>"+("true" if flag=="globalPrivacyControl" else "'1'")+"})")
+  calls=[]
+  private.on("request",lambda req:calls.append(urlparse(req.url).hostname))
+  private.route("**/*",serve)
+  private.goto("https://starskyworks.com/about/")
+  private.wait_for_selector("main h1")
+  assert "cloud.umami.is" not in calls
+  assert private.evaluate("pendingEvents.length===0")
+  private.close()
+ print("Analytics opt-out passed")

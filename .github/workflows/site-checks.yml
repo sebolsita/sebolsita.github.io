@@ -25,6 +25,7 @@ jobs:
           python3 checks/journeys.py
           python3 checks/webgl.py
           python3 checks/layout.py
+          python3 checks/release.py
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/development'
         with:
