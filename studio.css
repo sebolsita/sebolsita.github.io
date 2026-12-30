@@ -2686,3 +2686,8 @@ main form{container-type:inline-size}
 @container(max-width:279px){
  main form .channels .btn{flex-basis:100%!important}
 }
+
+#articleProgress{position:fixed;z-index:300;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:14px 22px;background:#081c30f2;color:#fff;border:1px solid #ffffff50;border-radius:26px;box-shadow:0 6px 24px #020e1d40;font-size: .94rem}
+#articleProgress:before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.75em;border-radius:50%;background:#ffda91;box-shadow:0 0 12px #ffda9199}
+@media(prefers-reduced-motion:no-preference){#articleProgress:before{animation:waitGlow 1s ease-in-out infinite alternate}}
+@keyframes waitGlow{to{opacity:.42}}

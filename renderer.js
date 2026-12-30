@@ -81,8 +81,8 @@ async function createRenderer() {
         0.29 * Math.sin(0.111 * t + 0.5) +
         0.19 * Math.sin(0.239 * t - 1.6),
     );
-    if (!quiet.matches) windTime += dt * (0.69 + 0.87 * gust);
-    const wind = quiet.matches ? 0 : windTime;
+    if (!quiet.matches) windTime += dt * (0.75 + 0.65 * gust);
+    const wind = windTime;
     const exposure =
       (0.69 + 0.21 * Math.sin(t * 0.43) + 0.1 * Math.sin(t * 0.81 + 0.8)) *
       (1 - 0.59 * cover);
@@ -456,15 +456,18 @@ async function createRenderer() {
     progress,
     blend,
     ripple,
+    sampleFrame = true,
   ) {
     if (gl.isContextLost()) return false;
     const desktop = w >= 1200 && !navigator.connection?.saveData;
-    if (dt > 0) {
+    // Ignore scheduled low-power frames and non-animation draws.
+    if (sampleFrame && dt > 0) {
       avg = avg * 0.94 + dt * 60;
-      if (++steps > 36) {
-        if (avg > 49) scale = Math.max(desktop ? 0.72 : 0.56, scale - 0.12);
-        else if (avg < 36) scale = Math.min(1, scale + 0.05);
+      if (++steps >= (avg > 52 ? 36 : 108)) {
+        if (avg > 52) scale = Math.max(desktop ? 0.72 : 0.56, scale - 0.12);
+        else if (avg < 37) scale = Math.min(1, scale + 0.05);
         steps = 0;
+        avg = 40;
       }
     }
     let density =

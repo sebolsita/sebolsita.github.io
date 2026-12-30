@@ -1,0 +1,13 @@
+name = "starsky-enquiries"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+keep_vars = true
+
+[vars]
+PUBLIC_HOST = "starskyworks.com"
+
+[[ratelimits]]
+name = "ENQUIRY_LIMIT"
+namespace_id = "21421"
+simple = { limit = 5, period = 60 }

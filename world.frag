@@ -90,7 +90,7 @@ void main(){
  nearUV.y+=heat*.00085*sin(nearUV.x*185.+weather.x*.8+sin(nearUV.y*212.+clock));
  vec4 disc=distantPlanet(uv-.461*shift);
  // The moving sky fades out before reaching the solar disc.
- float phase=fract(weather.x*.024);
+ float phase=fract(weather.x*.018);
  vec3 skyColor=sampleSky(farUV);
  if(farUV.y<.45){
   vec2 pass=vec2(phase,fract(phase+.5));
@@ -119,7 +119,7 @@ void main(){
   horizonMask*=1.-smoothstep(limit-.019,limit,cliffUV.y);
   horizonMask*=smoothstep(.022,.082,length((cliffUV-vec2(.947,.473))*vec2(1.78,1.)));
   horizonMask*=smoothstep(.0,.034,min(cliffUV.x,1.-cliffUV.x));
-  vec2 flow=fract(weather.x*.025+vec2(0.,.5));
+  vec2 flow=fract(weather.x*.019+vec2(0.,.5));
   vec2 sampleX=cliffUV.x+(flow-.5)*.05;
   float fade=.5-.5*cos(6.2831853*flow.x);
   vec3 horizon=mix(sampleSky(vec2(sampleX.y,cliffUV.y)),sampleSky(vec2(sampleX.x,cliffUV.y)),fade);
@@ -133,7 +133,7 @@ void main(){
  if(nearUV.y>.535 && nearUV.y<.622 && nearUV.x>.49){
   float bankMask=smoothstep(.535,.573,nearUV.y)*(1.-smoothstep(.586,.622,nearUV.y));
   bankMask*=smoothstep(.49,.57,nearUV.x)*(1.-smoothstep(.955,.997,nearUV.x));
-  vec2 drift=fract(weather.x*.029+vec2(0.,.5));
+  vec2 drift=fract(weather.x*.023+vec2(0.,.5));
   vec2 x=nearUV.x+(drift-.5)*.064;
   float blend=.5-.5*cos(6.2831853*drift.x);
   vec3 mist=mix(sampleSky(vec2(x.y,nearUV.y)),sampleSky(vec2(x.x,nearUV.y)),blend);
@@ -159,8 +159,8 @@ void main(){
  float slats=smoothstep(.35,.87,beam);
  bg+=max(vec3(0.),1.-bg)*amber*direct*(.19*rayMask*slats+.105*halo);
  if(nearUV.y>.43 && nearUV.y<.76){
-  float valley=bank(nearUV-vec2(0.,.572),.0034,.17);
-  float gorge=bank((nearUV-vec2(0.,.633))*vec2(1.,.72),.0053,.62);
+  float valley=bank(nearUV-vec2(0.,.572),.0028,.17);
+  float gorge=bank((nearUV-vec2(0.,.633))*vec2(1.,.72),.0042,.62);
   vec3 fogTint=mix(vapor+sun*exposure*.19,vec3(1.,.82,.64),direct*(.32+.54*beam));
   bg=mix(bg,fogTint,(.27*valley+.22*gorge)*(1.+daylight*.14));
  }
@@ -233,11 +233,16 @@ void main(){
  if(orbAlpha>0.){
  bg+=vec3(.39,.75,1.)*max(0.,rings)*.095;
  bg+=mix(vec3(1.,.82,.54),vec3(.40,.81,1.),shade.x)*pulseRing*.42*(1.-stone.a);
- bg+=vec3(.22,.51,.80)*spark*.17*stone.a*exp(-length(pool*vec2(4.,6.)));
+ // Confine the night spill to nearby stone and wet paving.
+ float nearFace=smoothstep(.53,.86,st.y);
+ float bounce=exp(-length(pool*vec2(3.0,4.2)));
+ float wet=clamp(.24+stone.g*1.65,.24,1.);
+ float stoneLight=mix(.17*exp(-length(pool*vec2(4.,6.))),nearFace*wet*bounce*.48,shade.x);
+ bg+=vec3(.22,.51,.80)*spark*orbAlpha*stone.a*stoneLight;
  vec2 footprint=pool*vec2(15.,87.);
  float focusLight=orbAlpha*exp(-dot(footprint,footprint))*water;
  float facets=sin(pool.y*823.+wave*3.+clock*.82+sin(pool.x*117.));
- bg+=vec3(.23,.71,1.)*focusLight*(.12+.19*spark)*(.86+.6*facets);
+ bg+=vec3(.23,.71,1.)*focusLight*(.12+mix(.19,.07,shade.x)*spark)*(.86+.6*facets);
  }
  // Keep warm stone highlights under the blue night grade.
  float cloudShade=density(vec2(cloudUV.x+.12*(uv.y-.6),.96+(uv.y-.61)*.73));
@@ -314,7 +319,7 @@ void main(){
  float d=length(p);
  vec3 gold=mix(vec3(1.,.56,.23),vec3(.42,.7,1.),shade.x);
  float glow=exp(-abs(d-1.)*26.);
- bg+=orbAlpha*glow*gold*(.16+.23*spark);
+ bg+=orbAlpha*glow*gold*(.16+spark*mix(.23,.075,shade.x));
  // Fade in the reflection over a curved, moving strip of water.
  float streak=sin(pool.y*461.+clock*1.35+wave*1.9);
  float x=p.x+wave*.056+streak*.027;
@@ -323,8 +328,13 @@ void main(){
  float fade=smoothstep(-.075,.23,below-.20*x*x+ripple);
  float light=orbAlpha*water*fade*exp(-max(0.,below)*.84)*max(0.,.40+.23*wave);
  light*=(.86+.33*streak)*(1.-stone.a);
- bg+=light*gold*exp(-abs(x)*4.)*(.09+.18*spark);
- bg+=light*(1.+.95*spark)*(vec3(.32,.54,.73)*.57*exp(-abs(abs(x)-.54)*7.)+vec3(.12,.58,1.)*exp(-abs(x)*16.));
+ // The reflected beam widens towards the viewer, away from the horizon.
+ float fore=smoothstep(.62,.95,st.y);
+ float response=spark*mix(1.,.26+1.67*fore,shade.x);
+ float trail=exp(-abs(x)*(3.8-1.6*fore));
+ bg+=vec3(.18,.56,.87)*shade.x*spark*orbAlpha*water*(1.-stone.a)*fore*trail*(.17+.055*wave+.045*streak);
+ bg+=light*gold*exp(-abs(x)*4.)*(.09+.18*response);
+ bg+=light*(1.+.95*response)*(vec3(.32,.54,.73)*.57*exp(-abs(abs(x)-.54)*7.)+vec3(.12,.58,1.)*exp(-abs(x)*16.));
  if(orbAlpha>.003&&d<1.){
  float z=sqrt(1.-d*d);
  vec3 n=vec3(p,z);
@@ -347,7 +357,7 @@ void main(){
  vec3 glass=mix(through*vec3(.65,.78,.92),reflection,.29+.63*fresnel);
  float polish=density(p*2.7+turn*.09);
  glass+=reflection*(.12+.05*(polish-.5)*d);
- glass+=vec3(.04,.44,1.)*spark*exp(-d*5.)*.84;
+ glass+=vec3(.04,.44,1.)*spark*exp(-d*4.4)*(.84+.29*shade.x);
  glass+=metal(n)*(.032+.23*pow(d,6.));
  float edge=pow(d,29.);
  glass+=vec3(.61,.8,1.)*(edge*.88+.32*exp(-abs(d-.937)*120.));
@@ -364,7 +374,7 @@ void main(){
  ray.xz=rot(turn.x)*ray.xz;ray.yz=rot(turn.y)*ray.yz;
  vec3 axis=vec3(0.,0.,1.);
  axis.xz=rot(turn.x)*axis.xz;axis.yz=rot(turn.y)*axis.yz;
- vec2 q=ray.xy-axis.xy*ray.z/(sign(axis.z)*max(abs(axis.z),.045)+.0001);
+ vec2 q=ray.xy-axis.xy*ray.z/((axis.z<0.?-1.:1.)*max(abs(axis.z),.045));
  float f=shape(q);
  if(f<.004){
  vec2 e=vec2(.014,0.);
@@ -375,8 +385,9 @@ void main(){
  vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31+vec3(.9)*exp(-abs(f)*190.);
  glass=mix(glass,chrome,1.-smoothstep(-.003,.004,f));
  }
+ float breath=1.+.052*sin(clock*.96)*(1.-spark);
  float r=sqrt(abs(p.x))+sqrt(abs(p.y));
- glass+=vec3(.015,.39,1.)*(1.+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
+ glass+=vec3(.015,.39,1.)*(breath+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
  glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
  glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
  bg=mix(bg,glass,orbAlpha*smoothstep(0.,.009,1.-d));
@@ -388,8 +399,8 @@ void main(){
   float high=min(.79,.5+.363*scale.y);
   float low=min(.866,.5+.424*scale.y);
   float width=min(1.,scale.y*1.35);
-  float along=bank(vec2(path.x,(path.y-high-.011*sin(path.x*24.+clock*.094))/width),.013,.46);
-  float veil=bank(vec2(path.x*1.4,(path.y-low+.008*sin(path.x*28.-clock*.067))*1.28/width),.006,.12);
+  float along=bank(vec2(path.x,(path.y-high-.011*sin(path.x*24.+clock*.094))/width),.009,.46);
+  float veil=bank(vec2(path.x*1.4,(path.y-low+.008*sin(path.x*28.-clock*.067))*1.28/width),.0048,.12);
   float side=mix(path.x,st.x,move.z);
   float soft=smoothstep(.69,.77,st.y)*(1.-smoothstep(.325,.52,side));
   vec3 mistLight=mix(vapor,sun,.18*exposure*exp(-abs(path.x-.285)*18.));

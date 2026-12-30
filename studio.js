@@ -30,7 +30,10 @@ let paused =
     "motion",
     matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on",
   ) === "off";
-const t = (str) => str.split("|")[lang] || str.split("|")[0];
+const t = (str) => {
+  const values = str.split("|");
+  return values[lang] || values[0];
+};
 const drafts = {},
   paths = {
     right: "M4 12h16m-6-6 6 6-6 6",
@@ -529,7 +532,11 @@ const catalogue = () =>
 let youtubeReady;
 let modalOpen = false;
 new MutationObserver(() => {
-  modalOpen = !!document.querySelector("dialog[open]");
+  const open = !!document.querySelector("dialog[open]");
+  if (open !== modalOpen) {
+    modalOpen = open;
+    document.dispatchEvent(new Event("scenevisibility"));
+  }
 }).observe(document.body,{childList:true});
 function openInfo() {
   const panel = document.createElement("dialog");
@@ -675,7 +682,9 @@ function formOptions() {
 let analytics = false,
   widget;
 const pendingEvents = [];
+const allowMetrics = navigator.doNotTrack !== "1" && navigator.globalPrivacyControl !== true;
 function track(name, data = {}) {
+  if (!allowMetrics) return;
   const payload = { lang: langs[lang], ...data };
   if (analytics)
     try {
@@ -686,10 +695,11 @@ function track(name, data = {}) {
   else if (pendingEvents.length < 32) pendingEvents.push([name, payload]);
 }
 optionsReady.then((config) => {
-  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true)
+  if (!/^[a-f0-9-]{36}$/i.test(config?.umami) || !allowMetrics)
     return;
   const script = document.createElement("script");
   script.src = "https://cloud.umami.is/script.js";
+  script.referrerPolicy = "no-referrer";
   script.dataset.websiteId = config.umami;
   script.dataset.autoTrack = "false";
   script.dataset.excludeSearch = "true";
@@ -1020,6 +1030,11 @@ function setupForm(key) {
         }),
         signal: AbortSignal.timeout(22000),
       });
+      if (response.status === 429) {
+        status.textContent = t("Too many requests. Wait a minute before trying again.|Za dużo zapytań. Spróbuj ponownie za minutę.|Zu viele Anfragen. Bitte in einer Minute erneut versuchen.|Забагато запитів. Спробуйте ще раз за хвилину.");
+        track("contact_limited", {topic:key});
+        return;
+      }
       if (!response.ok || !(await response.json()).ok) throw Error();
       track("contact_submitted", { topic: key });
       if (!f.isConnected) {
@@ -1336,6 +1351,8 @@ function scene() {
     inertia = 0,
     sample = 0;
   let engine = null,
+    autoAngle = 0,
+    resumeAt = 1.8,
     spin = 0,
     lift = 0,
     grab = null,
@@ -1374,13 +1391,13 @@ function scene() {
     if (engine) engine.canvas.style.height = height + "px";
     draw();
   }
-  function draw(dt = 0) {
+  function draw(dt = 0, sampleFrame = false) {
     if (!active) return;
     // Use the original camera response and cap the excursion on wide monitors.
     const desk = width > 760;
     const reach = Math.min(width, height * 1.78, 1800);
-    px = paused ? 0 : dx * reach * (desk ? 0.034 : 0.024);
-    py = paused ? 0 : dy * height * (desk ? 0.022 : 0.012);
+    px = paused ? 0 : dx * reach * (desk ? 0.031 : 0.024);
+    py = paused ? 0 : dy * height * (desk ? 0.018 : 0.012);
     const now = performance.now();
     blend = skyMix.value(now);
     if (enabled)
@@ -1454,23 +1471,20 @@ function scene() {
         py / height,
         clock,
         dt,
-        spin + px * 0.006,
+        spin + autoAngle + px * 0.0045,
         lift + py * 0.009,
         illumination.value(now),
         progress,
         blend,
         paused ? 10 : clock - rippleStart,
+        sampleFrame,
       );
       hero.classList.toggle("rendered", ready);
     }
   }
   function tick(now) {
     if (!active) return;
-    if (modalOpen) {
-      frame = requestAnimationFrame(tick);
-      last = now;
-      return;
-    }
+    if (modalOpen) return;
     const idle =
       !grab &&
       !pressed &&
@@ -1481,13 +1495,8 @@ function scene() {
       !skyMix.busy(now) &&
       !illumination.busy(now);
     const interval =
-      idle && (visibleRatio < 0.4 || navigator.connection?.saveData) ? 80 : width <= 760
-        ? idle && navigator.connection?.saveData
-          ? 47
-          : 31
-        : idle
-          ? 31
-          : 15;
+      idle && (visibleRatio < 0.4 || navigator.connection?.saveData) ? 80 :
+      width <= 760 || idle ? 31 : 15;
     if (now - last > interval) {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
@@ -1507,12 +1516,19 @@ function scene() {
         if (Math.abs(spin) + Math.abs(lift) + Math.abs(inertia) < 0.001)
           spin = lift = inertia = 0;
       }
-      draw(dt);
+      // Ease into a 54 second orbit. Move faster edge-on to keep the mark readable.
+      if (engine && !grab && !pressed && !reduced.matches && clock > resumeAt) {
+        const ramp = Math.min(1, (clock - resumeAt) / 1.3);
+        const speed = (1 - 0.4 * Math.cos(2 * autoAngle)) / Math.sqrt(0.84);
+        autoAngle = (autoAngle + dt * ramp * speed * Math.PI / 27) % (2 * Math.PI);
+      }
+      draw(dt, interval < 60);
     }
     frame = requestAnimationFrame(tick);
   }
   function start() {
     cancelAnimationFrame(frame);
+    if (modalOpen) return;
     if (!paused && visible && !document.hidden && active) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
@@ -1565,6 +1581,11 @@ function scene() {
     if (e && e.pointerId !== grab?.id) return;
     if (!grab && !pressed) return;
     if (!e || e.type !== "pointerup" || e.timeStamp - sample > 80) inertia = 0;
+    if (grab && dragged) {
+      spin += autoAngle;
+      autoAngle = 0;
+      resumeAt = clock + 2.2;
+    }
     grab = null;
     if (paused || document.hidden) spin = lift = inertia = 0;
     hold(false);
@@ -1630,7 +1651,8 @@ function scene() {
   pause.onclick = () => {
     paused = !paused;
     if (paused) {
-      spin = lift = inertia = dx = dy = x = y = 0;
+      autoAngle = spin = lift = inertia = dx = dy = x = y = 0;
+      resumeAt = clock + 1.8;
       release();
     }
     root.classList.toggle("still", paused);
@@ -1868,7 +1890,8 @@ function scene() {
     )
       queueMicrotask(ensureScene);
     if (!visible) {
-      x = y = dx = dy = spin = lift = inertia = 0;
+      x = y = dx = dy = spin = lift = inertia = autoAngle = 0;
+      resumeAt = clock + 1.8;
       cancelHold();
     }
     start();
@@ -1876,6 +1899,7 @@ function scene() {
   observer.observe(hero);
   window.addEventListener("resize", size);
   document.addEventListener("visibilitychange", start);
+  document.addEventListener("scenevisibility", start);
   const cinema = el("#cinema");
   const controls = el(".controls");
   const menu = document.createElement("details");
@@ -1958,6 +1982,7 @@ function scene() {
       hero.classList.remove("booting");
       if (!active || !result) return;
       engine = result;
+      resumeAt = clock + 1.8;
       orb.style.opacity = "";
       hero.querySelector("canvas").replaceWith(engine.canvas);
       engine.canvas.onwebglcontextlost = () => {
@@ -2004,6 +2029,7 @@ function scene() {
     window.removeEventListener("blur", cancelHold);
     screen.orientation?.removeEventListener("change", resetTilt);
     document.removeEventListener("visibilitychange", start);
+    document.removeEventListener("scenevisibility", start);
     redraw = () => {};
   };
 }
@@ -2079,7 +2105,13 @@ function localisedBook(k) {
       (n) => (n.src = assets[n.getAttribute("src")] || n.getAttribute("src")),
     );
   content.querySelectorAll("[data-zoom]").forEach((n) => {
-    n.href = n.querySelector("img").src;
+    const image = n.querySelector("img");
+    n.href = image.src;
+    // Keep originals for the viewer. Portable builds may use embedded images.
+    if (hosted && /(^|\/)PresenceLab_slide_0[5-8]\.png$/.test(image.src)) {
+      image.src = image.src.replace(/\.png$/, ".webp");
+      image.decoding = "async";
+    }
   });
   return source.innerHTML;
 }
@@ -2156,20 +2188,35 @@ if (typeof books === "undefined") {
   for (const event of ["pointerover", "focusin", "pointerdown"])
     document.addEventListener(event, warmArticles, { passive: true });
 }
-let renderRevision = 0;
+// Only show progress on a slow article fetch. Ignore abandoned navigations.
+let renderRevision = 0, progressTimer;
+function clearProgress() {
+  clearTimeout(progressTimer);
+  document.getElementById("articleProgress")?.remove();
+}
 function render(same = false) {
+  clearProgress();
   const revision = ++renderRevision;
   if (
     typeof books === "undefined" &&
     articleRoutes.has(pageKey().split("/")[0])
   ) {
     main.setAttribute("aria-busy", "true");
+    progressTimer = setTimeout(() => {
+      if (revision !== renderRevision) return;
+      const status = document.createElement("div");
+      status.id = "articleProgress";
+      status.setAttribute("role", "status");
+      status.textContent = t("Loading projects…|Ładowanie projektów…|Projekte werden geladen…|Завантаження проєктів…");
+      document.body.append(status);
+    }, 240);
     loadArticles().then(
       () => {
         if (revision === renderRevision) render(same);
       },
       () => {
         if (revision === renderRevision) {
+          clearProgress();
           main.removeAttribute("aria-busy");
           const retry = document.createElement("button");
           retry.className = "btn retryLoad";

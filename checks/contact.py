@@ -26,7 +26,7 @@ with sync_playwright() as pw:
    if u.path=="/api/config":return route.fulfill(json=dict(turnstile="mock"))
    assert u.path=="/api/contact"
    posts.append(route.request.post_data_json)
-   return route.fulfill(status=502 if len(posts)==1 else 200,json=dict(ok=len(posts)>1))
+   return route.fulfill(status={1:502,2:429}.get(len(posts),200),json=dict(ok=len(posts)>2))
   assert u.hostname=="starskyworks.com",u.hostname
   f=root/u.path.lstrip('/')
   if f.is_dir():f=f/"index.html"
@@ -46,8 +46,12 @@ with sync_playwright() as pw:
  p.wait_for_selector("#send:enabled")
  assert p.input_value("#message")=="Local draft 123"
  p.click("#send")
+ p.wait_for_function("window.events.some(x=>x[0]==='contact_limited')")
+ assert p.input_value("#message")=="Local draft 123"
+ p.click("#send")
  p.wait_for_selector('.receipt')
- assert len(posts)==2 and posts[0]['id']==posts[1]['id']
+ assert len(posts)==3 and len({post['id'] for post in posts})==1
+ assert 'reply@example.test' not in p.evaluate("JSON.stringify(window.events)")
  assert p.evaluate("window.events.some(x=>x[0]==='contact_submitted')")
  assert 'Local draft' not in p.evaluate("JSON.stringify(window.events)")
  p.click('.receipt button')
@@ -79,3 +83,16 @@ with sync_playwright() as pw:
  p.wait_for_selector('.film',state='detached')
  assert not errors,errors
  print('Contact, retry, draft isolation, 30 layouts, player and analytics passed')
+ # Privacy signals must prevent analytics even if the script could load.
+ for flag in ["globalPrivacyControl","doNotTrack"]:
+  private=b.new_page(reduced_motion="reduce")
+  private.add_init_script("Object.defineProperty(navigator,'"+flag+"',{get:()=>"+("true" if flag=="globalPrivacyControl" else "'1'")+"})")
+  calls=[]
+  private.on("request",lambda req:calls.append(urlparse(req.url).hostname))
+  private.route("**/*",serve)
+  private.goto("https://starskyworks.com/about/")
+  private.wait_for_selector("main h1")
+  assert "cloud.umami.is" not in calls
+  assert private.evaluate("pendingEvents.length===0")
+  private.close()
+ print("Analytics opt-out passed")
