@@ -2691,3 +2691,31 @@ main form{container-type:inline-size}
 #articleProgress:before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.75em;border-radius:50%;background:#ffda91;box-shadow:0 0 12px #ffda9199}
 @media(prefers-reduced-motion:no-preference){#articleProgress:before{animation:waitGlow 1s ease-in-out infinite alternate}}
 @keyframes waitGlow{to{opacity:.42}}
+
+/* Stack all translations in the same footprint to keep the actions still. */
+.hero .specialties{pointer-events:auto;width:100%;max-width:100%;container-type:inline-size}
+.hero .specialties h1,.hero .summaries{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero .specialties .headline,.hero .summaries p{grid-area:1/1;transition:opacity .32s ease,transform .4s ease,filter .32s;align-self:start}
+.hero h1 .headline{color:inherit}
+.hero h1 .headline em{display:block;color:#ffda99;font-style:normal}
+.hero .summaries p{margin:16px 0 0}
+.specialties [aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(-5px);filter:blur(4px);visibility:hidden;transition-delay:0s}
+.hero .specialties [aria-hidden=false]{transition-delay:.22s}
+.hero .specialties [aria-hidden=true]{transition:opacity .21s,transform .22s,filter .2s,visibility 0s .22s}
+.hero .slideControls{display:flex;width:fit-content;align-items:center;gap:4px;pointer-events:auto;margin:5px 0}
+.hero .slideControls button{width:44px;height:36px;display:grid;align-items:center;justify-items:stretch;position:relative;background:none;color:white;padding:2px;border:0;border-radius:4px}
+.slideControls button:not(.slidePause):before,.slideControls i{content:"";grid-area:1/1;height:3px;background:#ffffff55;border-radius:4px}
+.slideControls button[aria-pressed=true]:before{background:#ffda9980}
+.slideControls i{background:#ffda99;transform-origin:left;transform:scaleX(0)}
+.hero .slideControls .slidePause{justify-items:center;width:36px}
+.hero .slidePause svg{width:15px;height:15px}
+.hero .slideControls + .actions{margin-top:4px}
+@media (max-width:760px){.hero .specialties h1{font-size:min(9vw,54px)}.hero .summaries p{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.hero .specialties [aria-hidden]{transition:none!important;filter:none}}
+.hero .specialties h1 .headline{font-size:min(1em,11.1cqw)}
+:lang(uk) .hero .specialties h1 .headline{font-size:min(1em,10.2cqw)}
+.hero .slideControls button[aria-pressed=true]:before{background:#ffda9990}
+@media (max-height:520px) and (orientation:landscape){
+ .hero .slideControls{margin:0}
+ .hero .summaries p{margin:6px 0}
+}

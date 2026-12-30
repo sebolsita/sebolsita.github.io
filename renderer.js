@@ -384,7 +384,16 @@ async function createRenderer() {
     return layer;
   }
   const landscape = new Image();
-  landscape.src = assets["landscape.webp"];
+  // Choose one pair at startup so the landscape cannot pop during a drag.
+  const detailed = innerWidth >= 1200 && innerWidth * devicePixelRatio >= 2000 &&
+    !navigator.connection?.saveData && (navigator.deviceMemory || 8) >= 4 &&
+    gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 3342;
+  async function loadPlanes(detail) {
+    landscape.src = detail ? "landscape-detail.webp" : assets["landscape.webp"];
+    photo.src = detail ? "world-detail.webp" : assets["world.webp"];
+    await Promise.all([photo.decode(), landscape.decode()]);
+    canvas.dataset.source = detail ? "AI" : "Standard";
+  }
   // A tileable density field shared by both renderers. Only the sampling moves.
   const clouds = cloudField();
   const photo = new Image();
@@ -446,11 +455,14 @@ async function createRenderer() {
     c.fillRect(0, 0, planet.width, planet.height);
   }
 
-  photo.src = assets["world.webp"];
-  await photo.decode();
+
   const badge = new Image();
   badge.src = assets["relief.png"];
-  await Promise.all([landscape.decode(), rings.decode(), badge.decode()]);
+  const planes = loadPlanes(detailed).catch(error=>{
+    if (!detailed) throw error;
+    return loadPlanes(false);
+  });
+  await Promise.all([planes, rings.decode(), badge.decode()]);
   buildPlanet();
   structure = cutArchitecture(photo);
 
@@ -564,6 +576,14 @@ async function createRenderer() {
           vec4 detail=mix(2.*b-a-c,2.*c-b-d,f);
           vec4 value=base+clamp(detail*(.5*f*(1.-f)+.22),-.045,.045);
           value=clamp(value,min(b,c)-.018,max(b,c)+.018);
+          // Bake stone pores once in texture space. Keep the sky and alpha clean.
+          if(axis.y>.5 && ${unit===1 && canvas.dataset.source==="AI" ? "true":"false"} && value.a>.99){
+            vec2 q=gl_FragCoord.xy;
+            float grain=fract(52.982*fract(dot(q,vec2(.06711056,.00583715))))-.5;
+            float contrast=smoothstep(.008,.11,length(b.rgb-c.rgb));
+            float surface=1.-smoothstep(.72,.76,uv.y)*smoothstep(.4,.6,uv.x);
+            value.rgb+=grain*(.008+.024*contrast)*surface;
+          }
           gl_FragColor=vec4(clamp(value.rgb,vec3(0.),vec3(value.a)),value.a);
         }`);
       gl.bindAttribLocation(pass, p, "pos");
@@ -606,7 +626,7 @@ async function createRenderer() {
   let stats;
   function diagnostics() {
     return { ...stats, width:canvas.width, height:canvas.height,
-      texture:canvas.dataset.detail || "1671x941" };
+      texture:(canvas.dataset.detail || "1671x941")+" / "+canvas.dataset.source };
   }
   function paint(
     w,

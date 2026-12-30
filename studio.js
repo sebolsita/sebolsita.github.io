@@ -423,6 +423,68 @@ function jobClosing() {
     "</section>"
   );
 }
+function specialties(){
+  const slides = [
+    ["XR development|Aplikacje XR|XR-Entwicklung|Розробка XR",
+     "& simulations|i symulacje|& Simulationen|та симуляції",
+     "I’m Sebastian. I build VR and mixed reality experiences for Meta Quest in Unity.|Jestem Sebastian. Tworzę w Unity aplikacje VR i MR na Meta Quest.|Ich bin Sebastian und entwickle VR- und Mixed-Reality-Anwendungen für Meta Quest mit Unity.|Я Себастьян. Створюю в Unity застосунки VR і змішаної реальності для Meta Quest."],
+    ["Web development|Strony WWW|Webentwicklung|Веброзробка",
+     "& graphic design|i grafika|& Grafikdesign|та графіка",
+     "I build websites and design logos, brand identities and graphics for print and digital use.|Tworzę strony internetowe, logo, identyfikacje wizualne i materiały do druku.|Ich erstelle Websites und gestalte Logos, Markenauftritte und Drucksachen.|Створюю сайти, логотипи, фірмовий стиль та графіку для друку й інтернету."],
+    ["PC builds & repairs|Budowa i serwis PC|PCs & Reparatur|Збірка й ремонт ПК",
+     "& 3D printing|i druk 3D|& 3D-Druck|та 3D-друк",
+     "I build and repair custom PCs, troubleshoot faults and print parts and prototypes in 3D.|Składam, modernizuję i naprawiam komputery. Drukuję w 3D części i prototypy.|Ich baue und repariere PCs und fertige Bauteile und Prototypen im 3D-Druck.|Збираю, модернізую та ремонтую комп’ютери. Друкую деталі й прототипи на 3D-принтері."]
+  ].map(row=>row.map(t));
+  const state=i=>' aria-hidden="'+!!i+'"';
+  return '<div class="specialties"><h1>'+slides.map(([a,b],i)=>
+    '<span class="headline"'+state(i)+'>'+a+' <em>'+b+'</em></span>').join('')+
+    '</h1><div class="summaries">'+slides.map(([, ,copy],i)=>'<p'+state(i)+'>'+copy+'</p>').join('')+
+    '</div></div><div class="slideControls">'+slides.map(([a,b],i)=>
+    '<button aria-label="'+a+' '+b+'" aria-pressed="'+!i+'"><i></i></button>').join('')+
+    '<button class="slidePause"></button></div>';
+}
+function rotateSpecialties(hero){
+  const area=hero.querySelector('.specialties');
+  const controls=hero.querySelector('.slideControls');
+  const buttons=[...controls.querySelectorAll('button')], toggle=buttons.pop();
+  const titles=area.querySelectorAll('.headline'), lines=area.querySelectorAll('p');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0, progress, hovering=false, reading=false, shown=false, frozen=paused||reduce.matches;
+  const events=new AbortController();
+  const on=(node,event,handler)=>node.addEventListener(event,handler,{signal:events.signal});
+  function sync(){
+    toggle.innerHTML=icon(frozen?'play':'pause');
+    toggle.setAttribute('aria-label',t(frozen?'Resume slides|Wznów slajdy|Fortsetzen|Продовжити':'Pause slides|Wstrzymaj slajdy|Anhalten|Призупинити'));
+    const hold=frozen||hovering||reading||document.hidden||!shown||modalOpen;
+    if(hold) progress.pause();
+    else if(progress.playState!=='running') progress.play();
+  }
+  function show(n){
+    progress?.cancel();
+    index=n;
+    buttons.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===n));
+      titles[i].setAttribute('aria-hidden',String(i!==n));
+      lines[i].setAttribute('aria-hidden',String(i!==n));
+    });
+    progress=buttons[n].firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:n===0?8000:6000,fill:'both'});
+    progress.onfinish=()=>show((index+1)%buttons.length);
+    sync();
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{frozen=true;show(i)});
+  toggle.onclick=()=>{frozen=!frozen;sync()};
+  on(area,'pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;sync()}});
+  on(area,'pointerleave',()=>{hovering=false;sync()});
+  on(area,'pointerdown',()=>{reading=true;sync()});
+  for(const event of ['pointerup','pointercancel']) on(window,event,()=>{if(reading){reading=false;sync()}});
+  on(document,'visibilitychange',sync);
+  on(document,'scenevisibility',sync);
+  on(reduce,'change',()=>{frozen=reduce.matches||paused;sync()});
+  const watch=new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;sync()});
+  show(0);
+  watch.observe(area);
+  return {motion(){frozen=paused||reduce.matches;sync()},destroy(){watch.disconnect();events.abort();progress.onfinish=null;progress.cancel()}};
+}
 function hero() {
   return (
     '<section class="hero"><div class="scenery"><div class="sky"></div><canvas></canvas><div class="shade"></div></div><button class="orb" aria-label="' +
@@ -433,15 +495,8 @@ function hero() {
     mark(
       "Independent studio  /  EU & UK|Niezależne studio  /  UE i UK|Unabhängiges Studio  /  EU & UK|Незалежна студія  /  ЄС і Велика Британія",
     ) +
-    "<h1>" +
-    t(
-      "XR development<span>& simulations</span>|Aplikacje XR<span>i symulacje</span>|XR-Entwicklung<span>& Simulationen</span>|Розробка XR<span>та симуляції</span>",
-    ) +
-    "</h1><p>" +
-    t(
-      "I’m Sebastian. I build VR and mixed reality experiences for Meta Quest in Unity.|Jestem Sebastian. Tworzę w Unity aplikacje VR i MR na Meta Quest.|Ich bin Sebastian und entwickle VR- und Mixed-Reality-Anwendungen für Meta Quest mit Unity.|Я Себастьян. Створюю в Unity застосунки VR і змішаної реальності для Meta Quest.",
-    ) +
-    '</p><div class="actions">' +
+    specialties() +
+    '<div class="actions">' +
     btn("#portfolio", portfolioLink) +
     btn(
       "#services",
@@ -1292,6 +1347,7 @@ function scene() {
     sky = el(".sky"),
     orb = el(".orb"),
     pause = el("#motion");
+  const rotation = rotateSpecialties(hero);
   pause.title = toggleLabel();
   pause.setAttribute("aria-label", pause.title);
   pause.innerHTML = icon(paused ? "play" : "pause");
@@ -1695,6 +1751,7 @@ function scene() {
   };
   pause.onclick = () => {
     paused = !paused;
+    rotation.motion();
     if (paused) {
       autoAngle = spin = lift = inertia = dx = dy = x = y = 0;
       resumeAt = clock + 1.8;
@@ -2052,6 +2109,7 @@ function scene() {
   stop = () => {
     document.removeEventListener("visibilitychange", ensureScene);
     cancelAnimationFrame(bootFrame);
+    rotation.destroy();
     monitor?.remove();
     if (engine) engine.canvas.onwebglcontextlost = null;
     document.removeEventListener("pointerdown", outside);
@@ -2323,6 +2381,10 @@ function render(same = false) {
   const useSnapshot =
     main.hasAttribute("data-snapshot") && k === "home" && !lang;
   main.removeAttribute("data-snapshot");
+  if (useSnapshot && !main.querySelector(".specialties")) {
+    main.querySelector(".copy p").remove();
+    main.querySelector(".copy h1").outerHTML = specialties();
+  }
   if (!useSnapshot)
     main.innerHTML = reading
       ? bookView(k)

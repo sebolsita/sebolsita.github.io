@@ -314,6 +314,12 @@ void main(){
    float path=exp(-abs(dx)*(3.1-1.1*depth));
    float rippleLight=smoothstep(.70,.96,facets+.12*wave)*(.3+.7*sparkle);
    bg+=water*path*direct*amber*rippleLight*.095;
+   // Anisotropic capillary waves break up the warm reflections.
+   if(fidelity>.85 && res.x>=2000.){
+    float fine=sin(ground.y*760.+wave*3.1+clock*.83+sin(ground.x*99.));
+    float crestlet=smoothstep(.56,.99,fine)*smoothstep(.38,.94,facets);
+    bg+=water*path*direct*amber*crestlet*.048;
+   }
    float scattered=path*(.06+.31*crest*(.38+.62*sparkle));
    vec3 sheen=skyGlow*(.082+.11*crest)*(1.-.55*depth)+amber*scattered;
    bg+=max(vec3(0.),1.-bg)*water*direct*sheen;

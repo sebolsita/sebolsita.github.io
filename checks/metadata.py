@@ -33,6 +33,6 @@ for url in urls:
  assert 'name="twitter:image:alt" content="' in page
  assert 'name="twitter:description" content="' in page
  assert 'content="noindex"' not in page
- assert "app.min.js?v=25" in page and "studio.min.css?v=24" in page
+ assert "app.min.js?v=26" in page and "studio.min.css?v=26" in page
  assert 'starsky.productions@protonmail.com' not in page
 print(len(seen),'canonical URLs, structured data and preview cards passed')

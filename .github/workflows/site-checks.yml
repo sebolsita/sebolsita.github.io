@@ -23,6 +23,7 @@ jobs:
           export CHROME="$(command -v google-chrome)"
           test -x "$CHROME"
           python3 checks/contact.py
+          python3 checks/specialties.py
           python3 checks/journeys.py
           python3 checks/webgl.py
           python3 checks/layout.py
