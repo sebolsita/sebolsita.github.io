@@ -430,10 +430,10 @@ function specialties(){
      "I’m Sebastian. I build VR and mixed reality experiences for Meta Quest in Unity.|Jestem Sebastian. Tworzę w Unity aplikacje VR i MR na Meta Quest.|Ich bin Sebastian und entwickle VR- und Mixed-Reality-Anwendungen für Meta Quest mit Unity.|Я Себастьян. Створюю в Unity застосунки VR і змішаної реальності для Meta Quest."],
     ["Web development|Strony WWW|Webentwicklung|Веброзробка",
      "& graphic design|i grafika|& Grafikdesign|та графіка",
-     "I build websites and design logos, brand identities and graphics for print and digital use.|Tworzę strony internetowe, logo, identyfikacje wizualne i materiały do druku.|Ich erstelle Websites und gestalte Logos, Markenauftritte und Drucksachen.|Створюю сайти, логотипи, фірмовий стиль та графіку для друку й інтернету."],
-    ["PC builds & repairs|Budowa i serwis PC|PCs & Reparatur|Збірка й ремонт ПК",
+     "I create websites, brand identities and graphics for print and digital media.|Tworzę strony internetowe, logo, identyfikacje wizualne i materiały do druku.|Ich erstelle Websites und gestalte Logos, Markenauftritte und Drucksachen.|Створюю сайти, логотипи, фірмовий стиль та графіку для друку й інтернету."],
+    ["PC builds & repairs|Budowa i serwis PC|PC-Bau & Service|Збірка й ремонт ПК",
      "& 3D printing|i druk 3D|& 3D-Druck|та 3D-друк",
-     "I build and repair custom PCs, troubleshoot faults and print parts and prototypes in 3D.|Składam, modernizuję i naprawiam komputery. Drukuję w 3D części i prototypy.|Ich baue und repariere PCs und fertige Bauteile und Prototypen im 3D-Druck.|Збираю, модернізую та ремонтую комп’ютери. Друкую деталі й прототипи на 3D-принтері."]
+     "I build custom PCs, diagnose and repair faults, and 3D print parts and prototypes.|Składam, modernizuję i naprawiam komputery. Drukuję w 3D części i prototypy.|Ich baue und repariere PCs und fertige Bauteile und Prototypen im 3D-Druck.|Збираю, модернізую та ремонтую комп’ютери. Друкую деталі й прототипи на 3D-принтері."]
   ].map(row=>row.map(t));
   const state=i=>' aria-hidden="'+!!i+'"';
   return '<div class="specialties"><h1>'+slides.map(([a,b],i)=>
@@ -453,6 +453,7 @@ function rotateSpecialties(hero){
   const events=new AbortController();
   const on=(node,event,handler)=>node.addEventListener(event,handler,{signal:events.signal});
   function sync(){
+    controls.classList.toggle("held",frozen);
     toggle.innerHTML=icon(frozen?'play':'pause');
     toggle.setAttribute('aria-label',t(frozen?'Resume slides|Wznów slajdy|Fortsetzen|Продовжити':'Pause slides|Wstrzymaj slajdy|Anhalten|Призупинити'));
     const hold=frozen||hovering||reading||document.hidden||!shown||modalOpen;
@@ -460,7 +461,7 @@ function rotateSpecialties(hero){
     else if(progress.playState!=='running') progress.play();
   }
   function show(n){
-    progress?.cancel();
+    if(progress){progress.onfinish=null;progress.cancel()}
     index=n;
     buttons.forEach((b,i)=>{
       b.setAttribute('aria-pressed',String(i===n));
@@ -473,6 +474,13 @@ function rotateSpecialties(hero){
   }
   buttons.forEach((b,i)=>b.onclick=()=>{frozen=true;show(i)});
   toggle.onclick=()=>{frozen=!frozen;sync()};
+  on(controls,'keydown',event=>{
+    if(!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const next=(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+    buttons[next].click();
+    buttons[next].focus({preventScroll:true});
+  });
   on(area,'pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;sync()}});
   on(area,'pointerleave',()=>{hovering=false;sync()});
   on(area,'pointerdown',()=>{reading=true;sync()});

@@ -22,6 +22,10 @@ with sync_playwright() as pw:
         assert abs(top-p.locator(".copy .actions").bounding_box()["y"])<1
     buttons.nth(2).click()
     assert "3D printing" in title.text_content()
+    buttons.nth(2).press("ArrowRight")
+    assert title.text_content().startswith("XR")
+    buttons.first.press("ArrowLeft")
+    assert "3D printing" in title.text_content()
     assert p.evaluate("document.querySelector('.slideControls [aria-pressed=true] i').getAnimations()[0].playState")=="paused"
     p.emulate_media(reduced_motion="reduce")
     p.reload()

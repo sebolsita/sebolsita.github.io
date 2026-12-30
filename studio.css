@@ -2705,7 +2705,6 @@ main form{container-type:inline-size}
 .hero .slideControls{display:flex;width:fit-content;align-items:center;gap:4px;pointer-events:auto;margin:5px 0}
 .hero .slideControls button{width:44px;height:36px;display:grid;align-items:center;justify-items:stretch;position:relative;background:none;color:white;padding:2px;border:0;border-radius:4px}
 .slideControls button:not(.slidePause):before,.slideControls i{content:"";grid-area:1/1;height:3px;background:#ffffff55;border-radius:4px}
-.slideControls button[aria-pressed=true]:before{background:#ffda9980}
 .slideControls i{background:#ffda99;transform-origin:left;transform:scaleX(0)}
 .hero .slideControls .slidePause{justify-items:center;width:36px}
 .hero .slidePause svg{width:15px;height:15px}
@@ -2719,3 +2718,11 @@ main form{container-type:inline-size}
  .hero .slideControls{margin:0}
  .hero .summaries p{margin:6px 0}
 }
+/* Keep the selected specialty legible when its timer is paused. */
+.hero .slideControls.held button[aria-pressed=true]:before{background:#ffda99}
+.hero .slideControls button:focus-visible{outline:2px solid #ffda99;outline-offset:1px}
+main[data-snapshot] .slideControls{visibility:hidden}
+@media(pointer:coarse){
+ .hero .slideControls button,.hero .slideControls .slidePause{height:44px;width:44px}
+}
+.still .hero .specialties [aria-hidden]{transition:none;filter:none}
