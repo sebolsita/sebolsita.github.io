@@ -1,3 +1,83 @@
+// Adapt to measured presentation intervals, not a GPU model or user agent.
+// Separate frame pacing from the animation clock so a stall stays measurable.
+function createSceneQuality() {
+  const limits = [921600, 2073600, 3686400, 8294400];
+  const names = ["Low", "Medium", "High", "Ultra"];
+  let settle = 0, level = 1, ceiling = 3, goal = 0, guard = 0, strikes = 0;
+  let worst = 0, elapsed = 0, frames = 0, late = 0, stable = 0, misses = 0;
+  let mean = 0, lockActive = false, dimensions = "";
+  function resetWindow() {
+    worst = frames = elapsed = late = 0;
+  }
+  function suspend() {
+    goal = mean = stable = 0;
+    resetWindow();
+  }
+  function configure(w,h,ratio,save) {
+    const key = w+"x"+h+"@"+ratio+"/"+save;
+    if (dimensions === key) return;
+    dimensions = key;
+    const pixels = w*h*Math.min(1.6,ratio)**2;
+    const next = save ? 0 : w < 1200 ? 2 : pixels <= limits[2] ? 2 : 3;
+    if (next !== ceiling) {
+      lockActive = false;
+      strikes = guard = 0;
+    }
+    ceiling = next;
+    level = Math.min(level, ceiling);
+    suspend();
+  }
+  function sample(ms, fps) {
+    if (fps !== goal) {
+      suspend();
+      goal = fps;
+      return;
+    }
+    if (!fps || ms <= 0) return;
+    const target = 1000/fps;
+    elapsed += ms;
+    frames++;
+    worst = Math.max(worst, ms);
+    if (ms > target*1.55) { late++; misses++; }
+    if (elapsed < 600 && !(frames >= 3 && elapsed > 210 && late === frames)) return;
+    mean = elapsed / frames;
+    // Ignore intentional background throttling. Require several late frames.
+    if (fps >= 30) {
+      guard = Math.max(0, guard-elapsed);
+      const settling = settle > 0;
+      settle = Math.max(0,settle-elapsed);
+      // Trim one stall for adaptation only. Keep real timing in diagnostics.
+      const sustained = (elapsed-worst)/Math.max(1,frames-1);
+      if (frames >= 3 && sustained > target*1.22) {
+        stable = 0;
+        if (!settling && level > 0) {
+          level--;
+          settle = 500;
+          strikes = Math.min(4, strikes+1);
+          guard = 5000 * strikes;
+          if (fps === 60) lockActive = true;
+        }
+      } else if (mean <= target*1.08 && late <= frames*.29 && !guard &&
+                 (!lockActive || fps === 60)) {
+        stable += elapsed;
+        if (stable >= (level === 2 ? 7500 : 4000) && level < ceiling) {
+          level++;
+          stable = 0;
+          guard = 2000;
+        }
+      } else stable = 0;
+    }
+    resetWindow();
+  }
+  function settings(w,h,ratio,save,still) {
+    const index = still ? ceiling : level;
+    const budget = save ? 460000 : w < 1200 ? [500000,1050000,1480000][index] : limits[index];
+    const density = Math.min(1.6, ratio, Math.sqrt(budget/(w*h)));
+    return {level:index,name:names[index],density,aa:index >= 2 ? 4 : 2,
+      goal,mean,misses};
+  }
+  return {configure,sample,settings,suspend};
+}
 function cloudField() {
   const tile = document.createElement("canvas");
   tile.width = tile.height = 256;
@@ -50,7 +130,7 @@ async function createRenderer() {
   const gl = canvas.getContext("webgl", {
     antialias: false,
     alpha: false,
-    powerPreference: "low-power",
+    powerPreference: innerWidth >= 1200 && !navigator.connection?.saveData ? "default" : "low-power",
   });
   if (!gl) return null;
   function cameraFrame(w, h) {
@@ -436,9 +516,98 @@ async function createRenderer() {
     crop = u("crop"),
     weather = u("weather");
 
-  let scale = 1,
-    avg = 30,
-    steps = 0;
+  // Reconstruct each background plane once. No extra texture reads in the
+  // animation loop. The two separable passes use premultiplied RGBA.
+  const textureLimit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const viewportLimit = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  const detailCapable = textureLimit >= 3342 && viewportLimit[0] >= 3342 &&
+    viewportLimit[1] >= 1882 && (navigator.deviceMemory || 8) >= 4;
+  let detailStage = 0, healthyFrames = 0;
+  function refinePlane(unit) {
+    const target = gl.TEXTURE_2D, fb = gl.FRAMEBUFFER;
+    const pass = gl.createProgram(), frame = gl.createFramebuffer();
+    const temporary = gl.createTexture(), output = gl.createTexture();
+    if (!pass || !frame || !temporary || !output) {
+      gl.deleteTexture(temporary);
+      gl.deleteTexture(output);
+      gl.deleteFramebuffer(frame);
+      gl.deleteProgram(pass);
+      return false;
+    }
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    const original = gl.getParameter(gl.TEXTURE_BINDING_2D);
+    let ok = false;
+    try {
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(pass, shader);
+        gl.deleteShader(shader);
+      }
+      compile(gl.VERTEX_SHADER, "attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}");
+      compile(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        uniform sampler2D source;
+        uniform vec2 size,axis;
+        void main(){
+          vec2 src=gl_FragCoord.xy*(1.-axis*.5)-.5;
+          float f=fract(dot(src,axis));
+          vec2 stepUV=axis/size;
+          vec2 uv=(src+.5)/size-f*stepUV;
+          vec4 a=texture2D(source,uv-stepUV);
+          vec4 b=texture2D(source,uv);
+          vec4 c=texture2D(source,uv+stepUV);
+          vec4 d=texture2D(source,uv+2.*stepUV);
+          // Cubic interpolation with a bounded high-frequency boost.
+          vec4 base=mix(b,c,f);
+          vec4 detail=mix(2.*b-a-c,2.*c-b-d,f);
+          vec4 value=base+clamp(detail*(.5*f*(1.-f)+.22),-.045,.045);
+          value=clamp(value,min(b,c)-.018,max(b,c)+.018);
+          gl_FragColor=vec4(clamp(value.rgb,vec3(0.),vec3(value.a)),value.a);
+        }`);
+      gl.bindAttribLocation(pass, p, "pos");
+      gl.linkProgram(pass);
+      if (!gl.getProgramParameter(pass, gl.LINK_STATUS)) return false;
+      gl.useProgram(pass);
+      gl.uniform1i(gl.getUniformLocation(pass, "source"), unit);
+      gl.bindFramebuffer(fb, frame);
+      for (const horizontal of [true,false]) {
+        const h = horizontal ? 941 : 1882;
+        gl.bindTexture(target, horizontal ? temporary : output);
+        gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(target,0,gl.RGBA,3342,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+        gl.framebufferTexture2D(fb,gl.COLOR_ATTACHMENT0,target,horizontal ? temporary : output,0);
+        if (gl.checkFramebufferStatus(fb) !== gl.FRAMEBUFFER_COMPLETE) return false;
+        gl.bindTexture(target, horizontal ? original : temporary);
+        gl.uniform2f(gl.getUniformLocation(pass,"size"),horizontal ? 1671 : 3342,941);
+        gl.uniform2f(gl.getUniformLocation(pass,"axis"),horizontal ? 1 : 0,horizontal ? 0 : 1);
+        gl.viewport(0,0,3342,h);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+      }
+      ok = gl.getError() === gl.NO_ERROR;
+      return ok;
+    } catch {
+      return false;
+    } finally {
+      gl.bindFramebuffer(fb,null);
+      gl.deleteFramebuffer(frame);
+      gl.deleteTexture(temporary);
+      gl.bindTexture(target,ok ? output : original);
+      gl.deleteTexture(ok ? original : output);
+      gl.useProgram(prog);
+      gl.deleteProgram(pass);
+      gl.viewport(0,0,canvas.width,canvas.height);
+    }
+  }
+  const quality = createSceneQuality();
+  let stats;
+  function diagnostics() {
+    return { ...stats, width:canvas.width, height:canvas.height,
+      texture:canvas.dataset.detail || "1671x941" };
+  }
   function paint(
     w,
     h,
@@ -456,28 +625,33 @@ async function createRenderer() {
     progress,
     blend,
     ripple,
-    sampleFrame = true,
+    target = 0,
+    intervalMs = 0,
   ) {
     if (gl.isContextLost()) return false;
-    const desktop = w >= 1200 && !navigator.connection?.saveData;
-    // Ignore scheduled low-power frames and non-animation draws.
-    if (sampleFrame && dt > 0) {
-      avg = avg * 0.94 + dt * 60;
-      if (++steps >= (avg > 52 ? 36 : 108)) {
-        if (avg > 52) scale = Math.max(desktop ? 0.72 : 0.56, scale - 0.12);
-        else if (avg < 37) scale = Math.min(1, scale + 0.05);
-        steps = 0;
-        avg = 40;
+    const save = !!navigator.connection?.saveData;
+    quality.configure(w,h,ratio,save);
+    if (target) quality.sample(intervalMs,target);
+    stats = quality.settings(w,h,ratio,save,paused);
+    const scale = stats.aa === 4 ? 1 : .75;
+    // Upgrade the layers during stable idle frames, never mid-drag.
+    if (w >= 1200 && w * ratio >= 2000 && !save && detailCapable &&
+        stats.level >= 2 && detailStage < 2) {
+      healthyFrames = target === 30 && intervalMs < 46 ? healthyFrames+1 : 0;
+      if (paused || (target === 30 && healthyFrames >= 30)) {
+        do {
+          if (!refinePlane(1-detailStage)) {
+            detailStage = 3;
+            break;
+          }
+          detailStage++;
+          canvas.dataset.detail = detailStage === 2 ? "3342x1882" : "foreground";
+        } while (paused && detailStage < 2);
+        healthyFrames = 0;
       }
-    }
-    let density =
-      Math.min(
-        ratio,
-        Math.sqrt(
-          (navigator.connection?.saveData ? 460000 : desktop ? 5200000 : 1480000) / (w * h),
-        ),
-        1.6,
-      ) * scale;
+    } else healthyFrames = 0;
+    let density = stats.density;
+    density = Math.min(density, viewportLimit[0] / w, viewportLimit[1] / h);
     const W = Math.round(w * density),
       H = Math.round(h * density);
     if (canvas.width !== W || canvas.height !== H) {
@@ -511,5 +685,5 @@ async function createRenderer() {
     },
     { once: true },
   );
-  return { canvas, paint };
+  return { canvas, paint, diagnostics, suspend:quality.suspend };
 }

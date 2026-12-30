@@ -1306,6 +1306,9 @@ function scene() {
     dy = 0,
     frame = 0,
     last = 0,
+    nextFrame = 0,
+    rate = 0,
+    activeUntil = 0,
     clock = 0,
     visible = true,
     active = true;
@@ -1391,7 +1394,34 @@ function scene() {
     if (engine) engine.canvas.style.height = height + "px";
     draw();
   }
-  function draw(dt = 0, sampleFrame = false) {
+  const monitor = new URLSearchParams(location.search).get("debug")==="1"
+    ? document.createElement("pre") : null;
+  let reportAt = 0;
+  if (monitor) {
+    monitor.id = "sceneStats";
+    monitor.setAttribute("aria-hidden","true");
+    monitor.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:5000;pointer-events:none;background:#031121e8;color:#fff;border:1px solid #fff4;border-radius:12px;padding:12px;margin:0;font:12px/1.5 monospace;white-space:pre";
+    document.body.append(monitor);
+  }
+  function report(now,force=false) {
+    if (!monitor || (!force && now < reportAt)) return;
+    reportAt = now + 350;
+    if (!engine) {
+      monitor.textContent = "StarSky / WebGL inactive";
+      return;
+    }
+    const s = engine.diagnostics();
+    const stopped = paused || !visible || document.hidden || modalOpen;
+    const timing = stopped ? "Paused" : !s.mean ? "Measuring..." :
+      (1000/s.mean).toFixed(1)+" / "+s.goal+" FPS  "+s.mean.toFixed(1)+" ms";
+    monitor.textContent = [
+      "StarSky / "+s.name+"   S AA "+s.aa+"x",timing,
+      "Render    "+s.width+"x"+s.height,
+      "Textures  "+s.texture,
+      "Late frames  "+s.misses,
+    ].join("\n");
+  }
+  function draw(dt = 0, target = 0, intervalMs = 0) {
     if (!active) return;
     // Use the original camera response and cap the excursion on wide monitors.
     const desk = width > 760;
@@ -1477,9 +1507,11 @@ function scene() {
         progress,
         blend,
         paused ? 10 : clock - rippleStart,
-        sampleFrame,
+        target,
+        intervalMs,
       );
       hero.classList.toggle("rendered", ready);
+      report(now, !target && paused);
     }
   }
   function tick(now) {
@@ -1494,11 +1526,19 @@ function scene() {
       !lift &&
       !skyMix.busy(now) &&
       !illumination.busy(now);
-    const interval =
-      idle && (visibleRatio < 0.4 || navigator.connection?.saveData) ? 80 :
-      width <= 760 || idle ? 31 : 15;
-    if (now - last > interval) {
-      const dt = Math.min(0.1, (now - last) / 1000);
+    if (!idle) activeUntil = now+650;
+    const wanted = idle && (visibleRatio < .4 || navigator.connection?.saveData) ?
+      12 : now < activeUntil && !navigator.connection?.saveData ? 60 : 30;
+    const period = 1000/wanted;
+    if (wanted !== rate) {
+      rate = wanted;
+      nextFrame = Math.min(nextFrame,last+period);
+    }
+    // Carry fractional deadlines over on 75, 120 and 144 Hz displays.
+    if (now+.65 >= nextFrame) {
+      const elapsed = now-last;
+      const dt = Math.min(.1,elapsed/1000);
+      nextFrame = now-nextFrame >= period ? now+period : nextFrame+period;
       last = now;
       clock += dt;
       // Fixed time constants keep the same response across frame rates.
@@ -1519,18 +1559,23 @@ function scene() {
       // Ease into a 54 second orbit. Move faster edge-on to keep the mark readable.
       if (engine && !grab && !pressed && !reduced.matches && clock > resumeAt) {
         const ramp = Math.min(1, (clock - resumeAt) / 1.3);
-        const speed = (1 - 0.4 * Math.cos(2 * autoAngle)) / Math.sqrt(0.84);
+        const speed = (1 - 0.12 * Math.cos(2 * autoAngle)) / Math.sqrt(0.9856);
         autoAngle = (autoAngle + dt * ramp * speed * Math.PI / 27) % (2 * Math.PI);
       }
-      draw(dt, interval < 60);
+      draw(dt, rate, elapsed);
     }
     frame = requestAnimationFrame(tick);
   }
   function start() {
     cancelAnimationFrame(frame);
+    engine?.suspend();
+    rate = 0;
+    reportAt = 0;
+    if (engine && monitor && (paused || !visible || document.hidden || modalOpen)) report(performance.now(),true);
     if (modalOpen) return;
     if (!paused && visible && !document.hidden && active) {
       last = performance.now();
+      nextFrame = last+1000/60;
       frame = requestAnimationFrame(tick);
     } else refreshLight();
   }
@@ -1980,7 +2025,9 @@ function scene() {
     startedScene = true;
     return getRenderer().then((result) => {
       hero.classList.remove("booting");
-      if (!active || !result) return;
+      if (!active) return;
+      if (!result) return report(performance.now(),true);
+      result.suspend();
       engine = result;
       resumeAt = clock + 1.8;
       orb.style.opacity = "";
@@ -1988,6 +2035,7 @@ function scene() {
       engine.canvas.onwebglcontextlost = () => {
         hero.classList.remove("rendered");
         engine = null;
+        report(performance.now(),true);
         landscapeEngine = null;
       };
       size();
@@ -2004,6 +2052,7 @@ function scene() {
   stop = () => {
     document.removeEventListener("visibilitychange", ensureScene);
     cancelAnimationFrame(bootFrame);
+    monitor?.remove();
     if (engine) engine.canvas.onwebglcontextlost = null;
     document.removeEventListener("pointerdown", outside);
     document.removeEventListener("focusin", outside);

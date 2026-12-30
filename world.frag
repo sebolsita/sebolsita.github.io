@@ -54,6 +54,13 @@ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 float shape(vec2 q){
  return (texture2D(emblem,.5+q*vec2(.5,-.5)).r*255.-128.)/1280.;
 }
+// Rounded intersection of the original signed outline and a curved depth band.
+float solid(vec3 p){
+ float profile=shape(p.xy);
+ float depth=abs(p.z-.060+.205*p.x*p.x)-.079;
+ float fillet=max(.031-abs(profile-depth),0.);
+ return max(profile,depth)+fillet*fillet/.124;
+}
 vec3 metal(vec3 n){
  float v=dot(n,normalize(vec3(.4,.8,.25)));
  vec3 warm=mix(vec3(1.,.64,.35),vec3(.56,.78,1.),shade.x);
@@ -370,27 +377,80 @@ void main(){
  glass+=gold*exp(-length(highlight)*12.)*(.46+2.1*exposure);
  glass+=sun*pow(max(0.,dot(n,normalize(vec3(.82,.45,.36)))),60.)*exposure*.62;
  glass+=vec3(.65,.83,1.)*exp(-length(p-vec2(-.59,.73))*10.);
- vec3 ray=vec3(p,0.);
- ray.xz=rot(turn.x)*ray.xz;ray.yz=rot(turn.y)*ray.yz;
- vec3 axis=vec3(0.,0.,1.);
- axis.xz=rot(turn.x)*axis.xz;axis.yz=rot(turn.y)*axis.yz;
- vec2 q=ray.xy-axis.xy*ray.z/((axis.z<0.?-1.:1.)*max(abs(axis.z),.045));
- float f=shape(q);
- if(f<.004){
- vec2 e=vec2(.014,0.);
- vec2 slope=vec2(shape(q+e)-shape(q-e),shape(q+e.yx)-shape(q-e.yx));
- vec2 g=slope/max(.027,length(slope));
- vec3 normal=normalize(vec3(g*exp(f*16.)+q*.53,.36));
- normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
- vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31+vec3(.9)*exp(-abs(f)*190.);
- glass=mix(glass,chrome,1.-smoothstep(-.003,.004,f));
+ // Intersect a crowned, bevelled solid in emblem space, including edge-on views.
+ if(d<.86){
+  vec3 axis=vec3(0.,0.,1.);
+  mat2 yaw=rot(turn.x),pitch=rot(turn.y);
+  axis.xz=yaw*axis.xz;axis.yz=pitch*axis.yz;
+  vec3 bounds=vec3(.765,.535,.151);
+  vec3 invAxis=mix(vec3(-1.),vec3(1.),step(vec3(0.),axis))/max(abs(axis),vec3(.00001));
+  // Rotated subpixel samples for the procedural emblem only.
+  float pixel=1./(ball.z*res.y);
+  bool economy=fidelity<.85;
+  vec3 resolved=vec3(0.);
+  float power=1.+.052*sin(clock*.96)*(1.-spark)+spark*.54;
+  for(int tap=0;tap<4;tap++){
+   if(economy&&tap>=2)break;
+   vec2 offset=economy?vec2(.24,.28):(tap<2?vec2(.375,.125):vec2(-.125,.375));
+   if(tap==1||tap==3)offset=-offset;
+   vec2 point=p+offset*pixel;
+   vec3 ray=vec3(point,0.);
+   // The light sits at the origin. Its four cusps taper to zero depth.
+   float radius=length(point);
+   float star=sqrt(abs(point.x))+sqrt(abs(point.y));
+   float profile=1.-smoothstep(.38,.47,star);
+   float front=.068*sqrt(max(0.,1.-pow(star/.47,4.)));
+   vec3 emission=vec3(.12,.64,1.)*profile+vec3(1.)*(1.-smoothstep(.26,.39,star));
+   vec3 haze=vec3(.015,.39,1.)*power*(.92*exp(-radius*10.)+1.3*exp(-star*3.));
+   haze+=vec3(.1,.51,1.)*exp(-min(abs(point.x),abs(point.y))*135.-radius*6.);
+   haze*=1.-smoothstep(.52,.81,radius);
+   vec3 clearRay=glass+emission+haze;
+   ray.xz=yaw*ray.xz;ray.yz=pitch*ray.yz;
+   vec3 mid=-ray*invAxis,span=bounds*abs(invAxis);
+   vec3 lo=mid-span,hi=mid+span;
+   float t=min(hi.x,min(hi.y,hi.z));
+   float endT=max(lo.x,max(lo.y,lo.z));
+   float aa=clamp(pixel*(economy?.51:.32),.0016,.011);
+   float closest=1.,bestT=t;
+   for(int i=0;i<36;i++){
+    if(t<endT)break;
+    vec3 pos=ray+axis*t;
+    float gap=solid(pos);
+    if(gap<closest){closest=gap;bestT=t;}
+    if(gap<.001)break;
+    t-=max(.0025,gap*.84);
+   }
+   if(closest<aa){
+    vec3 hit=ray+axis*bestT;
+    vec3 e=vec3(clamp(pixel*.95,.009,.018),0.,0.);
+    vec3 local=vec3(solid(hit+e)-solid(hit-e),solid(hit+e.yxz)-solid(hit-e.yxz),solid(hit+e.zyx)-solid(hit-e.zyx));
+    vec3 normal=normalize(local+axis*.00001);
+    float face=abs(normal.z);
+    normal.xy+=hit.xy*.48*face;
+    normal=normalize(normal);
+    normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
+    vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31;
+    float rim=pow(1.-clamp(normal.z,0.,1.),3.);
+    chrome+=vec3(.62,.78,1.)*(.09+.52*rim+.31*exp(-abs(shape(hit.xy))*104.));
+    // Roll off edge reflections without dimming the polished front.
+    float sideWeight=1.-smoothstep(.12,.9,face);
+    chrome=mix(chrome,chrome/(.9+.68*chrome)*vec3(.81,.92,1.),sideWeight);
+    // bestT is signed camera depth, positive towards the viewer.
+    // Front metal hides the core. Back metal receives the visible emission.
+    vec3 surface=vec3(point,bestT);
+    float inward=max(0.,dot(normal,-normalize(surface)));
+    chrome+=vec3(.04,.44,1.)*power*inward/(1.+12.*dot(surface,surface));
+    float visible=1.-smoothstep(front-pixel*.5,front+pixel*.5,bestT);
+    vec3 lit=min(chrome,vec3(1.15))+visible*emission;
+    lit+=haze*(1.-smoothstep(-.16,.16,bestT));
+    resolved+=mix(clearRay,lit,1.-smoothstep(.0008,aa,closest));
+   }else{
+    resolved+=clearRay;
+   }
+  }
+  glass=resolved*(economy?.5:.25);
  }
- float breath=1.+.052*sin(clock*.96)*(1.-spark);
- float r=sqrt(abs(p.x))+sqrt(abs(p.y));
- glass+=vec3(.015,.39,1.)*(breath+spark*.54)*(.92*exp(-d*10.)+1.3*exp(-r*3.));
- glass+=vec3(.12,.64,1.)*(1.-smoothstep(.38,.47,r))+vec3(1.)*(1.-smoothstep(.26,.39,r));
- glass+=vec3(.1,.51,1.)*exp(-min(abs(p.x),abs(p.y))*135.-d*6.);
- bg=mix(bg,glass,orbAlpha*smoothstep(0.,.009,1.-d));
+ bg=mix(bg,glass,orbAlpha*smoothstep(0.,clamp(1.35/(ball.z*res.y),.003,.036),1.-d));
  }
  }
  // Keep both wisps inside the visible crop, including ultrawide displays.

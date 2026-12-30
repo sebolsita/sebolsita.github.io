@@ -18,6 +18,8 @@ with sync_playwright() as pw:
  p.route("https://test.site/**",serve)
  p.goto('https://test.site/')
  p.wait_for_selector('.hero.rendered')
+ assert not p.locator('#sceneStats').count()
+ assert not p.locator('.hero canvas').get_attribute('data-detail')
  p.click('.hero .teaser')
  p.wait_for_selector('.opening59')
  p.locator('[data-zoom]').first.click()
@@ -34,9 +36,18 @@ with sync_playwright() as pw:
   desktop=b.new_page(viewport=dict(width=1440,height=900))
   desktop.route("https://test.site/**",serve)
   desktop.add_init_script("sessionStorage.setItem('ss-theme','night');sessionStorage.setItem('ss-motion','off')")
-  desktop.goto("https://test.site/")
+  desktop.goto("https://test.site/?debug=1")
   desktop.wait_for_selector(".hero.rendered")
-  desktop.screenshot(path="preview/night.png")
+  desktop.screenshot(style="#sceneStats{display:none}",path="preview/night.png")
   desktop.locator(".orb").hover(force=True)
   desktop.wait_for_timeout(900)
-  desktop.screenshot(path="preview/night-hover.png")
+  desktop.screenshot(style="#sceneStats{display:none}",path="preview/night-hover.png")
+
+  desktop.set_viewport_size(dict(width=2560,height=1440))
+  desktop.wait_for_function("""()=>{
+    const canvas=document.querySelector('.hero canvas');
+    return canvas.width===2560 && canvas.height===1440 &&
+      canvas.dataset.detail==="3342x1882" && !canvas.getContext("webgl").isContextLost();
+  }""",timeout=90000)
+  desktop.wait_for_function("""()=>{const t=document.querySelector("#sceneStats")?.textContent;return t?.includes("Paused") && t.includes("2560x1440") && t.includes("3342x1882")}""")
+  print("QHD viewport and reconstructed layers passed")
