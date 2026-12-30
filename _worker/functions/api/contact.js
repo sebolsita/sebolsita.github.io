@@ -1,5 +1,5 @@
 const topics={xr:"XR and simulations",games:"Game development",web:"Website",design:"Graphic design",print:"3D printing",build:"PC build",repair:"PC service",contact:"Project",jobs:"Recruitment"}
-const result=status=>Response.json({ok:status===200},{status,headers:{"Cache-Control":"no-store"}})
+const result=status=>Response.json({ok:status===200},{status,headers:{"Cache-Control":"no-store",...(status===429?{"Retry-After":"60"}:{})}})
 export async function onRequestPost({env,request,siteHost}){
   const url=siteHost ? new URL("https://"+siteHost) : new URL(request.url)
   if(request.headers.get("Origin")!==url.origin || url.hostname!==env.PUBLIC_HOST)return result(403)

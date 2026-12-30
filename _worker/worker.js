@@ -18,6 +18,9 @@ export default {
       return new Response(null,{status:204,headers});
     }
     if (method !== request.method) return new Response(null,{status:405,headers});
+    // Fail closed on the Worker if Cloudflare did not supply the limiter or client address.
+    if (method === "POST" && (!env.ENQUIRY_LIMIT?.limit || !request.headers.get("CF-Connecting-IP")))
+      return new Response(null,{status:503,headers});
     const context = {env, request, siteHost:env.PUBLIC_HOST};
     const response = method === "GET" ? onRequestGet(context) : await onRequestPost(context);
     for(const [key,value] of Object.entries(headers)) response.headers.set(key,value);

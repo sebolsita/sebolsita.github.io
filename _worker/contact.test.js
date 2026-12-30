@@ -55,7 +55,14 @@ test("Worker only accepts the configured frontend and verifies its hostname",asy
   assert.equal((await (await call("config","GET")).json()).turnstile,"public")
   const data=JSON.stringify(body)
   t.mock.method(globalThis,"fetch",async u=>Response.json(u.includes("siteverify")?{success:true,action:"enquiry",hostname:"example.test"}:{id:"mock"}))
-  const result=await call("contact","POST",{body:data,headers:{...headers,"content-length":Buffer.byteLength(data)}})
+  const init={body:data,headers:{...headers,"content-length":Buffer.byteLength(data)}}
+  assert.equal((await call("contact","POST",init)).status,503)
+  const limited={...env,ENQUIRY_LIMIT:{limit:async()=>({success:true})}}
+  const submit=()=>worker.fetch(new Request(url+"contact",{...init,method:"POST"}),limited)
+  assert.equal((await submit()).status,503)
+  init.headers["CF-Connecting-IP"]="192.0.2.1"
+  assert.equal((await call("contact","POST",init)).status,503)
+  const result=await submit()
   assert.equal(result.status,200)
 })
 test("Stop verified bursts before sending and keep form contents out of rate keys", async t => {
@@ -77,6 +84,7 @@ test("Stop verified bursts before sending and keep form contents out of rate key
   }}
   const response=await onRequestPost({env:{...env,ENQUIRY_LIMIT:limiter},request})
   assert.equal(response.status,429)
+  assert.equal(response.headers.get("Retry-After"),"60")
   assert.equal(checks,1)
   assert.equal(calls,1)
 })

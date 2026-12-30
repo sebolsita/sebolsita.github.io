@@ -1,5 +1,7 @@
 name: Check public website and form availability
 on:
+  push:
+    branches: [development]
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
@@ -9,15 +11,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check homepage and contact form without sending email
+      - name: Check public pages over HTTPS
         shell: bash
         run: |
           set -euo pipefail
           site=https://starskyworks.com
           for path in / /contact/ /services/ /portfolio/; do
+            echo "Checking $site$path"
             curl -fsS --max-time 12 --retry 2 "$site$path" -o page
             grep -q 'app.min.js' page
           done
+      - name: Show public certificate on failure
+        if: failure()
+        run: |
+          timeout 12 openssl s_client -connect starskyworks.com:443 -servername starskyworks.com </dev/null |
+            openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+      - name: Check public form configuration without sending email
+        if: "!cancelled()"
+        run: |
+          set -euo pipefail
+          site=https://starskyworks.com
           curl -fsS --max-time 12 --retry 2 -D headers -H "Origin: $site" https://starsky-enquiries.sebolsita.workers.dev/api/config -o config
           grep -iq "^access-control-allow-origin: $site" headers
           jq -e '.turnstile | type == "string" and length > 0' config >/dev/null

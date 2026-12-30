@@ -29,3 +29,14 @@ with sync_playwright() as pw:
  p.wait_for_selector('.hero.rendered')
  assert not errors,errors
  print("Hosted WebGL and PresenceLab viewer passed")
+ if os.getenv("GITHUB_REF")=="refs/heads/development":
+  Path("preview").mkdir(exist_ok=True)
+  desktop=b.new_page(viewport=dict(width=1440,height=900))
+  desktop.route("https://test.site/**",serve)
+  desktop.add_init_script("sessionStorage.setItem('ss-theme','night');sessionStorage.setItem('ss-motion','off')")
+  desktop.goto("https://test.site/")
+  desktop.wait_for_selector(".hero.rendered")
+  desktop.screenshot(path="preview/night.png")
+  desktop.locator(".orb").hover(force=True)
+  desktop.wait_for_timeout(900)
+  desktop.screenshot(path="preview/night-hover.png")
