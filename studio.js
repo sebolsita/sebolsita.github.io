@@ -1519,7 +1519,7 @@ function scene() {
       // Ease into a 54 second orbit. Move faster edge-on to keep the mark readable.
       if (engine && !grab && !pressed && !reduced.matches && clock > resumeAt) {
         const ramp = Math.min(1, (clock - resumeAt) / 1.3);
-        const speed = (1 - 0.4 * Math.cos(2 * autoAngle)) / Math.sqrt(0.84);
+        const speed = (1 - 0.12 * Math.cos(2 * autoAngle)) / Math.sqrt(0.9856);
         autoAngle = (autoAngle + dt * ramp * speed * Math.PI / 27) % (2 * Math.PI);
       }
       draw(dt, interval < 60);

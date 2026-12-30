@@ -54,6 +54,13 @@ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 float shape(vec2 q){
  return (texture2D(emblem,.5+q*vec2(.5,-.5)).r*255.-128.)/1280.;
 }
+// Rounded intersection of the original signed outline and a curved depth band.
+float solid(vec3 p){
+ float profile=shape(p.xy);
+ float depth=abs(p.z-.060+.205*p.x*p.x)-.079;
+ float fillet=max(.031-abs(profile-depth),0.);
+ return max(profile,depth)+fillet*fillet/.124;
+}
 vec3 metal(vec3 n){
  float v=dot(n,normalize(vec3(.4,.8,.25)));
  vec3 warm=mix(vec3(1.,.64,.35),vec3(.56,.78,1.),shade.x);
@@ -370,20 +377,46 @@ void main(){
  glass+=gold*exp(-length(highlight)*12.)*(.46+2.1*exposure);
  glass+=sun*pow(max(0.,dot(n,normalize(vec3(.82,.45,.36)))),60.)*exposure*.62;
  glass+=vec3(.65,.83,1.)*exp(-length(p-vec2(-.59,.73))*10.);
- vec3 ray=vec3(p,0.);
- ray.xz=rot(turn.x)*ray.xz;ray.yz=rot(turn.y)*ray.yz;
- vec3 axis=vec3(0.,0.,1.);
- axis.xz=rot(turn.x)*axis.xz;axis.yz=rot(turn.y)*axis.yz;
- vec2 q=ray.xy-axis.xy*ray.z/((axis.z<0.?-1.:1.)*max(abs(axis.z),.045));
- float f=shape(q);
- if(f<.004){
- vec2 e=vec2(.014,0.);
- vec2 slope=vec2(shape(q+e)-shape(q-e),shape(q+e.yx)-shape(q-e.yx));
- vec2 g=slope/max(.027,length(slope));
- vec3 normal=normalize(vec3(g*exp(f*16.)+q*.53,.36));
- normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
- vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31+vec3(.9)*exp(-abs(f)*190.);
- glass=mix(glass,chrome,1.-smoothstep(-.003,.004,f));
+ // Intersect a crowned, bevelled solid in emblem space, including edge-on views.
+ if(d<.86){
+  vec3 ray=vec3(p,0.);
+  vec3 axis=vec3(0.,0.,1.);
+  mat2 yaw=rot(turn.x),pitch=rot(turn.y);
+  ray.xz=yaw*ray.xz;ray.yz=pitch*ray.yz;
+  axis.xz=yaw*axis.xz;axis.yz=pitch*axis.yz;
+  vec3 bounds=vec3(.765,.535,.151);
+  vec3 invAxis=mix(vec3(-1.),vec3(1.),step(vec3(0.),axis))/max(abs(axis),vec3(.00001));
+  vec3 mid=-ray*invAxis,span=bounds*abs(invAxis);
+  vec3 lo=mid-span,hi=mid+span;
+  float t=min(hi.x,min(hi.y,hi.z));
+  float endT=max(lo.x,max(lo.y,lo.z));
+  float aa=clamp(.65/(ball.z*res.y),.002,.013);
+  float closest=1.,bestT=t;
+  for(int i=0;i<36;i++){
+   if(t<endT)break;
+   vec3 pos=ray+axis*t;
+   float gap=solid(pos);
+   if(gap<closest){closest=gap;bestT=t;}
+   if(gap<.001)break;
+   t-=max(.0025,gap*.84);
+  }
+  if(closest<aa){
+   vec3 hit=ray+axis*bestT;
+   vec3 e=vec3(.006,0.,0.);
+   vec3 local=vec3(solid(hit+e)-solid(hit-e),solid(hit+e.yxz)-solid(hit-e.yxz),solid(hit+e.zyx)-solid(hit-e.zyx));
+   vec3 normal=normalize(local+axis*.00001);
+   float face=abs(normal.z);
+   normal.xy+=hit.xy*.48*face;
+   normal=normalize(normal);
+   normal.yz=rot(-turn.y)*normal.yz;normal.xz=rot(-turn.x)*normal.xz;
+   vec3 chrome=metal(normal)+environment(.5+normal.xy*vec2(.45,-.4))*.31;
+   float rim=pow(1.-clamp(normal.z,0.,1.),3.);
+   chrome+=vec3(.62,.78,1.)*(.09+.52*rim+.31*exp(-abs(shape(hit.xy))*104.));
+   // Roll off edge reflections without dimming the polished front.
+   float sideWeight=1.-smoothstep(.12,.9,face);
+   chrome=mix(chrome,chrome/(.9+.68*chrome)*vec3(.81,.92,1.),sideWeight);
+   glass=mix(glass,chrome,1.-smoothstep(.001,aa,closest));
+  }
  }
  float breath=1.+.052*sin(clock*.96)*(1.-spark);
  float r=sqrt(abs(p.x))+sqrt(abs(p.y));
