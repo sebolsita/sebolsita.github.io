@@ -50,7 +50,7 @@ async function createRenderer() {
   const gl = canvas.getContext("webgl", {
     antialias: false,
     alpha: false,
-    powerPreference: "low-power",
+    powerPreference: innerWidth >= 1200 && !navigator.connection?.saveData ? "default" : "low-power",
   });
   if (!gl) return null;
   function cameraFrame(w, h) {
@@ -436,6 +436,92 @@ async function createRenderer() {
     crop = u("crop"),
     weather = u("weather");
 
+  // Reconstruct each background plane once. No extra texture reads in the
+  // animation loop. The two separable passes use premultiplied RGBA.
+  const textureLimit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const viewportLimit = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  const detailCapable = textureLimit >= 3342 && viewportLimit[0] >= 3342 &&
+    viewportLimit[1] >= 1882 && (navigator.deviceMemory || 8) >= 4;
+  let detailStage = 0, healthyFrames = 0, budget = 5200000;
+  function refinePlane(unit) {
+    const target = gl.TEXTURE_2D, fb = gl.FRAMEBUFFER;
+    const pass = gl.createProgram(), frame = gl.createFramebuffer();
+    const temporary = gl.createTexture(), output = gl.createTexture();
+    if (!pass || !frame || !temporary || !output) {
+      gl.deleteTexture(temporary);
+      gl.deleteTexture(output);
+      gl.deleteFramebuffer(frame);
+      gl.deleteProgram(pass);
+      return false;
+    }
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    const original = gl.getParameter(gl.TEXTURE_BINDING_2D);
+    let ok = false;
+    try {
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(pass, shader);
+        gl.deleteShader(shader);
+      }
+      compile(gl.VERTEX_SHADER, "attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}");
+      compile(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        uniform sampler2D source;
+        uniform vec2 size,axis;
+        void main(){
+          vec2 src=gl_FragCoord.xy*(1.-axis*.5)-.5;
+          float f=fract(dot(src,axis));
+          vec2 stepUV=axis/size;
+          vec2 uv=(src+.5)/size-f*stepUV;
+          vec4 a=texture2D(source,uv-stepUV);
+          vec4 b=texture2D(source,uv);
+          vec4 c=texture2D(source,uv+stepUV);
+          vec4 d=texture2D(source,uv+2.*stepUV);
+          // Cubic interpolation with a bounded high-frequency boost.
+          vec4 base=mix(b,c,f);
+          vec4 detail=mix(2.*b-a-c,2.*c-b-d,f);
+          vec4 value=base+clamp(detail*(.5*f*(1.-f)+.22),-.045,.045);
+          value=clamp(value,min(b,c)-.018,max(b,c)+.018);
+          gl_FragColor=vec4(clamp(value.rgb,vec3(0.),vec3(value.a)),value.a);
+        }`);
+      gl.bindAttribLocation(pass, p, "pos");
+      gl.linkProgram(pass);
+      if (!gl.getProgramParameter(pass, gl.LINK_STATUS)) return false;
+      gl.useProgram(pass);
+      gl.uniform1i(gl.getUniformLocation(pass, "source"), unit);
+      gl.bindFramebuffer(fb, frame);
+      for (const horizontal of [true,false]) {
+        const h = horizontal ? 941 : 1882;
+        gl.bindTexture(target, horizontal ? temporary : output);
+        gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(target,0,gl.RGBA,3342,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+        gl.framebufferTexture2D(fb,gl.COLOR_ATTACHMENT0,target,horizontal ? temporary : output,0);
+        if (gl.checkFramebufferStatus(fb) !== gl.FRAMEBUFFER_COMPLETE) return false;
+        gl.bindTexture(target, horizontal ? original : temporary);
+        gl.uniform2f(gl.getUniformLocation(pass,"size"),horizontal ? 1671 : 3342,941);
+        gl.uniform2f(gl.getUniformLocation(pass,"axis"),horizontal ? 1 : 0,horizontal ? 0 : 1);
+        gl.viewport(0,0,3342,h);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+      }
+      ok = gl.getError() === gl.NO_ERROR;
+      return ok;
+    } catch {
+      return false;
+    } finally {
+      gl.bindFramebuffer(fb,null);
+      gl.deleteFramebuffer(frame);
+      gl.deleteTexture(temporary);
+      gl.bindTexture(target,ok ? output : original);
+      gl.deleteTexture(ok ? original : output);
+      gl.useProgram(prog);
+      gl.deleteProgram(pass);
+      gl.viewport(0,0,canvas.width,canvas.height);
+    }
+  }
   let scale = 1,
     avg = 30,
     steps = 0;
@@ -470,14 +556,37 @@ async function createRenderer() {
         avg = 40;
       }
     }
+    // Give the foreground priority. Spread the two upgrades across frames.
+    const large = desktop && w * ratio >= 2000;
+    if (large && detailCapable && scale >= .95) {
+      if (sampleFrame && dt > 0) {
+        healthyFrames = dt < .043 ? healthyFrames + 1 : Math.max(0, healthyFrames - 5);
+      }
+      if (detailStage < 2 && (paused || healthyFrames >= 24)) {
+        do {
+          if (!refinePlane(1 - detailStage)) {
+            detailStage = 3;
+            break;
+          }
+          detailStage++;
+          canvas.dataset.detail = detailStage === 2 ? "3342x1882" : "foreground";
+        } while (paused && detailStage < 2);
+        healthyFrames = 0;
+      }
+      if (detailStage === 2 && budget < 8294400 && healthyFrames >= 60) {
+        budget = Math.min(8294400, budget + 1550000);
+        healthyFrames = 0;
+      }
+    } else healthyFrames = 0;
     let density =
       Math.min(
         ratio,
         Math.sqrt(
-          (navigator.connection?.saveData ? 460000 : desktop ? 5200000 : 1480000) / (w * h),
+          (navigator.connection?.saveData ? 460000 : desktop ? (paused && detailStage === 2 ? 8294400 : budget) : 1480000) / (w * h),
         ),
         1.6,
       ) * scale;
+    density = Math.min(density, viewportLimit[0] / w, viewportLimit[1] / h);
     const W = Math.round(w * density),
       H = Math.round(h * density);
     if (canvas.width !== W || canvas.height !== H) {
