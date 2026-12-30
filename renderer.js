@@ -1,3 +1,83 @@
+// Adapt to measured presentation intervals, not a GPU model or user agent.
+// Separate frame pacing from the animation clock so a stall stays measurable.
+function createSceneQuality() {
+  const limits = [921600, 2073600, 3686400, 8294400];
+  const names = ["Low", "Medium", "High", "Ultra"];
+  let settle = 0, level = 1, ceiling = 3, goal = 0, guard = 0, strikes = 0;
+  let worst = 0, elapsed = 0, frames = 0, late = 0, stable = 0, misses = 0;
+  let mean = 0, lockActive = false, dimensions = "";
+  function resetWindow() {
+    worst = frames = elapsed = late = 0;
+  }
+  function suspend() {
+    goal = mean = stable = 0;
+    resetWindow();
+  }
+  function configure(w,h,ratio,save) {
+    const key = w+"x"+h+"@"+ratio+"/"+save;
+    if (dimensions === key) return;
+    dimensions = key;
+    const pixels = w*h*Math.min(1.6,ratio)**2;
+    const next = save ? 0 : w < 1200 ? 2 : pixels <= limits[2] ? 2 : 3;
+    if (next !== ceiling) {
+      lockActive = false;
+      strikes = guard = 0;
+    }
+    ceiling = next;
+    level = Math.min(level, ceiling);
+    suspend();
+  }
+  function sample(ms, fps) {
+    if (fps !== goal) {
+      suspend();
+      goal = fps;
+      return;
+    }
+    if (!fps || ms <= 0) return;
+    const target = 1000/fps;
+    elapsed += ms;
+    frames++;
+    worst = Math.max(worst, ms);
+    if (ms > target*1.55) { late++; misses++; }
+    if (elapsed < 600 && !(frames >= 3 && elapsed > 210 && late === frames)) return;
+    mean = elapsed / frames;
+    // Ignore intentional background throttling. Require several late frames.
+    if (fps >= 30) {
+      guard = Math.max(0, guard-elapsed);
+      const settling = settle > 0;
+      settle = Math.max(0,settle-elapsed);
+      // Trim one stall for adaptation only. Keep real timing in diagnostics.
+      const sustained = (elapsed-worst)/Math.max(1,frames-1);
+      if (frames >= 3 && sustained > target*1.22) {
+        stable = 0;
+        if (!settling && level > 0) {
+          level--;
+          settle = 500;
+          strikes = Math.min(4, strikes+1);
+          guard = 5000 * strikes;
+          if (fps === 60) lockActive = true;
+        }
+      } else if (mean <= target*1.08 && late <= frames*.29 && !guard &&
+                 (!lockActive || fps === 60)) {
+        stable += elapsed;
+        if (stable >= (level === 2 ? 7500 : 4000) && level < ceiling) {
+          level++;
+          stable = 0;
+          guard = 2000;
+        }
+      } else stable = 0;
+    }
+    resetWindow();
+  }
+  function settings(w,h,ratio,save,still) {
+    const index = still ? ceiling : level;
+    const budget = save ? 460000 : w < 1200 ? [500000,1050000,1480000][index] : limits[index];
+    const density = Math.min(1.6, ratio, Math.sqrt(budget/(w*h)));
+    return {level:index,name:names[index],density,aa:index >= 2 ? 4 : 2,
+      goal,mean,misses};
+  }
+  return {configure,sample,settings,suspend};
+}
 function cloudField() {
   const tile = document.createElement("canvas");
   tile.width = tile.height = 256;
@@ -442,7 +522,7 @@ async function createRenderer() {
   const viewportLimit = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
   const detailCapable = textureLimit >= 3342 && viewportLimit[0] >= 3342 &&
     viewportLimit[1] >= 1882 && (navigator.deviceMemory || 8) >= 4;
-  let detailStage = 0, healthyFrames = 0, budget = 5200000;
+  let detailStage = 0, healthyFrames = 0;
   function refinePlane(unit) {
     const target = gl.TEXTURE_2D, fb = gl.FRAMEBUFFER;
     const pass = gl.createProgram(), frame = gl.createFramebuffer();
@@ -522,9 +602,12 @@ async function createRenderer() {
       gl.viewport(0,0,canvas.width,canvas.height);
     }
   }
-  let scale = 1,
-    avg = 30,
-    steps = 0;
+  const quality = createSceneQuality();
+  let stats;
+  function diagnostics() {
+    return { ...stats, width:canvas.width, height:canvas.height,
+      texture:canvas.dataset.detail || "1671x941" };
+  }
   function paint(
     w,
     h,
@@ -542,29 +625,22 @@ async function createRenderer() {
     progress,
     blend,
     ripple,
-    sampleFrame = true,
+    target = 0,
+    intervalMs = 0,
   ) {
     if (gl.isContextLost()) return false;
-    const desktop = w >= 1200 && !navigator.connection?.saveData;
-    // Ignore scheduled low-power frames and non-animation draws.
-    if (sampleFrame && dt > 0) {
-      avg = avg * 0.94 + dt * 60;
-      if (++steps >= (avg > 52 ? 36 : 108)) {
-        if (avg > 52) scale = Math.max(desktop ? 0.72 : 0.56, scale - 0.12);
-        else if (avg < 37) scale = Math.min(1, scale + 0.05);
-        steps = 0;
-        avg = 40;
-      }
-    }
-    // Give the foreground priority. Spread the two upgrades across frames.
-    const large = desktop && w * ratio >= 2000;
-    if (large && detailCapable && scale >= .95) {
-      if (sampleFrame && dt > 0) {
-        healthyFrames = dt < .043 ? healthyFrames + 1 : Math.max(0, healthyFrames - 5);
-      }
-      if (detailStage < 2 && (paused || healthyFrames >= 24)) {
+    const save = !!navigator.connection?.saveData;
+    quality.configure(w,h,ratio,save);
+    if (target) quality.sample(intervalMs,target);
+    stats = quality.settings(w,h,ratio,save,paused);
+    const scale = stats.aa === 4 ? 1 : .75;
+    // Upgrade the layers during stable idle frames, never mid-drag.
+    if (w >= 1200 && w * ratio >= 2000 && !save && detailCapable &&
+        stats.level >= 2 && detailStage < 2) {
+      healthyFrames = target === 30 && intervalMs < 46 ? healthyFrames+1 : 0;
+      if (paused || (target === 30 && healthyFrames >= 30)) {
         do {
-          if (!refinePlane(1 - detailStage)) {
+          if (!refinePlane(1-detailStage)) {
             detailStage = 3;
             break;
           }
@@ -573,19 +649,8 @@ async function createRenderer() {
         } while (paused && detailStage < 2);
         healthyFrames = 0;
       }
-      if (detailStage === 2 && budget < 8294400 && healthyFrames >= 60) {
-        budget = Math.min(8294400, budget + 1550000);
-        healthyFrames = 0;
-      }
     } else healthyFrames = 0;
-    let density =
-      Math.min(
-        ratio,
-        Math.sqrt(
-          (navigator.connection?.saveData ? 460000 : desktop ? (paused && detailStage === 2 ? 8294400 : budget) : 1480000) / (w * h),
-        ),
-        1.6,
-      ) * scale;
+    let density = stats.density;
     density = Math.min(density, viewportLimit[0] / w, viewportLimit[1] / h);
     const W = Math.round(w * density),
       H = Math.round(h * density);
@@ -620,5 +685,5 @@ async function createRenderer() {
     },
     { once: true },
   );
-  return { canvas, paint };
+  return { canvas, paint, diagnostics, suspend:quality.suspend };
 }
